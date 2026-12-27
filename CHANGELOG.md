@@ -2,6 +2,15 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 3.8 · 27. Dezember 2026
+
+- Filme: Ein kurzer Film am Anfang, und jeder Boss bekommt vor dem Kampf einen großen Auftritt. Alles lässt sich überspringen.
+- Neue Fähigkeit Tierbändiger: Katzen, Schweine und Hunde in der Nähe kämpfen für dich, auch die Hunde der Gegner.
+- Hinweise halten das Spiel kurz an und die Kamera zeigt dir, worum es geht. Im Mehrspieler kommen keine mehr.
+- Hundehaufen: Wer reintritt, rutscht. Gegner auch.
+- Werbetafeln stehen jetzt gerade an der Wand.
+- Getränkeautomaten: Cola und Kaffee machen schnell, Saft heilt, und nach einem Bier zielst du schlechter.
+
 ## 3.7 · 27. Dezember 2026
 
 - Neue Geschichte: Du bist der Mitarbeiter des Monats und feuerst alle. Sechs neue Standorte mit sechs Vorständen, danach ein Finale mit drei Enden.
