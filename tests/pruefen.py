@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft Nullturm: Dateien, Syntax, Start, Basis, Stationen und Mehrspieler zu zweit.
 Aufruf: python3 tests/pruefen.py [--ohne-browser]      Ende mit 0 = alles gut."""
-import json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
@@ -24,6 +24,10 @@ def dateien():
     geheim = [str(p.relative_to(ORDNER)) for p in ORDNER.rglob("*") if ".git" not in p.parts
               and (p.suffix in (".jks", ".keystore", ".p12", ".pem") or p.name.startswith(".env"))]
     pruefe("Keine Schlüsseldateien im Repo", not geheim, geheim)
+    quellen = sorted(p for q in ("src", "stub", "res") for p in (ORDNER / "app" / q).rglob("*") if p.is_file()) + [ORDNER / "app/AndroidManifest.xml"]
+    liste = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ORDNER / 'app').as_posix()}\n" for p in sorted(quellen, key=lambda p: p.relative_to(ORDNER / "app").as_posix().encode()))
+    with zipfile.ZipFile(ORDNER / "app/huelle.apk") as z:
+        pruefe("App-Hülle passt zu ihren Quellen", z.read("assets/quelle.txt").decode().strip() == hashlib.sha256(liste.encode()).hexdigest(), "bash app/bauen.sh")
     pruefe("Keine Reste von Zusammenführungen", not re.search(r"^(<{7}|>{7}) ", SEITE, re.M))
     if shutil.which("node"):
         code = max(re.findall(r"<script>(.*?)</script>", SEITE, re.S), key=len)
@@ -106,6 +110,10 @@ def browser():
           const a=weg();trink(me,'cola',o);const b=weg();trink(me,'kaffee',o);const c=weg();me.tp=0;me.hp=10;trink(me,'saft',o);const h=me.hp>40;me.ac=9;trink(me,'energy',o);
           const w=()=>{let m=0;for(let i=0;i<40;i++){G.time+=.2;bul=[];me.a=0;volley(WEP.rifle);for(const q of bul)m=Math.max(m,Math.abs(Math.atan2(q.vy,q.vx)))}return m};const n=w();trink(me,'bier',o);const v=w();me.bi=0;
           return b>a*1.15&&c>b*1.05&&h&&me.ac===0&&v>n+.12&&v<n+.45&&me.a===0}"""))
+        s.close()
+        s = seite("Update")
+        pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
+          return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
         s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")

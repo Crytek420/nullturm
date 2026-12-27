@@ -1,0 +1,2 @@
+<resources><string name="nfc">Nullturm-Raum teilen</string><color name="bg">#070a12</color><color name="icbg">#2a0b2a</color>
+<style name="Game" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/bg</item><item name="android:colorPrimary">#070a12</item><item name="android:colorAccent">#ff2e7e</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">#070a12</item></style></resources>
