@@ -1,0 +1,47 @@
+# Was ist neu?
+
+Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
+
+## 3.5 · 27. Dezember 2026
+
+- **Eigene Basis im Mehrspieler:** Raum öffnen oder beitreten, und du stehst in deiner Basis mit deinem Spielstand.
+- **Waffenschrank mit Rohrpost:** Waffen von überall hinschicken, herausnehmen nur in der Basis. 40 Fächer.
+- **Fähigkeitsschrank** für Geschütz, Granate und die anderen Spezialfähigkeiten.
+- **Lebenszahlen** an der Figur, grün bei Heilung, rot bei Schaden. Abschaltbar.
+- **Neues Koop-Menü** mit klaren Schritten für Internet, WLAN und Hotspot.
+- Drohnen schießen in der Basis nicht mehr auf die Trainingsattrappen.
+
+## 3.4
+
+- Werkbank, Blutpakt und Kleiderschrank neu: Bild in der Mitte, Felder drumherum.
+- Klare Trennung: Biohacks für den Körper, Module für die Waffe.
+
+## 3.3
+
+- Beute steckt in Kisten, Koffern, Schränken und Tresoren. Gegner lassen nur noch selten etwas fallen.
+- Reparierte Roboter fahren mit nach oben, bis sie kaputtgehen.
+
+## 3.2
+
+- Bis zu zehn Spieler, dazu größere Etagen.
+- Zwei neue Team-Aufgaben: Heiße Fracht und Stirnraten.
+- Updates kommen zuverlässig an.
+
+## 3.1
+
+- Die letzten Schüsse im Magazin klingen höher, die Munitionsanzeige ist weg.
+
+## 3.0
+
+- Gegner gehen in Deckung, lauern, umgehen dich und fliehen.
+- Deutlich stärkere Wächter mit drei Phasen.
+- Aufgeräumte Anzeige, Stationen in 3D, Hinweis auf Updates im Spiel.
+
+## 2.9
+
+- Ausrüsten nur noch an Stationen. Leere schwere Waffen werden weggeworfen.
+
+## 2.8
+
+- Ausweichen per Doppeltipp auf den rechten Stick.
+- Aufgeräumte Etagen, 19 neue Möbel, 7 neue Themenräume.

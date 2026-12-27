@@ -1,0 +1,23 @@
+name: Frage stellen
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+concurrency:
+  group: frage
+jobs:
+  frage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 .github/skripte/freigabe.py frage
+        env:
+          GH_TOKEN: ${{ github.token }}

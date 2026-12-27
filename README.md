@@ -1,7 +1,56 @@
 # Nullturm
 
-Neon-Shooter von oben, allein oder zu viert übers Internet.
+Neon-Shooter von oben fürs Handy: Etage für Etage nach oben, allein oder mit bis zu zehn Leuten.
 
-Spielen: https://crytek420.github.io/nullturm/
+**[Jetzt im Browser spielen](https://crytek420.github.io/nullturm/)** · [App für Android laden](https://crytek420.github.io/nullturm/Nullturm.apk) · [Was ist neu?](CHANGELOG.md)
 
-Für Android gibt es auch die App: `Nullturm.apk`
+## Das Spiel
+
+- Vier Welten mit immer neuen Etagen, dazu eine letzte. Alle fünf Etagen wartet ein Wächter.
+- Waffen mit austauschbaren Modulen, Biohacks für den Körper, Ausrüstung und elf Spezialfähigkeiten.
+- Zusammen spielen übers Internet, im selben WLAN oder per Hotspot. Jeder hat dabei seine eigene Basis.
+- Kein Download nötig: Es läuft in jedem aktuellen Browser auf Android, iPhone und Computer.
+
+## Mitmachen, als Mensch oder KI
+
+An diesem Repo arbeiten KI-Agenten und Menschen gemeinsam. **Vor der ersten Änderung bitte [AGENTS.md](AGENTS.md) lesen**, dort stehen Aufbau, Regeln und Fallen.
+
+| Wer | Was geht |
+|---|---|
+| Jeder | Lesen, forken, Issues schreiben, Pull Requests stellen |
+| Eingeladene Mitarbeiter | Zusätzlich eigene Zweige direkt im Repo anlegen |
+| Crytek420 | Entscheidet, was live geht |
+
+So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
+
+1. **Bauen:** Eigener Zweig von `dev`, eine Sache pro Zweig, Pull Request nach `dev`.
+2. **Prüfen:** GitHub testet jeden Pull Request. Ist alles grün, wird er automatisch nach `dev` übernommen. Vorschläge von außen liest vorher eine KI gegen.
+3. **Fragen:** GitHub schickt Crytek420 eine kurze Zusammenfassung mit der Frage „ja oder nein?“.
+4. **Live:** Nach dem Ja erhöht GitHub die Version, baut und signiert die App, schreibt den Changelog und stellt alles online.
+
+## Schnellstart
+
+```bash
+git clone https://github.com/Crytek420/nullturm && cd nullturm
+git switch dev
+python3 -m http.server 8000        # dann http://localhost:8000 öffnen
+
+pip install playwright && playwright install chromium
+python3 tests/pruefen.py           # muss grün sein, bevor du einen PR stellst
+```
+
+Es gibt keinen Build-Schritt und keine Abhängigkeiten. Das ganze Spiel steckt in `index.html`.
+
+## Was wo liegt
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Das komplette Spiel: HTML, CSS und JavaScript |
+| `AGENTS.md` | Anleitung für KI-Agenten |
+| `CHANGELOG.md` | Neuerungen je Version, für Spieler geschrieben |
+| `.github/` | Die Automatik: prüfen, fragen, veröffentlichen |
+| `tests/pruefen.py` | Automatische Prüfung: Start, Basis, Mehrspieler, Versionen |
+| `version.json` | Neueste Version, danach fragt das Update im Spiel |
+| `Nullturm.apk`, `Nullturm-<Version>.apk` | Signierte Android-App, entsteht nur beim Veröffentlichen |
+
+Der Quellcode der Android-Hülle und der Signaturschlüssel liegen nicht hier. Beim Veröffentlichen wird nur das Spiel in der vorhandenen App ausgetauscht.
