@@ -56,6 +56,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
+| Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
@@ -75,7 +76,9 @@ grep -n "function floorDone" index.html | cut -c1-600
 ## Geschichte: „Mitarbeiter des Monats“
 
 - Zeigen statt schreiben. Es gibt nur die Texte im Block `texte`, keine weiteren Sprüche oder Kommentare erfinden.
-- Nichts aus der Geschichte hält das Spiel an oder nimmt die Steuerung. Einblendungen dauern höchstens drei Sekunden.
+- Filme (`film()`, Modus `film`) gibt es nur am Anfang, vor jedem Boss und als kurze Kamerafahrt. Sie laufen ohne Ladepause aus dem Spiel heraus, sind überspringbar und kommen je Durchgang nur einmal (`once('fs1')`). Stil: Standbild, Explosionen, Name in Riesenbuchstaben (`auftritt()`). Im Mehrspieler startet und überspringt nur der Gastgeber (`bf`, `fe`).
+- Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden.
+- Hinweise (`TIP`) halten das Spiel an, bis man sie bestätigt. `TZIEL` sagt, wohin die Kamera dabei fährt. Im Mehrspieler gibt es keine.
 - HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
 - Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Personalnummer (`stS().nr`) steigt mit jedem Tod.
 - Der Spieler spricht nie. Amtssprache ist Deutsch.
