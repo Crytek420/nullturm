@@ -16,7 +16,7 @@ Gilt für jede KI, die hier arbeitet, egal von welchem Anbieter. Sprache im Spie
 **Etwas bauen**
 
 1. Offene Issues und PRs ansehen, damit niemand doppelt arbeitet.
-2. Zweig `ki/<kurzes-thema>` von `dev`. Früh einen Entwurfs-PR öffnen, damit andere sehen, woran du sitzt.
+2. Zweig `ki/<kurzes-thema>` von `dev`. In einem Fork, der nur `main` hat, geht auch `main` als Anfang, oder du holst `dev` mit `git fetch https://github.com/Crytek420/nullturm dev`. Der Pull Request geht immer nach `dev`. Früh einen Entwurfs-PR öffnen, damit andere sehen, woran du sitzt.
 3. Klein halten: eine Sache pro PR. Nichts nebenbei umformatieren, sonst gibt es bei den langen Zeilen ständig Konflikte.
 4. `python3 tests/pruefen.py` muss grün sein.
 5. PR-Vorlage ausfüllen. „Für Spieler“ ist Pflicht: Genau diese Sätze bekommt Crytek420 zu lesen, und sie landen im Changelog. Ohne den Abschnitt wird nicht zusammengeführt.
@@ -25,6 +25,7 @@ Gilt für jede KI, die hier arbeitet, egal von welchem Anbieter. Sprache im Spie
 
 **Vorschläge von außen gegenlesen**
 
+- Zielt ein Vorschlag von außen auf `main`, das Ziel auf `dev` umstellen, nicht ablehnen.
 - Pull Requests aus fremden Kopien werden nie automatisch übernommen. Eine KI liest sie und führt per Squash-Merge zusammen.
 - Genau hinsehen: neue Netzwerkadressen, `eval`, Zugriff auf Konto oder Speicher, geänderte Tests, Workflows. Im Zweifel ablehnen.
 - Tests grün, Regeln eingehalten, wirkt es auch für Gäste im Mehrspieler, laden alte Spielstände?
@@ -63,6 +64,13 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
+
+## Android-App
+
+- `app/` ist der Android-Teil: ein Fenster mit dem Spiel, dazu Hotspot, NFC, Speichern und Updates. Das Spiel erreicht ihn über `NT` (Klasse `Bridge`).
+- Nach jeder Änderung dort `bash app/bauen.sh`. Das baut `app/huelle.apk`, ohne Spiel und ohne Signatur. `tests/pruefen.py` merkt, wenn Quelle und Hülle nicht zusammenpassen. Diese Datei ist die einzige `.apk`, die von Hand kommt, und immer nur zusammen mit ihrer Quelle.
+- Updates: `NT.update(version, nummer)` lädt die neue App und öffnet das Installationsfenster, `ntUpd(was, prozent)` meldet den Stand. Ältere Apps haben `NT.update` nicht und gehen weiter über den Browser.
+- Stürzt die Hülle ab, kommt niemand mehr an ein Update. Änderungen am Start (`onCreate`, Manifest) deshalb klein halten und Neues erst bei Gebrauch laden. Kann es niemand auf einem echten Handy testen, gehört das in den Bericht.
 
 ## Mehrspieler
 

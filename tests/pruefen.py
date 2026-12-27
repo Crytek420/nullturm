@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft Nullturm: Dateien, Syntax, Start, Basis, Stationen und Mehrspieler zu zweit.
 Aufruf: python3 tests/pruefen.py [--ohne-browser]      Ende mit 0 = alles gut."""
-import json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
@@ -24,6 +24,10 @@ def dateien():
     geheim = [str(p.relative_to(ORDNER)) for p in ORDNER.rglob("*") if ".git" not in p.parts
               and (p.suffix in (".jks", ".keystore", ".p12", ".pem") or p.name.startswith(".env"))]
     pruefe("Keine Schlüsseldateien im Repo", not geheim, geheim)
+    quellen = sorted(p for q in ("src", "stub", "res") for p in (ORDNER / "app" / q).rglob("*") if p.is_file()) + [ORDNER / "app/AndroidManifest.xml"]
+    liste = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ORDNER / 'app').as_posix()}\n" for p in sorted(quellen, key=lambda p: p.relative_to(ORDNER / "app").as_posix().encode()))
+    with zipfile.ZipFile(ORDNER / "app/huelle.apk") as z:
+        pruefe("App-Hülle passt zu ihren Quellen", z.read("assets/quelle.txt").decode().strip() == hashlib.sha256(liste.encode()).hexdigest(), "bash app/bauen.sh")
     pruefe("Keine Reste von Zusammenführungen", not re.search(r"^(<{7}|>{7}) ", SEITE, re.M))
     if shutil.which("node"):
         code = max(re.findall(r"<script>(.*?)</script>", SEITE, re.S), key=len)
@@ -96,13 +100,18 @@ def browser():
         for i in (3, 6, 9, 12, 15, 18, 20):
             pruefe(f"Auftritt in Abschnitt {i}", s.evaluate("i=>{if(run.floor===0)start();run.floor=i;let x,y;const B=bossFilm;bossFilm=h=>{x=L.boss.x;y=L.boss.y;B(h)};enter();bossFilm=B;const a=G.mode==='film',b=("
                    + durch + ")(),d=Math.hypot(L.boss.x-x,L.boss.y-y)<5;enter();return a&&b&&d&&G.mode==='play'}", i))
-        pruefe("Hundehaufen: Schwung bleibt nach dem Loslassen", s.evaluate("""()=>{run.floor=4;enter();G.faT=0;ens=[];const X=me.x,Y=me.y,w=h=>{me.x=X;me.y=Y;me.sl=0;me.slo=null;
+        pruefe("Hundehaufen: Schwung bleibt nach dem Loslassen", s.evaluate("""()=>{run.floor=4;enter();G.faT=0;ens=[];me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;const X=me.x,Y=me.y;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=Math.floor(X/T)+i,y=Math.floor(Y/T)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;const w=h=>{me.x=X;me.y=Y;me.sl=0;me.slo=null;
           L.obj=h?[{k:'haufen',x:X,y:Y+40,a:0,u:0}]:[];me.mx=0;me.my=1;for(let i=0;i<15;i++)moveP(me,1/60);const y=me.y;me.my=0;for(let i=0;i<60;i++)moveP(me,1/60);return me.y-y};return w(0)<1&&w(1)>25}"""))
-        pruefe("Tierbändiger: Tiere kämpfen mit und laufen heim", s.evaluate("""()=>{run.floor=4;me.role='tier';calc(me);use(me);enter();G.faT=0;ens=[];me.ac=0;me.inv=999;
-          L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+60,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-60);addE('brute',me.x,me.y-110);const e=ens[1];e.hp=e.max=9e4;e.stun=99;
-          ability();const a=mates.map(m=>m.k).sort().join()==='hund,miez,sau'&&ens.length===1&&L.obj[0].u===2&&!L.pr.length;for(let i=0;i<240;i++)stepMates(1/60);const b=e.hp<9e4;for(const m of mates)m.left=0;stepMates(1/60);
-          return a&&b&&!mates.length&&L.obj[0].u===0&&L.pr.length===1}"""))
-        pruefe("Getränke wirken: Tempo, Leben, Schwanken", s.evaluate("""()=>{ens=[];bul=[];me.wep=mkW('rifle',5);calc(me);use(me);me.am=20;me.sl=0;L.obj=[];const o={x:me.x,y:me.y},X=me.x,Y=me.y,weg=()=>{me.x=X;me.y=Y;me.mx=0;me.my=1;for(let i=0;i<9;i++)moveP(me,1/60);const d=me.y-Y;me.x=X;me.y=Y;me.my=0;return d};
+        pruefe("Tierbändiger: ein Tier je Art, bleibt bis der Balken leer ist", s.evaluate("""()=>{run.floor=4;me.role='tier';calc(me);use(me);enter();G.faT=0;ens=[];me.ac=0;me.inv=999;me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=(L.w>>1)+i,y=(L.h>>1)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;
+          L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+70,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-50);addE('hund',me.x+20,me.y-80);addE('brute',me.x,me.y-110);const e=ens[2];e.hp=e.max=9e4;e.stun=999;
+          const druck=()=>{me.ac=0;ability();return mates.map(m=>m.k).join()};const a=druck()==='hund'&&ens.length===2,b=druck()==='hund,miez'&&L.obj[0].u===2,c=druck()==='hund,miez,sau'&&!L.pr.length;mates[0].hp=10;const d=druck()==='hund,miez,sau'&&ens.length===2&&mates[0].hp>40;
+          for(let i=0;i<60*40;i++)stepMates(1/60);const f=mates.length===3&&e.hp<9e4;run.floor=5;enter();G.faT=0;const g=mates.filter(m=>m.zahm).length===3;for(const m of mates)m.hp=0;stepMates(1/60);return a&&b&&c&&d&&f&&g&&!mates.length}"""))
+        pruefe("Raucherpause: keiner schießt, danach geht es weiter", s.evaluate("""()=>{run.floor=4;enter();G.faT=G.ro=0;ens=[];mates=[];me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=(L.w>>1)+i,y=(L.h>>1)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;haz=[];L.pr=[];
+          L.obj=[{k:'kippen',x:me.x+30,y:me.y,a:0,u:0}];addE('guard',me.x,me.y-130);addE('brute',me.x+40,me.y-90);for(const e of ens)e.alert=true;run.earn=9;me.inv=0;me.hp=me.st.hp;me.sh=0;bul.push({x:me.x,y:me.y-20,vx:0,vy:200,r:4,d:9,l:2,en:1,h:[]});
+          useObj();const hp=me.hp,eh=ens.map(e=>e.hp).join(),x=ens.map(e=>[e.x,e.y].map(Math.round)).join();const a=G.rauch>8&&run.earn===5&&L.obj[0].u===1;let gut=true;
+          for(let i=0;i<60*8;i++){me.fire=true;stepP(me,1/60);step(1/60);if(bul.some(b=>b.l>0))gut=false}gut=gut&&me.hp===hp&&ens.map(e=>e.hp).join()===eh&&ens.map(e=>[e.x,e.y].map(Math.round)).join()===x;
+          let da=false;me.inv=99;for(let i=0;i<60*6;i++){step(1/60);da=da||bul.length>0||ens.some(e=>e.wd>0)}return a&&gut&&da&&!(G.rauch>0)}"""))
+        pruefe("Getränke wirken: Tempo, Leben, Schwanken", s.evaluate("""()=>{ens=[];bul=[];me.wep=mkW('rifle',5);calc(me);use(me);me.am=20;me.sl=0;L.obj=[];me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;const o={x:me.x,y:me.y},X=me.x,Y=me.y;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=Math.floor(X/T)+i,y=Math.floor(Y/T)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;const weg=()=>{me.x=X;me.y=Y;me.mx=0;me.my=1;for(let i=0;i<9;i++)moveP(me,1/60);const d=me.y-Y;me.x=X;me.y=Y;me.my=0;return d};
           const a=weg();trink(me,'cola',o);const b=weg();trink(me,'kaffee',o);const c=weg();me.tp=0;me.hp=10;trink(me,'saft',o);const h=me.hp>40;me.ac=9;trink(me,'energy',o);
           const w=()=>{let m=0;for(let i=0;i<40;i++){G.time+=.2;bul=[];me.a=0;volley(WEP.rifle);for(const q of bul)m=Math.max(m,Math.abs(Math.atan2(q.vy,q.vx)))}return m};const n=w();trink(me,'bier',o);const v=w();me.bi=0;
           return b>a*1.15&&c>b*1.05&&h&&me.ac===0&&v>n+.12&&v<n+.45&&me.a===0}"""))
@@ -114,6 +123,9 @@ def browser():
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
+        s = seite("Update")
+        pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
+          return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
         s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
@@ -137,7 +149,8 @@ def browser():
           for(const q of ens)if(['rack','barren','holo'].includes(q.k))q.dead=true;L.boss.sch=0;hurtE(L.boss,1e9,0,0,true);return[a-b,b-c,d,run.rb===o.rest,stS().so===i+1].join()})""")
         pruefe("Restbelegschaft zählt richtig", all(x == "1,0,true,true,true" for x in staende), staende)
         for k, rest in ((1, 0), (3, 1), (2, 2000)):
-            s.evaluate("()=>{run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
+            # Nach jedem Ende kommen die Filme wieder. Hier geht es um das Finale, also gelten sie als gesehen
+            s.evaluate("()=>{stS().s.push('fh1');run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
             warte(s, "L.boss&&!L.boss.sch")
             s.evaluate("()=>{L.boss.p2=L.boss.p3=1;hurtE(L.boss,1e9,0,0,true)}")
             pruefe(f"Drei Wege stehen offen, Ende {k}", warte(s, "!!L.wege", 30000))
@@ -173,6 +186,10 @@ def browser():
         pruefe("Auftritt läuft bei beiden", warte(h, "G.mode==='film'&&!$('skip').hidden") and warte(g, "G.mode==='film'&&$('skip').hidden"))
         h.evaluate("filmAus()")
         pruefe("Überspringen gilt für beide", warte(h, "G.mode==='play'&&!KF") and warte(g, "G.mode==='play'&&!KF&&!$('hud').hidden"))
+        h.evaluate("()=>{run.floor=4;enter()}")
+        warte(g, "run.floor===4&&G.mode==='play'")
+        h.evaluate("rauchen()")
+        pruefe("Raucherpause gilt auch beim Gast", warte(g, "G.rauch>0"))
         h.evaluate("()=>{run.floor=20;enter()}")
         pruefe("Gast steht wieder im Keller", warte(g, "run.floor===20&&!!L.boss&&ens.some(e=>e.k==='rack')"))
         pruefe("Gast kommt bis in den Keller", g.evaluate("run.floor===20&&ens.some(e=>e.k==='rack')&&L.obj.some(o=>o.k==='klontank')"))
