@@ -34,9 +34,9 @@ def dateien():
         pruefe("JavaScript ohne Syntaxfehler", r.returncode == 0, r.stderr[-400:])
 
 
-HELD = """n=>{save.snd=false;TIP.length=0;resCap=.4;g4s=.4;resize();
+HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;resize();
   save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1),w2:mkW('shotgun',5)});
-  save.st=null;stS().he={start:1}}"""
+  save.st=null;stS().he={start:1};stS().s=FILME}"""
 
 
 def browser():
@@ -88,6 +88,34 @@ def browser():
         pruefe("Lauf aus Version 3 wird gutgeschrieben", alt == [570, "nord", None, 5, 0], alt)
         s.context.close()
 
+        # Filme: Anfang, jeder Vorstand, danach geht es an derselben Stelle weiter
+        s = seite("Filme")
+        durch = "()=>{for(let i=0;i<900&&KF;i++){filmStep(1/30);if(i%25===0&&KF)filmBild()}return G.mode==='play'&&!$('hud').hidden}"
+        pruefe("Film am Anfang läuft durch", s.evaluate("()=>{stS().s=[];hub();return G.mode==='film'}") and s.evaluate(durch))
+        pruefe("Film am Anfang kommt nur einmal", s.evaluate("()=>{hub();return G.mode==='play'}"))
+        for i in (3, 6, 9, 12, 15, 18, 20):
+            pruefe(f"Auftritt in Abschnitt {i}", s.evaluate("i=>{if(run.floor===0)start();run.floor=i;let x,y;const B=bossFilm;bossFilm=h=>{x=L.boss.x;y=L.boss.y;B(h)};enter();bossFilm=B;const a=G.mode==='film',b=("
+                   + durch + ")(),d=Math.hypot(L.boss.x-x,L.boss.y-y)<5;enter();return a&&b&&d&&G.mode==='play'}", i))
+        pruefe("Hundehaufen: Schwung bleibt nach dem Loslassen", s.evaluate("""()=>{run.floor=4;enter();G.faT=0;ens=[];const X=me.x,Y=me.y,w=h=>{me.x=X;me.y=Y;me.sl=0;me.slo=null;
+          L.obj=h?[{k:'haufen',x:X,y:Y+40,a:0,u:0}]:[];me.mx=0;me.my=1;for(let i=0;i<15;i++)moveP(me,1/60);const y=me.y;me.my=0;for(let i=0;i<60;i++)moveP(me,1/60);return me.y-y};return w(0)<1&&w(1)>25}"""))
+        pruefe("Tierbändiger: Tiere kämpfen mit und laufen heim", s.evaluate("""()=>{run.floor=4;me.role='tier';calc(me);use(me);enter();G.faT=0;ens=[];me.ac=0;me.inv=999;
+          L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+60,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-60);addE('brute',me.x,me.y-110);const e=ens[1];e.hp=e.max=9e4;e.stun=99;
+          ability();const a=mates.map(m=>m.k).sort().join()==='hund,miez,sau'&&ens.length===1&&L.obj[0].u===2&&!L.pr.length;for(let i=0;i<240;i++)stepMates(1/60);const b=e.hp<9e4;for(const m of mates)m.left=0;stepMates(1/60);
+          return a&&b&&!mates.length&&L.obj[0].u===0&&L.pr.length===1}"""))
+        s.close()
+        s = seite("Hinweise")
+        s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
+        gut = warte(s, "G.mode==='pause'&&!!$('tOk')&&!$('tOk').disabled")
+        t0 = s.evaluate("G.time")
+        s.wait_for_timeout(600)
+        pruefe("Hinweis hält das Spiel an", gut and s.evaluate("G.time") == t0)
+        s.click("#tOk")
+        pruefe("Nach dem Bestätigen geht es weiter", warte(s, "G.mode==='play'&&panel.hidden"))
+        s.evaluate("()=>{save.tip=[];tpG=0;hostRoom()}")
+        s.wait_for_timeout(4500)
+        pruefe("Im Mehrspieler kommen keine Hinweise", s.evaluate("G.mode==='play'&&!save.tip.length"))
+        s.context.close()
+
         # Zähler, Vorstände, Finale und die drei Enden
         s = seite("Geschichte")
         texte = s.evaluate("()=>[SO.length,SO.map(o=>o.rest).join(),Object.keys(TXT.herta).length,SO.every(o=>o.name&&o.plakat&&o.boss.name&&o.boss.amt)]")
@@ -129,6 +157,12 @@ def browser():
             g.wait_for_timeout(900)
             if not gut:
                 pruefe(f"Gast sieht Abschnitt {i}", False)
+        h.evaluate("()=>{const s=stS();s.s=s.s.filter(q=>q!=='fs1');run.floor=3;enter()}")
+        pruefe("Auftritt läuft bei beiden", warte(h, "G.mode==='film'&&!$('skip').hidden") and warte(g, "G.mode==='film'&&$('skip').hidden"))
+        h.evaluate("filmAus()")
+        pruefe("Überspringen gilt für beide", warte(h, "G.mode==='play'&&!KF") and warte(g, "G.mode==='play'&&!KF&&!$('hud').hidden"))
+        h.evaluate("()=>{run.floor=20;enter()}")
+        pruefe("Gast steht wieder im Keller", warte(g, "run.floor===20&&!!L.boss&&ens.some(e=>e.k==='rack')"))
         pruefe("Gast kommt bis in den Keller", g.evaluate("run.floor===20&&ens.some(e=>e.k==='rack')&&L.obj.some(o=>o.k==='klontank')"))
         h.evaluate("()=>{for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
         warte(h, "L.boss&&!L.boss.sch")
