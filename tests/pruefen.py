@@ -102,6 +102,10 @@ def browser():
           L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+60,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-60);addE('brute',me.x,me.y-110);const e=ens[1];e.hp=e.max=9e4;e.stun=99;
           ability();const a=mates.map(m=>m.k).sort().join()==='hund,miez,sau'&&ens.length===1&&L.obj[0].u===2&&!L.pr.length;for(let i=0;i<240;i++)stepMates(1/60);const b=e.hp<9e4;for(const m of mates)m.left=0;stepMates(1/60);
           return a&&b&&!mates.length&&L.obj[0].u===0&&L.pr.length===1}"""))
+        pruefe("Getränke wirken: Tempo, Leben, Schwanken", s.evaluate("""()=>{ens=[];bul=[];me.wep=mkW('rifle',5);calc(me);use(me);me.am=20;me.sl=0;L.obj=[];const o={x:me.x,y:me.y},X=me.x,Y=me.y,weg=()=>{me.x=X;me.y=Y;me.mx=0;me.my=1;for(let i=0;i<9;i++)moveP(me,1/60);const d=me.y-Y;me.x=X;me.y=Y;me.my=0;return d};
+          const a=weg();trink(me,'cola',o);const b=weg();trink(me,'kaffee',o);const c=weg();me.tp=0;me.hp=10;trink(me,'saft',o);const h=me.hp>40;me.ac=9;trink(me,'energy',o);
+          const w=()=>{let m=0;for(let i=0;i<40;i++){G.time+=.2;bul=[];me.a=0;volley(WEP.rifle);for(const q of bul)m=Math.max(m,Math.abs(Math.atan2(q.vy,q.vx)))}return m};const n=w();trink(me,'bier',o);const v=w();me.bi=0;
+          return b>a*1.15&&c>b*1.05&&h&&me.ac===0&&v>n+.12&&v<n+.45&&me.a===0}"""))
         s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
