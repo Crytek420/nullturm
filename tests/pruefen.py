@@ -106,6 +106,11 @@ def browser():
           L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+60,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-60);addE('brute',me.x,me.y-110);const e=ens[1];e.hp=e.max=9e4;e.stun=99;
           ability();const a=mates.map(m=>m.k).sort().join()==='hund,miez,sau'&&ens.length===1&&L.obj[0].u===2&&!L.pr.length;for(let i=0;i<240;i++)stepMates(1/60);const b=e.hp<9e4;for(const m of mates)m.left=0;stepMates(1/60);
           return a&&b&&!mates.length&&L.obj[0].u===0&&L.pr.length===1}"""))
+        pruefe("Raucherpause: keiner schießt, danach geht es weiter", s.evaluate("""()=>{run.floor=4;enter();G.faT=G.ro=0;ens=[];mates=[];me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=(L.w>>1)+i,y=(L.h>>1)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;haz=[];L.pr=[];
+          L.obj=[{k:'kippen',x:me.x+30,y:me.y,a:0,u:0}];addE('guard',me.x,me.y-130);addE('brute',me.x+40,me.y-90);for(const e of ens)e.alert=true;run.earn=9;me.inv=0;me.hp=me.st.hp;me.sh=0;bul.push({x:me.x,y:me.y-20,vx:0,vy:200,r:4,d:9,l:2,en:1,h:[]});
+          useObj();const hp=me.hp,eh=ens.map(e=>e.hp).join(),x=ens.map(e=>[e.x,e.y].map(Math.round)).join();const a=G.rauch>8&&run.earn===5&&L.obj[0].u===1;let gut=true;
+          for(let i=0;i<60*8;i++){me.fire=true;stepP(me,1/60);step(1/60);if(bul.some(b=>b.l>0))gut=false}gut=gut&&me.hp===hp&&ens.map(e=>e.hp).join()===eh&&ens.map(e=>[e.x,e.y].map(Math.round)).join()===x;
+          let da=false;me.inv=99;for(let i=0;i<60*6;i++){step(1/60);da=da||bul.length>0||ens.some(e=>e.wd>0)}return a&&gut&&da&&!(G.rauch>0)}"""))
         pruefe("Getränke wirken: Tempo, Leben, Schwanken", s.evaluate("""()=>{ens=[];bul=[];me.wep=mkW('rifle',5);calc(me);use(me);me.am=20;me.sl=0;L.obj=[];me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;const o={x:me.x,y:me.y},X=me.x,Y=me.y;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=Math.floor(X/T)+i,y=Math.floor(Y/T)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}L.mach=[];L.br=null;const weg=()=>{me.x=X;me.y=Y;me.mx=0;me.my=1;for(let i=0;i<9;i++)moveP(me,1/60);const d=me.y-Y;me.x=X;me.y=Y;me.my=0;return d};
           const a=weg();trink(me,'cola',o);const b=weg();trink(me,'kaffee',o);const c=weg();me.tp=0;me.hp=10;trink(me,'saft',o);const h=me.hp>40;me.ac=9;trink(me,'energy',o);
           const w=()=>{let m=0;for(let i=0;i<40;i++){G.time+=.2;bul=[];me.a=0;volley(WEP.rifle);for(const q of bul)m=Math.max(m,Math.abs(Math.atan2(q.vy,q.vx)))}return m};const n=w();trink(me,'bier',o);const v=w();me.bi=0;
@@ -181,6 +186,10 @@ def browser():
         pruefe("Auftritt läuft bei beiden", warte(h, "G.mode==='film'&&!$('skip').hidden") and warte(g, "G.mode==='film'&&$('skip').hidden"))
         h.evaluate("filmAus()")
         pruefe("Überspringen gilt für beide", warte(h, "G.mode==='play'&&!KF") and warte(g, "G.mode==='play'&&!KF&&!$('hud').hidden"))
+        h.evaluate("()=>{run.floor=4;enter()}")
+        warte(g, "run.floor===4&&G.mode==='play'")
+        h.evaluate("rauchen()")
+        pruefe("Raucherpause gilt auch beim Gast", warte(g, "G.rauch>0"))
         h.evaluate("()=>{run.floor=20;enter()}")
         pruefe("Gast steht wieder im Keller", warte(g, "run.floor===20&&!!L.boss&&ens.some(e=>e.k==='rack')"))
         pruefe("Gast kommt bis in den Keller", g.evaluate("run.floor===20&&ens.some(e=>e.k==='rack')&&L.obj.some(o=>o.k==='klontank')"))
