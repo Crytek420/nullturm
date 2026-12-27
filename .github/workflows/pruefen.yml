@@ -1,10 +1,12 @@
 name: Prüfen
 on:
   pull_request:
-  push:
-    branches: [dev]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 permissions:
   contents: read
+concurrency:
+  group: pruefen-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   pruefen:
     runs-on: ubuntu-latest
@@ -18,3 +20,38 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.55.0   # Chrome ist auf dem Rechner schon dabei
       - run: python3 tests/pruefen.py
+
+  # Nur für Zweige im eigenen Repo. Vorschläge von außen liest erst eine KI gegen
+  zusammenfuehren:
+    needs: pruefen
+    if: >-
+      github.event.pull_request.base.ref == 'dev' && !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      TEXT: ${{ github.event.pull_request.body }}
+    steps:
+      - name: Regeln prüfen
+        run: |
+          verboten=$(gh pr diff "$PR" --name-only | grep -E '^\.github/|^version\.json$|\.apk$|^CHANGELOG\.md$' || true)
+          if [ -n "$verboten" ]; then echo "::error::Diese Dateien gehen nicht automatisch nach dev: $verboten"; exit 1; fi
+          python3 - <<'P'
+          import os, re, sys
+          t = re.sub(r"<!--.*?-->", "", os.environ["TEXT"].replace("\r", ""), flags=re.S)
+          m = re.search(r"^## Für Spieler[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M)
+          if not m or not m[1].strip():
+              sys.exit("::error::Im Pull Request fehlt der Abschnitt „Für Spieler“. Daraus wird der Changelog.")
+          P
+      - name: Nach dev zusammenführen
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$SHA"
+      - name: Freigabe anstoßen
+        run: gh workflow run frage.yml --ref main

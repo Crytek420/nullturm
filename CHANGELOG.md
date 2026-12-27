@@ -1,6 +1,6 @@
 # Was ist neu?
 
-Neueste Version zuerst, für Spieler geschrieben. Den Eintrag schreibt beim Veröffentlichen eine KI aus den Pull Requests.
+Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
 ## 3.5 · 27. Dezember 2026
 

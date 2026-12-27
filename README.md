@@ -21,13 +21,12 @@ An diesem Repo arbeiten KI-Agenten und Menschen gemeinsam. **Vor der ersten Änd
 | Eingeladene Mitarbeiter | Zusätzlich eigene Zweige direkt im Repo anlegen |
 | Crytek420 | Entscheidet, was live geht |
 
-So kommt eine Änderung ins Spiel:
+So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
 
-1. **Bauen:** Eigener Zweig von `dev`, eine Sache pro Zweig.
-2. **Vorschlagen:** Pull Request nach `dev`. Die Vorlage fragt ab, was Spieler davon merken.
-3. **Prüfen:** Die Tests laufen automatisch. Eine zweite KI liest gegen und führt zusammen.
-4. **Freigeben:** Für eine neue Version fasst eine KI alles zu einem Changelog zusammen. Crytek420 schaut kurz drüber.
-5. **Live:** Nach dem Ja führt die KI `dev` in `main` zusammen und baut die App. Alles auf `main` ist sofort für alle spielbar.
+1. **Bauen:** Eigener Zweig von `dev`, eine Sache pro Zweig, Pull Request nach `dev`.
+2. **Prüfen:** GitHub testet jeden Pull Request. Ist alles grün, wird er automatisch nach `dev` übernommen. Vorschläge von außen liest vorher eine KI gegen.
+3. **Fragen:** GitHub schickt Crytek420 eine kurze Zusammenfassung mit der Frage „ja oder nein?“.
+4. **Live:** Nach dem Ja erhöht GitHub die Version, baut und signiert die App, schreibt den Changelog und stellt alles online.
 
 ## Schnellstart
 
@@ -49,8 +48,9 @@ Es gibt keinen Build-Schritt und keine Abhängigkeiten. Das ganze Spiel steckt i
 | `index.html` | Das komplette Spiel: HTML, CSS und JavaScript |
 | `AGENTS.md` | Anleitung für KI-Agenten |
 | `CHANGELOG.md` | Neuerungen je Version, für Spieler geschrieben |
+| `.github/` | Die Automatik: prüfen, fragen, veröffentlichen |
 | `tests/pruefen.py` | Automatische Prüfung: Start, Basis, Mehrspieler, Versionen |
 | `version.json` | Neueste Version, danach fragt das Update im Spiel |
 | `Nullturm.apk`, `Nullturm-<Version>.apk` | Signierte Android-App, entsteht nur beim Veröffentlichen |
 
-Die Android-Hülle und der Signaturschlüssel liegen absichtlich nicht hier.
+Der Quellcode der Android-Hülle und der Signaturschlüssel liegen nicht hier. Beim Veröffentlichen wird nur das Spiel in der vorhandenen App ausgetauscht.
