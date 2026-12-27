@@ -1,0 +1,41 @@
+name: Probe
+on: pull_request
+permissions:
+  contents: read
+  issues: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Schlüssel da?
+        env:
+          S: ${{ secrets.NT_SCHLUESSEL }}
+          P: ${{ secrets.NT_PASS }}
+        run: |
+          [ -n "$S" ] && echo "NT_SCHLUESSEL ist da" || echo "NT_SCHLUESSEL fehlt"
+          [ -n "$P" ] && echo "NT_PASS ist da" || echo "NT_PASS fehlt"
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FRAGE: 3
+        run: |
+          git config user.name probe; git config user.email probe@example.invalid
+          python3 .github/skripte/freigabe.py stand
+          python3 .github/skripte/freigabe.py vorbereiten "$(grep '^sha=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+      - name: App bauen und signieren
+        env:
+          NT_SCHLUESSEL: ${{ secrets.NT_SCHLUESSEL }}
+          NT_PASS: ${{ secrets.NT_PASS }}
+        run: |
+          python3 .github/skripte/app_bauen.py Nullturm.apk index.html "$RUNNER_TEMP/neu.apk" ${{ steps.v.outputs.nummer }} ${{ steps.v.outputs.version }}
+          cp "$RUNNER_TEMP/neu.apk" "Nullturm-${{ steps.v.outputs.version }}.apk"
+      - run: pip install -q playwright==1.55.0 && python3 tests/pruefen.py
