@@ -59,6 +59,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
+| Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
@@ -79,12 +80,14 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Effekte, die alle sehen sollen, gehen über `addB()`, `say()`, `sfx()` und `ev()`. Neue Arten von Ereignissen brauchen einen Eintrag in `guestMsg()`.
 - Ändert sich, was Geräte austauschen, muss `PROT` um eins steigen, einmal pro Veröffentlichung. Sonst spielen alte und neue Version gegeneinander kaputt.
 - Alles vom Netz ist fremde Eingabe: durch `cleanHero()`, `cleanW()`, `cleanG()`, `ci()` und `cleanName()` schicken.
+- Bereit ist ein Gast erst, wenn er in seiner Basis im Aufzug steht (`c.r`, Nachricht `rdy`). Wer es nicht ist, bleibt beim Start zurück und kommt in einem späteren Abschnitt nach.
 - Bis zu zehn Spieler (`MAXS`). Neue Daten in `snapOut()` kosten den Gastgeber Upload mal neun.
 
 ## Geschichte: „Mitarbeiter des Monats“
 
 - Zeigen statt schreiben. Es gibt nur die Texte im Block `texte`, keine weiteren Sprüche oder Kommentare erfinden.
 - Filme (`film()`, Modus `film`) gibt es nur am Anfang, vor jedem Boss und als kurze Kamerafahrt. Sie laufen ohne Ladepause aus dem Spiel heraus, sind überspringbar und kommen je Durchgang nur einmal (`once('fs1')`). Stil: Standbild, Explosionen, Name in Riesenbuchstaben (`auftritt()`). Im Mehrspieler startet und überspringt nur der Gastgeber (`bf`, `fe`).
+- Firmensprüche an den Wänden (`sprueche` im Block `texte`, `DEK.spruch`) sind trocken und ironisch, höchstens zwei kurze Sätze. Neue sind willkommen.
 - Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden.
 - Hinweise (`TIP`) halten das Spiel an, bis man sie bestätigt. `TZIEL` sagt, wohin die Kamera dabei fährt. Im Mehrspieler gibt es keine.
 - HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
@@ -109,3 +112,5 @@ So will Crytek420 das Spiel haben:
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
 - Möbel und Schränke bekommen keine Gesichter.
 - Kurze, einfache Sätze im Spiel, keine Fachwörter.
+- Die Währung heißt **Schmeckes**.
+- Schalter und Regler kommen auf die Seite „Einstellungen“, nicht ins Haupt- oder Pausemenü.

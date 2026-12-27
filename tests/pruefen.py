@@ -127,6 +127,22 @@ def browser():
         pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
           return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
         s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Einstellungen", breit, hoch)
+            pruefe(f"Einstellungen: Regler, Schalter, zurück ins Menü, {lage}", s.evaluate("""()=>{menu();ACT.ein();const q=k=>pin.querySelector(k),z=(k,v)=>{const r=q(`[data-r=${k}]`);r.value=v;r.oninput()};const passt_=panel.scrollWidth<=panel.clientWidth+1&&[...pin.querySelectorAll('button,.er')].every(b=>b.offsetHeight>=40);
+              z('mu',0);z('wa',50);z('so',100);const a=laut('mu')===0&&laut('wa')>.2&&laut('wa')<.5&&laut('so')===1&&save.snd;q('[data-e=wack]').click();G.shake=0;shake(9);const b=G.shake===0;q('[data-e=blt]').click();const c=!bloodOn();q('[data-e=gr]').click();const d=q('[data-e=gr] i').textContent==='Immer scharf';
+              const e=ein('mu')===0&&JSON.parse(localStorage.getItem(SKEY(slot))).ein.mu===0;$('eZ').click();return passt_&&a&&b&&c&&d&&e&&!$('menu').hidden}"""))
+            pruefe(f"Einstellungen: aus der Pause und zurück, {lage}", s.evaluate("()=>{stS().s=['gintro'];hub();pause();ACT.ein();const a=!!$('eZ');$('eZ').click();return a&&G.mode==='pause'&&!!pin.querySelector('[data-a=resume]')&&!$('eZ')}"))
+            s.close()
+        s = seite("Waffenshop")
+        pruefe("Waffenshop: kaufen, alte Waffe in den Schrank, zahlen", s.evaluate("""()=>{stS().s=['gintro'];save.cr=9000;hub();const auf=()=>{const m=L.mach.find(m=>m.k==='waf');use(me);openMach(me,m);return m},m=auf(),of=m.of[me.id],alt=[me.wep.k,me.w2.k],n=save.stash.length,c=wPreis(of[0],0),neu=of[0].k;
+          pin.querySelector('[data-m=wkauf]').click();const a=me.wep.k===neu&&me.w2.k===alt[1]&&save.cr===9000-c&&save.stash.length===n+1&&save.stash.at(-1).k===alt[0]&&of[0]===null&&save.hero.w1.k===neu;
+          pin.querySelector('[data-wf="3"]').click();const h=of[3].k;pin.querySelector('[data-m=wkauf]').click();const b=me.hw?.k===h&&me.hw.am>0;save.cr=0;machDo(me,'wkauf','1');const d=!!of[1]&&save.cr===0;pin.querySelector('[data-m=close]').click();return a&&b&&d&&G.mode==='play'}"""))
+        pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<40;i++){run.floor=[2,4,8,14][i%4];enter();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
+        s.close()
+        s = seite("Tafeln")
+        pruefe("Firmensprüche hängen in jedem Standort, keiner doppelt", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const r=[];for(const f of[1,2,4,7,10,13,16]){run.floor=f;enter();const l=L.obj.filter(o=>o.k==='spruch');for(const k in WBI)if(k.startsWith('spr'))delete WBI[k];for(const o of l){o.vs=1;DEK.spruch(o)}r.push(l.length>0&&Object.keys(WBI).filter(k=>k.startsWith('spr')).length===l.length)}return r.every(Boolean)&&TXT.sprueche.length>=20}"""))
+        s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
         gut = warte(s, "G.mode==='pause'&&!!$('tOk')&&!$('tOk').disabled")
@@ -169,8 +185,22 @@ def browser():
         antwort = g.evaluate("async o=>{N.guest=true;N.host=false;N.code='';N.view='join';const[c,a]=await mkAnswer(o,false);N.conns=[c];c.fail=()=>{};return a}", angebot)
         h.evaluate("a=>{N.ans=1;scanned(a)}", antwort)
         pruefe("Gast kommt in seine eigene Basis", warte(g, "G.mode==='play'&&!!N.heim&&N.guest"))
-        h.evaluate("()=>{raumAuf();NET.go()}")
-        pruefe("Runde startet beim Gastgeber", warte(h, "G.mode==='play'&&run.floor===1&&ps.length===2"))
+        # Wer noch in der Basis ist, wird angezeigt, nicht mitgerissen und kann nachkommen
+        h.evaluate("raumAuf()")
+        pruefe("Gastgeber sieht, wer noch in der Basis ist", warte(h, "/Gast.* noch in der Basis/.test(pin.innerText)&&!!pin.querySelector('[data-net=wart]')&&panel.scrollWidth<=panel.clientWidth+1"))
+        h.evaluate("NET.go()")
+        pruefe("Früher starten lässt den Gast in seiner Basis", warte(h, "G.mode==='play'&&run.floor===1&&ps.length===1&&!N.heim") and warte(g, "N.running&&N.heim&&G.mode==='play'"))
+        g.evaluate("raumAuf()")
+        pruefe("Gastgeber merkt, dass der Gast bereit ist", warte(h, "N.conns[0].r===1"))
+        h.evaluate("()=>{for(const p of ps)p.inv=1e9;floorDone()}")
+        pruefe("Gast kommt im nächsten Abschnitt dazu", warte(h, "G.mode==='play'&&run.floor===2&&ps.length===2") and warte(g, "G.mode==='play'&&!N.heim&&run.floor===2&&ps.length===2"))
+        h.evaluate("ACT.again()")
+        pruefe("Danach sind beide wieder in der Basis und keiner ist bereit", warte(g, "N.heim&&G.mode==='play'&&run.floor===0") and warte(h, "N.heim&&!N.conns[0].r"))
+        h.evaluate("()=>{raumAuf();NET.wart()}")
+        g.wait_for_timeout(600)
+        gewartet = h.evaluate("G.mode==='lobby'&&!!N.wart")
+        g.evaluate("raumAuf()")
+        pruefe("Warten startet von selbst, sobald alle bereit sind", gewartet and warte(h, "G.mode==='play'&&run.floor===1&&ps.length===2"))
         pruefe("Runde startet beim Gast", warte(g, "G.mode==='play'&&run&&run.floor===1&&ps.length===2&&!N.heim"))
         h.evaluate("()=>{const p=ps[1];pick_.push({k:'wep',w:mkW('tesla',9,3),x:p.x+20,y:p.y})}")
         warte(g, "!!me.near")
