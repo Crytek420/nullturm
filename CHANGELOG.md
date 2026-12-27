@@ -2,6 +2,14 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.1 · 27. Dezember 2026
+
+- Einstellungen: Musik, Waffen und alles andere einzeln leiser stellen. Dazu Schärfe, Zielhilfe, Filme, Hinweise und mehr, alles auf einer Seite.
+- Bonuspunkte heißen jetzt Schmeckes.
+- Neuer Waffenshop in der Basis und in den Abschnitten. Der Item-Shop heißt jetzt Ausrüstungsshop.
+- Zusammen spielen: Der Gastgeber sieht, wer bereit ist, kann auf die anderen warten oder schon starten. Wer noch in der Basis ist, kommt später nach.
+- Neue Tafeln mit 24 Firmensprüchen.
+
 ## 4.0 · 27. Dezember 2026
 
 - Updates laden jetzt direkt in der App. Kein Umweg mehr über den Browser.
