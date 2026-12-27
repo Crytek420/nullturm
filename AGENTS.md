@@ -49,17 +49,19 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 | Bereich | Einstieg |
 |---|---|
-| Ablauf | `hub()` Basis, `start()` Runde, `enter()` Etage betreten, `next()`, `floorDone()`, `gameOver()`, `frame()` |
-| Zustand | `G` Spiel, `L` Etage, `run` Durchgang, `me` eigene Figur, `ps` alle Spieler, `ens` Gegner, `save` Spielstand |
+| Ablauf | `hub()` Basis, `start()` Runde, `enter()` Abschnitt betreten, `next()`, `floorDone()`, `gameOver()`, `frame()` |
+| Zustand | `G` Spiel, `L` Abschnitt, `run` Durchgang, `me` eigene Figur, `ps` alle Spieler, `ens` Gegner, `save` Spielstand |
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
-| Gegner | `EN` Werte, `klug()` Verhalten, `BO` Wächter |
+| Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
-| Körper | `BIO` und `PERK` Biohacks, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
+| Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
+| Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
+| Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
-`T = 48` Pixel pro Kachel.
+`T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
 
 ## Mehrspieler
 
@@ -69,6 +71,14 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Ändert sich, was Geräte austauschen, muss `PROT` um eins steigen, einmal pro Veröffentlichung. Sonst spielen alte und neue Version gegeneinander kaputt.
 - Alles vom Netz ist fremde Eingabe: durch `cleanHero()`, `cleanW()`, `cleanG()`, `ci()` und `cleanName()` schicken.
 - Bis zu zehn Spieler (`MAXS`). Neue Daten in `snapOut()` kosten den Gastgeber Upload mal neun.
+
+## Geschichte: „Mitarbeiter des Monats“
+
+- Zeigen statt schreiben. Es gibt nur die Texte im Block `texte`, keine weiteren Sprüche oder Kommentare erfinden.
+- Nichts aus der Geschichte hält das Spiel an oder nimmt die Steuerung. Einblendungen dauern höchstens drei Sekunden.
+- HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
+- Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Personalnummer (`stS().nr`) steigt mit jedem Tod.
+- Der Spieler spricht nie. Amtssprache ist Deutsch.
 
 ## Fallen
 

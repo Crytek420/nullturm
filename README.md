@@ -1,13 +1,13 @@
 # Nullturm
 
-Neon-Shooter von oben fürs Handy: Etage für Etage nach oben, allein oder mit bis zu zehn Leuten.
+Neon-Shooter von oben fürs Handy: Du bist der Mitarbeiter des Monats, und dein letzter Auftrag heißt „Alle feuern“. Allein oder mit bis zu zehn Leuten.
 
 **[Jetzt im Browser spielen](https://crytek420.github.io/nullturm/)** · [App für Android laden](https://crytek420.github.io/nullturm/Nullturm.apk) · [Was ist neu?](CHANGELOG.md)
 
 ## Das Spiel
 
-- Vier Welten mit immer neuen Etagen, dazu eine letzte. Alle fünf Etagen wartet ein Wächter.
-- Waffen mit austauschbaren Modulen, Biohacks für den Körper, Ausrüstung und elf Spezialfähigkeiten.
+- Sechs Standorte eines Konzerns mit immer neuen Karten. An jedem wartet ein Vorstand mit eigenen Tricks, danach ein Finale mit drei Enden.
+- Waffen mit austauschbaren Modulen, Benefits für den Körper, Ausrüstung und elf Spezialfähigkeiten.
 - Zusammen spielen übers Internet, im selben WLAN oder per Hotspot. Jeder hat dabei seine eigene Basis.
 - Kein Download nötig: Es läuft in jedem aktuellen Browser auf Android, iPhone und Computer.
 
