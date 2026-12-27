@@ -143,6 +143,11 @@ def browser():
         s = seite("Tafeln")
         pruefe("Firmensprüche hängen in jedem Standort, keiner doppelt", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const r=[];for(const f of[1,2,4,7,10,13,16]){run.floor=f;enter();const l=L.obj.filter(o=>o.k==='spruch');for(const k in WBI)if(k.startsWith('spr'))delete WBI[k];for(const o of l){o.vs=1;DEK.spruch(o)}r.push(l.length>0&&Object.keys(WBI).filter(k=>k.startsWith('spr')).length===l.length)}return r.every(Boolean)&&TXT.sprueche.length>=20}"""))
         s.close()
+        s = seite("Spielzeit")
+        pruefe("Spielzeit zählt nur beim Spielen und geht nicht verloren", s.evaluate("""()=>{const alt=frame;frame=()=>{};save.zeit=0;menu();for(let i=0;i<50;i++)zeitZu(.1);const a=zeitS(save)===0;stS().s=['gintro'];hub();for(let i=0;i<105;i++)zeitZu(.1);zeitZu(500);const b=zeitS(save)===10;
+          save.zeit=7560;const c=cleanSave(JSON.parse(JSON.stringify(save))).zeit===7560&&cleanSave({cr:1,up:{}}).zeit===0;const d=zeitT(7560)==='2,1 Stunden'&&zeitT(1500)==='25 Minuten'&&zeitT(3700)==='1 Stunde'&&zeitT(4500000)==='1.250 Stunden'&&zeitT(20)==='';
+          menu();const e=$('best').textContent.includes('2,1 Stunden gespielt');KO.slot=slot;const n=cleanSave(save);n.zeit=60;koNimm(n,1);const f=zeitS(save)===7560;KO={};return a&&b&&c&&d&&e&&f}"""))
+        s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
         gut = warte(s, "G.mode==='pause'&&!!$('tOk')&&!$('tOk').disabled")
@@ -188,6 +193,9 @@ def browser():
         # Wer noch in der Basis ist, wird angezeigt, nicht mitgerissen und kann nachkommen
         h.evaluate("raumAuf()")
         pruefe("Gastgeber sieht, wer noch in der Basis ist", warte(h, "/Gast.* noch in der Basis/.test(pin.innerText)&&!!pin.querySelector('[data-net=wart]')&&panel.scrollWidth<=panel.clientWidth+1"))
+        g.evaluate("save.zeit=45000")
+        g.evaluate("N.hs=''")
+        pruefe("Gastgeber sieht die Spielzeit des Gasts", warte(h, "/12 Std\\./.test(pin.innerText)"))
         h.evaluate("NET.go()")
         pruefe("Früher starten lässt den Gast in seiner Basis", warte(h, "G.mode==='play'&&run.floor===1&&ps.length===1&&!N.heim") and warte(g, "N.running&&N.heim&&G.mode==='play'"))
         g.evaluate("raumAuf()")

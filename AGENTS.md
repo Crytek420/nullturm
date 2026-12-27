@@ -59,6 +59,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
+| Spielzeit | `save.zeit` in Sekunden, `zeitZu()` zählt, `zeitT()` schreibt sie aus |
 | Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
