@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.0 · 27. Dezember 2026
+
+- Updates laden jetzt direkt in der App. Kein Umweg mehr über den Browser.
+- Zigarettenautomat: Erstma eene roochen. Neun Sekunden rauchen alle, und keiner schießt.
+- Tierbändiger: Du bändigst jetzt einen Hund, eine Katze und ein Schwein. Sie haben einen Lebensbalken und bleiben bei dir, bis er leer ist.
+
 ## 3.9 · 27. Dezember 2026
 
 - Feste Personalnummer für jedes Konto, der Reihe nach vergeben. Wer stirbt, wird Klon 2, 3 und so weiter.
