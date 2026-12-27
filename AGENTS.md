@@ -59,6 +59,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
+| Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
@@ -109,3 +110,5 @@ So will Crytek420 das Spiel haben:
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
 - Möbel und Schränke bekommen keine Gesichter.
 - Kurze, einfache Sätze im Spiel, keine Fachwörter.
+- Die Währung heißt **Schmeckes**.
+- Schalter und Regler kommen auf die Seite „Einstellungen“, nicht ins Haupt- oder Pausemenü.

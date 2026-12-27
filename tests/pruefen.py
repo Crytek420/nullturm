@@ -127,6 +127,13 @@ def browser():
         pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
           return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
         s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Einstellungen", breit, hoch)
+            pruefe(f"Einstellungen: Regler, Schalter, zurück ins Menü, {lage}", s.evaluate("""()=>{menu();ACT.ein();const q=k=>pin.querySelector(k),z=(k,v)=>{const r=q(`[data-r=${k}]`);r.value=v;r.oninput()};const passt_=panel.scrollWidth<=panel.clientWidth+1&&[...pin.querySelectorAll('button,.er')].every(b=>b.offsetHeight>=40);
+              z('mu',0);z('wa',50);z('so',100);const a=laut('mu')===0&&laut('wa')>.2&&laut('wa')<.5&&laut('so')===1&&save.snd;q('[data-e=wack]').click();G.shake=0;shake(9);const b=G.shake===0;q('[data-e=blt]').click();const c=!bloodOn();q('[data-e=gr]').click();const d=q('[data-e=gr] i').textContent==='Immer scharf';
+              const e=ein('mu')===0&&JSON.parse(localStorage.getItem(SKEY(slot))).ein.mu===0;$('eZ').click();return passt_&&a&&b&&c&&d&&e&&!$('menu').hidden}"""))
+            pruefe(f"Einstellungen: aus der Pause und zurück, {lage}", s.evaluate("()=>{stS().s=['gintro'];hub();pause();ACT.ein();const a=!!$('eZ');$('eZ').click();return a&&G.mode==='pause'&&!!pin.querySelector('[data-a=resume]')&&!$('eZ')}"))
+            s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
         gut = warte(s, "G.mode==='pause'&&!!$('tOk')&&!$('tOk').disabled")
