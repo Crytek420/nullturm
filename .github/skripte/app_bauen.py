@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Setzt das aktuelle Spiel in die vorhandene App ein, erhöht die Version und signiert neu.
+"""Setzt das aktuelle Spiel in die App ein, setzt die Version und signiert.
+Der Android-Teil kommt aus app/huelle.apk. Fehlt sie, aus der alten App.
 Aufruf: app_bauen.py <alte.apk> <index.html> <neue.apk> <Nummer> <Version>
 Braucht NT_SCHLUESSEL (Schlüsseldatei als Base64) und NT_PASS, dazu zipalign und apksigner."""
 import base64, os, re, struct, subprocess, sys, tempfile, zipfile
@@ -59,6 +60,8 @@ def manifest(b, nummer, version):
 
 
 def bauen(alt, seite, ziel, nummer, version):
+    huelle = Path("app/huelle.apk")
+    alt = huelle if huelle.exists() else alt
     html = "".join(z for z in Path(seite).read_text(encoding="utf-8").splitlines(True)
                    if not re.match(r'<link rel="(manifest|icon|apple-touch-icon)"', z))
     assert f"const VER={nummer};" in html and f"const VNAME='{version}'" in html, "Version in index.html passt nicht"
