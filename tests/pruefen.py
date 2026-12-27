@@ -107,6 +107,14 @@ def browser():
           const w=()=>{let m=0;for(let i=0;i<40;i++){G.time+=.2;bul=[];me.a=0;volley(WEP.rifle);for(const q of bul)m=Math.max(m,Math.abs(Math.atan2(q.vy,q.vx)))}return m};const n=w();trink(me,'bier',o);const v=w();me.bi=0;
           return b>a*1.15&&c>b*1.05&&h&&me.ac===0&&v>n+.12&&v<n+.45&&me.a===0}"""))
         s.close()
+        s = seite("Nummer")
+        pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
+          return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
+        s.close()
+        s = seite("iPhone")
+        pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
+          const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
+        s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")
         gut = warte(s, "G.mode==='pause'&&!!$('tOk')&&!$('tOk').disabled")
@@ -138,7 +146,7 @@ def browser():
             weiter = "run.floor===1&&run.loop===1&&run.rb===2000" if k == 2 else "run.floor===0"
             pruefe(f"Ende {k}: danach geht es weiter", warte(s, f"G.mode==='play'&&!L.ende&&{weiter}", 40000))
         s.evaluate("()=>{stS().lp=0;run={...newRun(),floor:7};me=mkMe();ps=[me];next();me.sh=me.inv=0;hurtP(1e9)}")
-        pruefe("Tod: neuer Klon, neue Nummer, gleicher Standort", warte(s, "run.floor===0&&stS().nr===2&&startF()===7", 30000))
+        pruefe("Tod: neuer Klon, gleicher Standort", warte(s, "run.floor===0&&stS().nr===2&&startF()===7", 30000))
         s.context.close()
 
         h, g = seite("Gastgeber"), seite("Gast")

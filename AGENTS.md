@@ -80,7 +80,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden.
 - Hinweise (`TIP`) halten das Spiel an, bis man sie bestätigt. `TZIEL` sagt, wohin die Kamera dabei fährt. Im Mehrspieler gibt es keine.
 - HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
-- Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Personalnummer (`stS().nr`) steigt mit jedem Tod.
+- Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Die Personalnummer (`KO.p`) ist fest: eine je Konto, der Reihe nach vergeben von `meine_nummer()` in der Datenbank. Ohne Konto steht „Aushilfe“ da. Tode zählt `stS().nr` als „Klon 2, 3 …“.
 - Der Spieler spricht nie. Amtssprache ist Deutsch.
 
 ## Fallen
@@ -90,7 +90,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Bilder für Geräte ohne WebGL mitdenken: `usable3()`.
 - Menüs müssen hoch und quer passen, ab 390 × 844 und 844 × 390 Pixel. Tippflächen mindestens 40 Pixel.
 - Keine Fremdbibliotheken nachladen. Das Spiel muss ohne Internet laufen.
-- Die Datenbank (Supabase) nicht verändern. Der Schlüssel im Code ist der öffentliche.
+- Die Datenbank (Supabase) nur ändern, wenn Crytek420 es ausdrücklich will. Tabellen: `saves`, `lobbies`, `personal`. Der Schlüssel im Code ist der öffentliche.
 
 ## Geschmack
 
