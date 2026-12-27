@@ -2,6 +2,10 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 3.6 · 27. Dezember 2026
+
+- Offene Räume heißen jetzt richtig: „Lukas’ Raum“ statt „Lukass Raum“.
+
 ## 3.5 · 27. Dezember 2026
 
 - **Eigene Basis im Mehrspieler:** Raum öffnen oder beitreten, und du stehst in deiner Basis mit deinem Spielstand.
