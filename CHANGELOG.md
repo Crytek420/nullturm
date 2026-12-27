@@ -2,6 +2,10 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 3.7 · 27. Dezember 2026
+
+- Neue Geschichte: Du bist der Mitarbeiter des Monats und feuerst alle. Sechs neue Standorte mit sechs Vorständen, danach ein Finale mit drei Enden.
+
 ## 3.6 · 27. Dezember 2026
 
 - Offene Räume heißen jetzt richtig: „Lukas’ Raum“ statt „Lukass Raum“.

@@ -1722,7 +1722,7 @@ const TIP=[
 function stepTip(dt){if(G.mode!=='play'||!run||!me||me.down&&ps.length<2)return;tpG-=dt;if((tpT-=dt)>0)return;tpT=.35;if(RC||RQ.length||tpG>0)return;const s=tipS();for(const[id,n,ic,t,f,b]of TIP){if(s.includes(id)||!f())continue;s.push(id);store();{const q=t();RQ.push({t:q,n,ic,l:2.6+q.length*.058})}tpG=9;if(b){$(b).classList.add('hin');setTimeout(()=>$(b).classList.remove('hin'),6000)}return}}
 function tipBild(cv_,ic){const x=cv_.getContext('2d'),z=cv_.width;x.fillStyle='#1b1a10';x.fillRect(0,0,z,z);const[k,v]=[ic.slice(0,ic.indexOf(':')),ic.slice(ic.indexOf(':')+1)];if(k==='oa'){const im=OA[v]||PA[v];if(im)x.drawImage(im,-z*.1,-z*.1,z*1.2,z*1.2)}else if(k==='ma'){x.save();x.translate(z*.14,z*.14);x.scale(z*.03,z*.03);x.strokeStyle='#ffe14a';x.lineWidth=2;x.lineCap=x.lineJoin='round';x.stroke(MA[v].p);x.restore()}else{x.fillStyle='#ffe14a';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${z*.62}px sans-serif`;x.fillText(v,z/2,z*.54);x.textBaseline='alphabetic'}}
 // ---------- Online: Räume über das Internet, zusätzlich zu WLAN und Hotspot ----------
-const VNAME='3.6';const VER=27;let UPD=null;
+const VNAME='3.7';const VER=28;let UPD=null;
 let ONL='https://crytek420.github.io/nullturm/';
 const olink=()=>web()||ONL;
 async function updTest(){try{const j=await(await fetch(ONL+'version.json',{cache:'no-store'})).json(),c=ci(j?.c,0,1e6);if(c>VER){UPD={c,v:String(j.v||'').slice(0,12),n:String(j.neu||'').slice(0,160)};updShow();updBan()}}catch(e){}}
