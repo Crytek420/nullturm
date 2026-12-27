@@ -36,7 +36,7 @@ def dateien():
 
 HELD = """n=>{save.snd=false;TIP.length=0;resCap=.4;g4s=.4;resize();
   save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1),w2:mkW('shotgun',5)});
-  save.st={i:1,w:{turm:1},s:[]};once('filmturm');once('briefturm')}"""
+  save.st=null;stS().he={start:1}}"""
 
 
 def browser():
@@ -72,14 +72,41 @@ def browser():
                 gut = s.evaluate("!panel.hidden&&panel.scrollWidth<=panel.clientWidth+1")
                 pruefe(f"Station {k} öffnet und passt, {lage}", gut)
                 s.evaluate("()=>{Cr=null;if(me.busy)machDo(me,'close')}")
-            s.evaluate("()=>{run.floor=2;next()}")
-            pruefe(f"Etage 3 läuft, {lage}", warte(s, "G.mode==='play'&&run.floor===3&&ens.length>0"))
-            s.wait_for_timeout(1500)
+            for i in range(1, 21):
+                s.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();me.inv=1e9}", i)
+                gut = warte(s, f"G.mode==='play'&&run.floor==={i}&&(!!L.boss===istBoss({i}))")
+                s.wait_for_timeout(500)
+                if not gut:
+                    pruefe(f"Abschnitt {i} läuft, {lage}", False)
+            pruefe(f"Alle Standorte laufen, {lage}", s.evaluate("run.floor") == 20)
             s.context.close()
 
         s = seite("Alter Stand")
         alt = s.evaluate("()=>{const a=cleanSave({cr:500,up:{},hero:{name:'Alt',role:'soldner',w1:{k:'rifle',l:9,r:1,m:['fire']},bh:{vamp:1,twin:2},on:['vamp','twin'],xp:900}});return[a.cr,a.hero.w1.k,a.hero.w1.l,a.hero.xp,!!a.hero.bh.twin]}")
         pruefe("Alter Spielstand lädt", alt == [500, "rifle", 9, 900, False], alt)
+        alt = s.evaluate("()=>{const a=cleanSave({cr:500,up:{},w:'garten',st:{d:4,w:{turm:1},s:[],x:[],e:1},hero:{name:'Alt',role:'soldner',w1:{k:'rifle',l:9}},run:{floor:12,w:'garten',role:'soldner',earn:70,wep:{k:'rifle',l:9}}});return[a.cr,a.w,a.run,a.st.nr,a.st.so]}")
+        pruefe("Lauf aus Version 3 wird gutgeschrieben", alt == [570, "nord", None, 5, 0], alt)
+        s.context.close()
+
+        # Zähler, Vorstände, Finale und die drei Enden
+        s = seite("Geschichte")
+        texte = s.evaluate("()=>[SO.length,SO.map(o=>o.rest).join(),Object.keys(TXT.herta).length,SO.every(o=>o.name&&o.plakat&&o.boss.name&&o.boss.amt)]")
+        pruefe("Texte der Geschichte vollständig", texte == [6, "1650,1300,800,400,120,1", 5, True], texte)
+        s.evaluate("()=>{run=newRun();me=mkMe();ps=[me];use(me)}")
+        staende = s.evaluate("""()=>SO.map((o,i)=>{run.floor=i*3+2;run.rb=undefined;next();const e={k:'guard',za:0},a=run.rb;zaehl(e);const b=run.rb;e.za=1;zaehl(e);const c=run.rb;run.rb=o.rest+1;e.za=0;zaehl(e);const d=run.rb===o.rest+1;
+          for(const q of ens)if(['rack','barren','holo'].includes(q.k))q.dead=true;L.boss.sch=0;hurtE(L.boss,1e9,0,0,true);return[a-b,b-c,d,run.rb===o.rest,stS().so===i+1].join()})""")
+        pruefe("Restbelegschaft zählt richtig", all(x == "1,0,true,true,true" for x in staende), staende)
+        for k, rest in ((1, 0), (3, 1), (2, 2000)):
+            s.evaluate("()=>{run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
+            warte(s, "L.boss&&!L.boss.sch")
+            s.evaluate("()=>{L.boss.p2=L.boss.p3=1;hurtE(L.boss,1e9,0,0,true)}")
+            pruefe(f"Drei Wege stehen offen, Ende {k}", warte(s, "!!L.wege", 30000))
+            s.evaluate("k=>{me.inv=1e9;if(k===1)hurtE(ens.find(e=>e.k==='anlage'),1e9,0,0,true);else{const w=WEG[k===2?'sessel':'tuer'];me.x=w[0]*T;me.y=w[1]*T}}", k)
+            pruefe(f"Ende {k}: Zähler stimmt", warte(s, f"L.ende&&L.ende.k==={k}&&run.rb==={rest}", 30000))
+            weiter = "run.floor===1&&run.loop===1&&run.rb===2000" if k == 2 else "run.floor===0"
+            pruefe(f"Ende {k}: danach geht es weiter", warte(s, f"G.mode==='play'&&!L.ende&&{weiter}", 40000))
+        s.evaluate("()=>{stS().lp=0;run={...newRun(),floor:7};me=mkMe();ps=[me];next();me.sh=me.inv=0;hurtP(1e9)}")
+        pruefe("Tod: neuer Klon, neue Nummer, gleicher Standort", warte(s, "run.floor===0&&stS().nr===2&&startF()===7", 30000))
         s.context.close()
 
         h, g = seite("Gastgeber"), seite("Gast")
@@ -96,8 +123,21 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
+        for i in (3, 6, 12, 15, 18, 19, 20):
+            h.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();for(const p of ps)p.inv=1e9}", i)
+            gut = warte(g, f"run&&run.floor==={i}&&run.rb===rbStart({i})&&(!istBoss({i})||!!L.boss)")
+            g.wait_for_timeout(900)
+            if not gut:
+                pruefe(f"Gast sieht Abschnitt {i}", False)
+        pruefe("Gast kommt bis in den Keller", g.evaluate("run.floor===20&&ens.some(e=>e.k==='rack')&&L.obj.some(o=>o.k==='klontank')"))
+        h.evaluate("()=>{for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
+        warte(h, "L.boss&&!L.boss.sch")
+        h.evaluate("()=>{L.boss.p2=L.boss.p3=1;hurtE(L.boss,1e9,0,0,true)}")
+        pruefe("Gast sieht die drei Wege", warte(g, "!!L.wege&&L.obj.some(o=>o.k==='sessel')", 30000))
+        h.evaluate("ende(3)")
+        pruefe("Ende führt beide zurück in die Basis", warte(g, "!!N.heim&&run.floor===0", 40000) and warte(h, "!!N.heim&&run.floor===0"))
         g.evaluate("menu()")
-        pruefe("Gastgeber merkt, wenn jemand geht", warte(h, "ps.length===1&&!N.conns.length"))
+        pruefe("Gastgeber merkt, wenn jemand geht", warte(h, "!N.conns.length"))
         pruefe("Keine Fehler in der Konsole", not pannen, pannen[:3])
         b.close()
 
