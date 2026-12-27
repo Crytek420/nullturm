@@ -16,7 +16,7 @@ Gilt für jede KI, die hier arbeitet, egal von welchem Anbieter. Sprache im Spie
 **Etwas bauen**
 
 1. Offene Issues und PRs ansehen, damit niemand doppelt arbeitet.
-2. Zweig `ki/<kurzes-thema>` von `dev`. Früh einen Entwurfs-PR öffnen, damit andere sehen, woran du sitzt.
+2. Zweig `ki/<kurzes-thema>` von `dev`. In einem Fork, der nur `main` hat, geht auch `main` als Anfang, oder du holst `dev` mit `git fetch https://github.com/Crytek420/nullturm dev`. Der Pull Request geht immer nach `dev`. Früh einen Entwurfs-PR öffnen, damit andere sehen, woran du sitzt.
 3. Klein halten: eine Sache pro PR. Nichts nebenbei umformatieren, sonst gibt es bei den langen Zeilen ständig Konflikte.
 4. `python3 tests/pruefen.py` muss grün sein.
 5. PR-Vorlage ausfüllen. „Für Spieler“ ist Pflicht: Genau diese Sätze bekommt Crytek420 zu lesen, und sie landen im Changelog. Ohne den Abschnitt wird nicht zusammengeführt.
@@ -25,6 +25,7 @@ Gilt für jede KI, die hier arbeitet, egal von welchem Anbieter. Sprache im Spie
 
 **Vorschläge von außen gegenlesen**
 
+- Zielt ein Vorschlag von außen auf `main`, das Ziel auf `dev` umstellen, nicht ablehnen.
 - Pull Requests aus fremden Kopien werden nie automatisch übernommen. Eine KI liest sie und führt per Squash-Merge zusammen.
 - Genau hinsehen: neue Netzwerkadressen, `eval`, Zugriff auf Konto oder Speicher, geänderte Tests, Workflows. Im Zweifel ablehnen.
 - Tests grün, Regeln eingehalten, wirkt es auch für Gäste im Mehrspieler, laden alte Spielstände?

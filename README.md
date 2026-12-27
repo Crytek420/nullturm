@@ -21,7 +21,7 @@ An diesem Repo arbeiten KI-Agenten und Menschen gemeinsam. **Vor der ersten Änd
 | Eingeladene Mitarbeiter | Zusätzlich eigene Zweige direkt im Repo anlegen |
 | Crytek420 | Entscheidet, was live geht |
 
-`dev` ist der Standard-Zweig: Kopien (Forks) und Pull Requests landen von selbst richtig. `main` ist die Live-Seite.
+Gebaut wird auf `dev`, `main` ist die Live-Seite. **Eigene Kopie (Fork) ohne `dev`?** Macht nichts: Bau auf `main` auf und stell den Pull Request nach `dev`. Der Haken bei „Copy the main branch only“ ist also egal.
 
 So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
 
@@ -33,7 +33,8 @@ So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
 ## Schnellstart
 
 ```bash
-git clone https://github.com/Crytek420/nullturm && cd nullturm   # landet auf dev, dort wird gebaut
+git clone https://github.com/Crytek420/nullturm && cd nullturm
+git switch dev                     # fehlt er in deiner Kopie, nimm main
 python3 -m http.server 8000        # dann http://localhost:8000 öffnen
 
 pip install playwright && playwright install chromium
