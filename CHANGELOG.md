@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 3.9 · 27. Dezember 2026
+
+- Feste Personalnummer für jedes Konto, der Reihe nach vergeben. Wer stirbt, wird Klon 2, 3 und so weiter.
+- iPhone: Der Vollbild-Knopf zeigt jetzt in drei Schritten, wie du ohne Safari-Leisten im Querformat spielst.
+
 ## 3.8 · 27. Dezember 2026
 
 - Filme: Ein kurzer Film am Anfang, und jeder Boss bekommt vor dem Kampf einen großen Auftritt. Alles lässt sich überspringen.
