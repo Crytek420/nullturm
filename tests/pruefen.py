@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft Nullturm: Dateien, Syntax, Start, Basis, Stationen und Mehrspieler zu zweit.
 Aufruf: python3 tests/pruefen.py [--ohne-browser]      Ende mit 0 = alles gut."""
-import json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
@@ -24,6 +24,10 @@ def dateien():
     geheim = [str(p.relative_to(ORDNER)) for p in ORDNER.rglob("*") if ".git" not in p.parts
               and (p.suffix in (".jks", ".keystore", ".p12", ".pem") or p.name.startswith(".env"))]
     pruefe("Keine Schlüsseldateien im Repo", not geheim, geheim)
+    quellen = sorted(p for q in ("src", "stub", "res") for p in (ORDNER / "app" / q).rglob("*") if p.is_file()) + [ORDNER / "app/AndroidManifest.xml"]
+    liste = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ORDNER / 'app').as_posix()}\n" for p in sorted(quellen, key=lambda p: p.relative_to(ORDNER / "app").as_posix().encode()))
+    with zipfile.ZipFile(ORDNER / "app/huelle.apk") as z:
+        pruefe("App-Hülle passt zu ihren Quellen", z.read("assets/quelle.txt").decode().strip() == hashlib.sha256(liste.encode()).hexdigest(), "bash app/bauen.sh")
     pruefe("Keine Reste von Zusammenführungen", not re.search(r"^(<{7}|>{7}) ", SEITE, re.M))
     if shutil.which("node"):
         code = max(re.findall(r"<script>(.*?)</script>", SEITE, re.S), key=len)
@@ -114,6 +118,9 @@ def browser():
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
+        s = seite("Update")
+        pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
+          return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
         s.close()
         s = seite("Hinweise")
         s.evaluate("()=>{TIP.push(['lauf','Test','t:!',()=>'Text',()=>true]);hub()}")

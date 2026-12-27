@@ -64,6 +64,13 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
 
+## Android-App
+
+- `app/` ist der Android-Teil: ein Fenster mit dem Spiel, dazu Hotspot, NFC, Speichern und Updates. Das Spiel erreicht ihn über `NT` (Klasse `Bridge`).
+- Nach jeder Änderung dort `bash app/bauen.sh`. Das baut `app/huelle.apk`, ohne Spiel und ohne Signatur. `tests/pruefen.py` merkt, wenn Quelle und Hülle nicht zusammenpassen. Diese Datei ist die einzige `.apk`, die von Hand kommt, und immer nur zusammen mit ihrer Quelle.
+- Updates: `NT.update(version, nummer)` lädt die neue App und öffnet das Installationsfenster, `ntUpd(was, prozent)` meldet den Stand. Ältere Apps haben `NT.update` nicht und gehen weiter über den Browser.
+- Stürzt die Hülle ab, kommt niemand mehr an ein Update. Änderungen am Start (`onCreate`, Manifest) deshalb klein halten und Neues erst bei Gebrauch laden. Kann es niemand auf einem echten Handy testen, gehört das in den Bericht.
+
 ## Mehrspieler
 
 - Der Gastgeber rechnet die Runde, Gäste bekommen Momentaufnahmen und Ereignisse.
