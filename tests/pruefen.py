@@ -144,7 +144,8 @@ def browser():
           for(const q of ens)if(['rack','barren','holo'].includes(q.k))q.dead=true;L.boss.sch=0;hurtE(L.boss,1e9,0,0,true);return[a-b,b-c,d,run.rb===o.rest,stS().so===i+1].join()})""")
         pruefe("Restbelegschaft zählt richtig", all(x == "1,0,true,true,true" for x in staende), staende)
         for k, rest in ((1, 0), (3, 1), (2, 2000)):
-            s.evaluate("()=>{run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
+            # Nach jedem Ende kommen die Filme wieder. Hier geht es um das Finale, also gelten sie als gesehen
+            s.evaluate("()=>{stS().s.push('fh1');run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
             warte(s, "L.boss&&!L.boss.sch")
             s.evaluate("()=>{L.boss.p2=L.boss.p3=1;hurtE(L.boss,1e9,0,0,true)}")
             pruefe(f"Drei Wege stehen offen, Ende {k}", warte(s, "!!L.wege", 30000))
