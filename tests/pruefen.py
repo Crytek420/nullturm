@@ -120,6 +120,22 @@ def browser():
         pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.close()
+        s = seite("Aufträge")
+        pruefe("Aufträge passen zum Standort und schwächen dort den Vorstand", s.evaluate("""()=>{hub();for(let f=1;f<=18;f++){if(f%3===0)continue;for(let i=0;i<4;i++){run.floor=f-1;run.rb=undefined;next();G.mode='pause';const o=SO[soI(f)];if(!o.warum||!L.ms||!o.auftraege[L.ms.k]||!misTxt().includes(o.auftraege[L.ms.k][0]))return false}}
+          const hp=n=>{run.floor=9;run.mz=n;me.wep=mkW('rifle',1,0);enter();G.mode='pause';return L.boss.max};const a=hp(0),b=hp(2);run.floor=6;run.mz=2;next();G.mode='pause';const neu=run.mz===0;misDone();misDone();return neu&&run.mz===2&&Math.abs(b/a-.8)<.01}"""))
+        s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Ansage", breit, hoch)
+            s.evaluate("()=>{save.w='sued';stS().so=2;hub();worldPanel()}")
+            gut = s.evaluate("panel.scrollWidth<=panel.clientWidth+1&&pin.innerText.includes(SO[2].warum)")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + "1.png")
+            s.evaluate("()=>{panel.hidden=true;launch();G.faT=0;me.inv=1e9}"); s.wait_for_timeout(700)
+            gut = gut and s.evaluate("(()=>{const t=$('toast').getBoundingClientRect();return $('toast').textContent.includes(SO[2].warum)&&t.left>=0&&t.right<=innerWidth+1})()")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + "2.png")
+            gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 9000)
+            if os.environ.get("BILD"): s.wait_for_timeout(400); s.screenshot(path=os.environ["BILD"] + lage + "3.png")
+            pruefe(f"Ansage: Ort, Grund und Auftrag, {lage}", gut)
+            s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
