@@ -120,6 +120,16 @@ def browser():
         pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Gefahr", breit, hoch)
+            pruefe(f"Gefahrenstufe: Rohrpost zeigt Beute und Stärke und passt, {lage}", s.evaluate("""()=>{hub();save.dg=1;G.mode='panel';worldPanel();const t=()=>pin.querySelector('.dg').innerText,a=/Selten/.test(t())&&/Deine Stärke \\d+/.test(t());for(let i=0;i<3;i++)pickW('+');return a&&/Legendär/.test(t())&&panel.scrollWidth<=panel.clientWidth+1}"""))
+            if os.environ.get("BILD"): s.locator(".dg").scroll_into_view_if_needed(); s.screenshot(path=os.environ["BILD"] + lage + ".png")
+            s.close()
+        s = seite("Beute")
+        pruefe("Beute: Episch erst ab Stufe 2, Legendär ab 4, Läden folgen der geschafften Stufe", s.evaluate("""()=>{hub();const mx=(d,f)=>{run.dg=d;run.floor=f;let m=0;for(let i=0;i<3000;i++)m=Math.max(m,gRoll(.3).q,newWep(.35).r);return m};const a=[1,2,3,4,7].map(d=>mx(d,7)).join();run.floor=0;save.dg=9;save.dgm=1;let b=0;for(let i=0;i<800;i++)b=Math.max(b,...ware().map(o=>o.q),...wafWare(me).map(w=>w.r));save.dgm=4;let c=0;for(let i=0;i<800;i++)c=Math.max(c,...ware().map(o=>o.q));return a==='1,2,2,3,3'&&b===1&&c===3}"""))
+        pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,3,1),b=hp(4,3,1),c=hp(1,15,1),d=hp(1,15,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
+        pruefe("Alte Spielstände behalten Ausrüstung und bekommen eine geschaffte Stufe", s.evaluate("""()=>{const alt={cr:5,up:{},dg:3,best:9,gear:[{s:'kopf',t:0,q:3,l:6,a:[['hp',3],['dmg',1],['rate',1],['mag',1]],h:'crit'}],stash:[{k:'rifle',l:10,r:3,m:[]}],hero:{name:'A',role:'soldner',w1:{k:'smg',l:8,r:2},xp:900}},a=cleanSave(alt),b=cleanSave(a),c=cleanSave({...alt,dg:1});return a.gear[0].q===3&&a.stash[0].r===3&&a.dgm===3&&b.dgm===3&&c.dgm===1}"""))
+        s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
