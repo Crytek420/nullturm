@@ -53,6 +53,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Ablauf | `hub()` Basis, `start()` Runde, `enter()` Abschnitt betreten, `next()`, `floorDone()`, `gameOver()`, `frame()` |
 | Zustand | `G` Spiel, `L` Abschnitt, `run` Durchgang, `me` eigene Figur, `ps` alle Spieler, `ens` Gegner, `save` Spielstand |
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
+| Orte | `RTH` Themen der großen Räume, `NR` Pläne der Nebenräume (Bad, Umkleide …), `NRW` welche es wo gibt, `ORT` was in welchen Raum gehört |
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
@@ -112,6 +113,7 @@ So will Crytek420 das Spiel haben:
 - Fühlbar: Treffer, Heilung und Beute sieht man an der Figur, nicht nur in einer Ecke.
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
 - Möbel und Schränke bekommen keine Gesichter.
+- Karten sind zufällig, sollen aber wie echte Orte wirken: Jedes Ding steht dort, wo es hingehört. Eine Toilette gibt es nur im Bad.
 - Kurze, einfache Sätze im Spiel, keine Fachwörter.
 - Die Währung heißt **Schmeckes**.
 - Schalter und Regler kommen auf die Seite „Einstellungen“, nicht ins Haupt- oder Pausemenü.
