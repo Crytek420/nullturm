@@ -53,8 +53,10 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Ablauf | `hub()` Basis, `start()` Runde, `enter()` Abschnitt betreten, `next()`, `floorDone()`, `gameOver()`, `frame()` |
 | Zustand | `G` Spiel, `L` Abschnitt, `run` Durchgang, `me` eigene Figur, `ps` alle Spieler, `ens` Gegner, `save` Spielstand |
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
+| Orte | `RTH` Themen der großen Räume, `NR` Pläne der Nebenräume (Bad, Umkleide …), `NRW` welche es wo gibt, `ORT` was in welchen Raum gehört |
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
+| Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `save.dgm` höchste geschaffte Stufe |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
@@ -63,6 +65,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
+| Förderstraßen | `L.bd`, `bdLegen()` sucht Wege von Wand zu Wand, `stepBd()` nimmt Figuren mit, `BDA` Farben und Maschinen je Standort |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
@@ -113,6 +116,7 @@ So will Crytek420 das Spiel haben:
 - Fühlbar: Treffer, Heilung und Beute sieht man an der Figur, nicht nur in einer Ecke.
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
 - Möbel und Schränke bekommen keine Gesichter.
+- Karten sind zufällig, sollen aber wie echte Orte wirken: Jedes Ding steht dort, wo es hingehört. Eine Toilette gibt es nur im Bad.
 - Kurze, einfache Sätze im Spiel, keine Fachwörter.
 - Die Währung heißt **Schmeckes**.
 - Schalter und Regler kommen auf die Seite „Einstellungen“, nicht ins Haupt- oder Pausemenü.
