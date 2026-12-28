@@ -63,6 +63,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
+| Förderstraßen | `L.bd`, `bdLegen()` sucht Wege von Wand zu Wand, `stepBd()` nimmt Figuren mit, `BDA` Farben und Maschinen je Standort |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
