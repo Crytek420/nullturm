@@ -2,6 +2,16 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.7 · 28. Dezember 2026
+
+- Jeder Hund hat jetzt einen eigenen Namen, der über ihm steht. Zähmst du ihn, behält er ihn. Und nach dem Tod weißt du, welcher Wachhund dich erwischt hat.
+- Alle Gegner, Vorstände und Hunde bewegen sich jetzt flüssig: Sie schlendern, gehen und rennen, holen aus, schlagen zu und fallen weich um. Beine und Oberkörper drehen sich getrennt, der Schritt passt zum Tempo.
+- Wer dich noch nicht bemerkt hat, läuft durch seinen Raum, bleibt stehen und schaut sich um.
+- Läden, Werkbank, Schränke und Blutpakt stehen nicht mehr alle in dieselbe Richtung. In der Basis schauen sie zur Mitte.
+- Alles wirkt ruhiger und schöner: leuchtende Wandkanten, einheitliche Farben je Standort, weiche Schatten, saubere Plakate, runde Leuchtplatten vor den Stationen.
+- Hundenamen stehen nur noch über gezähmten Hunden.
+- Behoben: Manchmal steckte ein Gegner von Anfang an in einer Säule.
+
 ## 4.6 · 28. Dezember 2026
 
 - Klassiker als Techno: Für Elise in der Basis, Walkürenritt beim Vorstand, der Bergkönig beim Handlanger und 13 weitere. In den Einstellungen abschaltbar.
