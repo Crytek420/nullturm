@@ -38,7 +38,7 @@ def dateien():
         pruefe("JavaScript ohne Syntaxfehler", r.returncode == 0, r.stderr[-400:])
 
 
-HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;resize();
+HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;SB='http://127.0.0.1:9';resize();
   save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1),w2:mkW('shotgun',5)});
   save.st=null;stS().he={start:1};stS().s=FILME}"""
 
@@ -285,7 +285,7 @@ def browser():
         for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
             s = seite("Horst", breit, hoch)
             s.evaluate("()=>{save.ein={...save.ein,film:false};hub();stS().he.start=1;run.floor=1;run.rb=undefined;next();me.inv=1e9}")
-            pruefe(f"Horst sagt vor jedem Abschnitt, wer als Nächstes kommt, {lage}", warte(s, "!$('rad').hidden&&$('radT').textContent===SO[0].funk.etage[1]&&$('radW').textContent.includes(SO[0].handlanger.name)&&$('radW').querySelectorAll('i').length===5&&$('radW').offsetHeight>12&&(()=>{const r=$('rad').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<innerHeight*.62})()", 25000))
+            pruefe(f"Horst sagt vor jedem Abschnitt, wer als Nächstes kommt, {lage}", warte(s, "!$('rad').hidden&&$('radT').textContent===SO[0].funk.etage[1]&&$('radW').textContent.includes(SO[0].handlanger.name)&&$('radW').querySelectorAll('i').length===5&&$('radW').offsetHeight>12&&(()=>{const r=$('rad').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.top<90&&r.bottom<175&&getComputedStyle($('goal')).visibility==='hidden'})()", 25000))
             if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + ".png")
             pruefe(f"Pause zeigt den Weg zum Vorstand, {lage}", s.evaluate("()=>{G.mode='play';pause();return /Abschnitt 2 von 5/.test(pin.innerText)&&/Nächster Gegner: Ute Stempel/.test(pin.innerText)&&panel.scrollWidth<=panel.clientWidth+1}"))
             s.context.close()
