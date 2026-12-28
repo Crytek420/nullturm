@@ -120,6 +120,13 @@ def browser():
         pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.close()
+        s = seite("Bänder")
+        pruefe("Fertigungsstraßen: von Wand zu Wand, frei und mit Maschinen", s.evaluate("""()=>{hub();let n=0;for(let i=0;i<12;i++){run.floor=[6,7,9,12][i%4];run.rb=undefined;next();G.mode='pause';for(const b of L.bd){n++;const e=b.e,m=e.length,w=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,c])=>at(x+a,y+c)===1);
+          if(!w(e[0],e[1])||!w(e[m-2],e[m-1])||b.k.size<7||!b.st.length)return false;for(const k of b.k.keys())if(L.t[k]!==0||dist(L.exit,{x:(k%L.w+.5)*T,y:(Math.floor(k/L.w)+.5)*T})<100)return false}}return n>=12}"""))
+        pruefe("Band nimmt Spieler mit, Presse trifft Gegner und Spieler", s.evaluate("""()=>{let b;for(let i=0;i<20&&!b;i++){run.floor=6;next();b=L.bd.find(b=>b.st.some(s=>s.k==='presse'))}if(!b)return false;G.mode='play';G.faT=0;KF=null;ens=[];bz=[];const q=b.p[40];me.x=q[0];me.y=q[1];for(let i=0;i<30;i++)stepBd(1/60,1);const weg=dist(me,{x:q[0],y:q[1]});
+          const s=b.st.find(s=>s.k==='presse');bz=[];s.w=0;const e=addE('guard',s.x,s.y);me.inv=0;me.sh=0;me.hp=100;for(let i=0;i<70;i++){me.x=e.x=s.x;me.y=e.y=s.y;me.inv=0;use(me);stepZ(1/60,1);stepBd(1/60,1)}G.mode='pause';return weg>15&&weg<30&&me.hp<100&&e.hp<e.max}"""))
+        pruefe("Straßen vom Gastgeber werden geprüft", s.evaluate("""()=>{run.floor=6;next();G.mode='pause';const a=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin(JSON.parse(JSON.stringify(L.bd.map(b=>b.e))));const b=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin([[1,2,3],'x',[1,1,5,5],[NaN,1e9,2,2]]);return a.join()===b.join()&&a.length>0&&!L.bd.length}"""))
+        s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
@@ -214,6 +221,9 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
+        h.evaluate("()=>{run.floor=6;run.rb=undefined;next();for(const p of ps)p.inv=1e9}")
+        warte(g, "run&&run.floor===7&&G.mode==='play'")
+        pruefe("Gast sieht dieselben Fertigungsstraßen", h.evaluate("L.bd.length>0&&JSON.stringify(L.bd.map(b=>b.e))") == g.evaluate("JSON.stringify(L.bd.map(b=>b.e))"))
         for i in (3, 6, 12, 15, 18, 19, 20):
             h.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();for(const p of ps)p.inv=1e9}", i)
             gut = warte(g, f"run&&run.floor==={i}&&run.rb===rbStart({i})&&(!istBoss({i})||!!L.boss)")
