@@ -86,7 +86,8 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 ## Geschichte: „Mitarbeiter des Monats“
 
-- Zeigen statt schreiben. Es gibt nur die Texte im Block `texte`, keine weiteren Sprüche oder Kommentare erfinden.
+- Zeigen statt schreiben, aber der Spieler weiß immer, wo er ist und warum. Alle Texte stehen im Block `texte`. Je Standort: `warum` (ein bis zwei kurze Sätze) und `auftraege` (Auftrag, wozu, was danach gilt).
+- Aufträge passen zum Standort. Jeder erfüllte (`run.mz`, höchstens zwei) schwächt den Vorstand dort um ein Zehntel (`misBoss()`).
 - Filme (`film()`, Modus `film`) gibt es nur am Anfang, vor jedem Boss und als kurze Kamerafahrt. Sie laufen ohne Ladepause aus dem Spiel heraus, sind überspringbar und kommen je Durchgang nur einmal (`once('fs1')`). Stil: Standbild, Explosionen, Name in Riesenbuchstaben (`auftritt()`). Im Mehrspieler startet und überspringt nur der Gastgeber (`bf`, `fe`).
 - Firmensprüche an den Wänden (`sprueche` im Block `texte`, `DEK.spruch`) sind trocken und ironisch, höchstens zwei kurze Sätze. Neue sind willkommen.
 - Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden.
