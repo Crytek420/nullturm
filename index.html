@@ -879,8 +879,10 @@ function stepP(p,dt){if(p.busy){p.inv=.6;return}const W_=WEP[aw(p).k];if(W_.spin
  moveP(p,dt);if(p.dt>0&&st.c('dash'))for(const e of ens)if(dist(e,p)<e.r+26&&!(e.stun>0)){e.stun=.9;hurtE(e,18*st.dmg,Math.atan2(p.dy,p.dx),300,true)}
  stepBio(p,dt);p.calm+=dt;if(p.calm>3.5&&p.sh<st.sh)p.sh=Math.min(st.sh,p.sh+dt*14);
  if(p.fire&&p.ft<=0&&p.rl<=0&&!(G.rauch>0))shoot()}
+// Steckt jemand in einer Wand oder außerhalb der Karte, geht es nach kurzer Zeit zurück auf den letzten freien Platz
+function ausWand(p,dt){if(p.dt>0||at(Math.floor(p.x/T),Math.floor(p.y/T))!==1){p.wt=0;return}if((p.wt=(p.wt||0)+dt)<.3)return;p.wt=0;let s=p.safe;if(!s||at(Math.floor(s.x/T),Math.floor(s.y/T))!==0){let b=1e9;s=null;for(let i=0;i<L.t.length;i++)if(L.t[i]===0){const x=(i%L.w+.5)*T,y=(Math.floor(i/L.w)+.5)*T,d=Math.hypot(x-p.x,y-p.y);if(d<b){b=d;s={x,y}}}}if(s){p.x=(Math.floor(s.x/T)+.5)*T;p.y=(Math.floor(s.y/T)+.5)*T;push(p,13)}}
 function moveP(p,dt){if(!(p.dt>0)&&at(Math.floor(p.x/T),Math.floor(p.y/T))===0)p.safe={x:p.x,y:p.y};if(p.dt>0){p.dt-=dt;for(let i=0;i<2;i++){p.x+=p.dx*400*dt;p.y+=p.dy*400*dt;push(p,13)}pushM(p,11);if(p.dt<=0&&isV(p.x,p.y))sturz(p);if(par.length<250)par.push({x:p.x,y:p.y,vx:0,vy:0,l:.25,m:.25,c:ROLE[p.role].c,s:11})}
- else{const v=p.st.sp*(p.hp<p.st.hp*.4?1+.16*p.st.c('flucht'):1)*(p.tp>0?p.tv||1.2:1)*(p.wb>0?1.25:p.tn>0?1.15:p.fire&&WEP[aw(p).k].spin?.7:1)*dt,R_=rutsch(p,dt,p.mx*v/dt,p.my*v/dt);if(R_){p.x+=R_[0]*dt;p.y+=R_[1]*dt}else{p.x+=p.mx*v;p.y+=p.my*v}if(p.mx||p.my)p.md=Math.atan2(p.my,p.mx);push(p,13);pushM(p,11);pushO(p,13)}const mv=Math.hypot(p.mx,p.my);p.wk+=mv*dt*11;p.mv=mv}
+ else{const v=p.st.sp*(p.hp<p.st.hp*.4?1+.16*p.st.c('flucht'):1)*(p.tp>0?p.tv||1.2:1)*(p.wb>0?1.25:p.tn>0?1.15:p.fire&&WEP[aw(p).k].spin?.7:1)*dt,R_=rutsch(p,dt,p.mx*v/dt,p.my*v/dt);if(R_){p.x+=R_[0]*dt;p.y+=R_[1]*dt}else{p.x+=p.mx*v;p.y+=p.my*v}if(p.mx||p.my)p.md=Math.atan2(p.my,p.mx);push(p,13);pushM(p,11);pushO(p,13)}ausWand(p,dt);const mv=Math.hypot(p.mx,p.my);p.wk+=mv*dt*11;p.mv=mv}
 function step(dt){G.time+=dt;use(me);if(run.floor)run.z=(run.z||0)+dt;if(G.stop>0){G.stop-=dt;return}
  if(G.over>0){G.over-=dt;fx(dt*.4);if(G.over<=0){G.over=0;gameOver()}return}
  if(G.slow>0)G.slow-=dt;const eT=dt*(G.slow>0?.28:1),et=eT;readInput();
