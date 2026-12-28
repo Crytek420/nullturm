@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.4 · 28. Dezember 2026
+
+- Mehr Etagen: Jeder Standort hat jetzt fünf Abschnitte statt drei. Im dritten wartet ein Handlanger des Vorstands mit eigenem Namen und eigener Attacke. Dein Spielstand wird umgerechnet.
+- Mehr Geschichte: Horst, der Hausmeister, funkt dich vor jedem Abschnitt kurz an. Er sagt, was kommt und wer als Nächstes wartet. Den Weg zum Vorstand siehst du auch in der Pause.
+
 ## 4.3 · 28. Dezember 2026
 
 - Drohne: Verbessern macht jetzt die eine Drohne stärker. Sie schießt schneller, wird größer und feuert ab Stufe 2 auch Raketen. Die Raketen verletzen dich nicht.
