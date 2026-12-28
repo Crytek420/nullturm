@@ -86,6 +86,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Ändert sich, was Geräte austauschen, muss `PROT` um eins steigen, einmal pro Veröffentlichung. Sonst spielen alte und neue Version gegeneinander kaputt.
 - Alles vom Netz ist fremde Eingabe: durch `cleanHero()`, `cleanW()`, `cleanG()`, `ci()` und `cleanName()` schicken.
 - Die Basis ist gemeinsam: Alle bauen denselben Raum aus dem Startwert `N.bs` (`saat()`) und sehen einander (`N.kol`, Nachricht `bp`). Gerechnet wird sie trotzdem bei jedem selbst, Waffen, Läden und Schränke gehören jedem allein. Zufall in `hubBau()` und `fillObj()` darf deshalb nicht vom Spielstand abhängen.
+- **Freunde:** `frLage()` meldet alle 20 Sekunden Name, Stufe und offenen Raum und holt die Liste. Hinzugefügt wird über die Personalnummer. Alles läuft über die Funktionen `freund_lage`, `freund_frage`, `freund_weg` und `freund_ruf` in der Datenbank, die Tabelle `freunde` selbst ist gesperrt. Online-Stand und Raum sehen nur bestätigte Freunde.
 - **Zwei Wege ins Internet:** Erst direkt von Handy zu Handy (`link()`, Vermittlung über PeerJS). Klappt das in neun Sekunden nicht, nimmt der Gast von allein den Umweg über Supabase Realtime (`umNetz()`, `umLink()`, `umRaum()`, `umGast()`), denselben Server wie die Raumliste. Das Kontingent dort ist knapp (100 Nachrichten je Sekunde, 2 Millionen im Monat), deshalb gehen nur gebündelte Pakete hinaus (`umT()`). Wichtige Nachrichten tragen eine Nummer und werden wiederholt, bis sie bestätigt sind.
 - Bereit ist ein Gast erst, wenn er in der Basis im Aufzug steht (`c.r`, Nachricht `rdy`). Wer es nicht ist, bleibt beim Start zurück und kommt in einem späteren Abschnitt nach.
 - Bis zu zehn Spieler (`MAXS`). Neue Daten in `snapOut()` kosten den Gastgeber Upload mal neun.
@@ -110,7 +111,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Bilder für Geräte ohne WebGL mitdenken: `usable3()`.
 - Menüs müssen hoch und quer passen, ab 390 × 844 und 844 × 390 Pixel. Tippflächen mindestens 40 Pixel.
 - Keine Fremdbibliotheken nachladen. Das Spiel muss ohne Internet laufen.
-- Die Datenbank (Supabase) nur ändern, wenn Crytek420 es ausdrücklich will. Tabellen: `saves`, `lobbies`, `personal`. Der Schlüssel im Code ist der öffentliche.
+- Die Datenbank (Supabase) nur ändern, wenn Crytek420 es ausdrücklich will. Tabellen: `saves`, `lobbies`, `personal`, `freunde`. Der Schlüssel im Code ist der öffentliche.
 
 ## Geschmack
 

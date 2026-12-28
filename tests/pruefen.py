@@ -275,6 +275,33 @@ def browser():
         raum_.close()
         dienst.shutdown()
 
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Freunde", breit, hoch)
+            s.evaluate("""()=>{const D=[{nr:2,st:'ok',name:'Kira',stufe:9,on:true,raum:'ABCD',prot:PROT,weg:3},{nr:3,st:'ok',name:'Vex<b>',stufe:4,on:true,raum:null,prot:PROT,weg:9},{nr:4,st:'ok',name:'Nox',stufe:2,on:false,weg:7300},{nr:5,st:'rein',name:'Zed',stufe:7},{nr:6,st:'raus'}];window.RUFE=[];koTok=async()=>'x';
+              api=async(p,o)=>{if(p==='rpc/meine_nummer')return 1;if(p==='rpc/freund_lage'){window.LAGE=o.b;return D}if(p==='rpc/freund_frage'){const n=o.b.p_nr,f=D.find(q=>q.nr===n);if(n===1)return'selbst';if(!f&&n!==8)return'unbekannt';if(!f){D.push({nr:8,st:'raus'});return'gefragt'}f.st='ok';f.on=true;return'freunde'}if(p==='rpc/freund_weg'){D.splice(D.findIndex(q=>q.nr===o.b.p_nr),1);return null}if(p==='rpc/freund_ruf'){RUFE.push(o.b);return true}return[]};window.D=D;KO={r:'x',a:'x',u:'u',x:Date.now()+9e9,p:1,slot};menu();return frLage()}""")
+            pruefe(f"Freunde: Hauptmenü zeigt die Anfrage, {lage}", s.evaluate("$('mFr').textContent==='1 Freundesanfrage'&&!$('mFr').hidden"))
+            s.evaluate("coopMenu()")
+            warte(s, "document.querySelectorAll('#frl .frz').length===3")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + "fr1" + lage + ".png")
+            pruefe(f"Freunde: im Menü stehen Anfrage und wer online ist, {lage}", s.evaluate("()=>{const t=$('frl').innerText;return t.includes('Zed')&&t.includes('Kira')&&t.includes('Beitreten')&&!t.includes('Nox')&&!$('frl').querySelector('b b')&&panel.scrollWidth<=panel.clientWidth+1}"))
+            s.evaluate("freunde()")
+            s.fill("#frE", "77")
+            s.evaluate("$('frF').requestSubmit()")
+            gut = warte(s, "$('frM').textContent===FRA.unbekannt")
+            s.fill("#frE", "0008")
+            s.evaluate("$('frF').requestSubmit()")
+            pruefe(f"Freunde: hinzufügen über die Personalnummer, {lage}", gut and warte(s, "$('frM').textContent===FRA.gefragt&&FR.some(f=>f.nr===8&&f.st==='raus')"))
+            s.evaluate("[...document.querySelectorAll('#frl button')].find(b=>b.textContent==='Annehmen').click()")
+            gut = warte(s, "FR.find(f=>f.nr===5).st==='ok'")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + "fr2" + lage + ".png")
+            s.evaluate("()=>{const b=[...document.querySelectorAll('#frl .frz')].find(z=>z.innerText.includes('Nox')).querySelector('button');b.click();b.click()}")
+            pruefe(f"Freunde: annehmen und entfernen, {lage}", gut and warte(s, "!FR.some(f=>f.nr===4)") and s.evaluate("[...document.querySelectorAll('#frl button')].every(b=>b.getBoundingClientRect().height>=40)&&panel.scrollWidth<=panel.clientWidth+1"))
+            s.evaluate("()=>{D[0].ruf='ABCD';menu();return frLage()}")
+            pruefe(f"Freunde: Einladung erscheint und lässt sich wegtippen, {lage}", s.evaluate("()=>{const r=$('ruf'),a=!r.hidden&&r.textContent.includes('Kira lädt dich ein'),q=r.getBoundingClientRect(),b=q.left>=0&&q.right<=innerWidth;r.children[2].click();rufPruef();return a&&b&&r.hidden}"))
+            s.evaluate("()=>{netStand=()=>{};hostRoom();N.net='ok';panel.hidden=true;invite('netz')}")
+            s.evaluate("[...document.querySelectorAll('#frl button')].find(b=>b.textContent==='Einladen').click()")
+            pruefe(f"Freunde: in den eigenen Raum einladen, {lage}", warte(s, "RUFE.length===1&&RUFE[0].p_code===N.code") and s.evaluate("()=>frLage().then(()=>LAGE.p_raum===N.code)"))
+            s.context.close()
         s = seite("Handlanger")
         pruefe("Handlanger: je Standort einer im dritten Abschnitt, mit Namen, Attacke und Karte", s.evaluate("""()=>{hub();save.ein={...save.ein,film:false};const F=[];for(let i=0;i<6;i++){run.floor=i*JE+2;run.rb=undefined;next();const e=L.elite;if(!e?.mini||e.mini!==i+1||L.boss)return'fehlt '+i;
           G.mode='play';G.faT=0;me.inv=1e9;ens=[e];bz=[];bul=[];wake(e);if(!$('bt').textContent.includes(handl().name))return'Titel '+i;e.mt=0;use(me);miniSchlag(e,.1,200,true,0);if(!bz.length&&bul.length<3)return'Attacke '+i;for(let k=0;k<200;k++){step(1/60)}if(isNaN(e.x)||isNaN(me.hp))return'NaN';
