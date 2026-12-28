@@ -2,6 +2,17 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.2 · 28. Dezember 2026
+
+- Spielzeit: Du siehst, wie viele Stunden du schon gespielt hast. Im Raum siehst du es auch bei den anderen.
+- Zusammen spielen: Mitspieler sehen den Auftritt vom Boss jetzt auch, wenn das Handy vom Gastgeber langsam ist.
+- Waffenschrank: Waffen zerlegen klappt wieder. Die Knöpfe stehen direkt unter der gewählten Waffe, und „Sicher?“ bleibt unter deinem Finger.
+- Werk Wüstensand: Richtige Fertigungsstraßen laufen von Wand zu Wand. Sie nehmen dich und Gegner mit, und unter der Presse wird es eng. Eiskeller und Tresorinsel haben eigene Bänder.
+- Gefahrenstufen lohnen sich: Episch gibt es ab Stufe 2, Legendär ab Stufe 4. Jeder Vorstand lässt sicher ein Teil der besten Seltenheit seiner Stufe fallen. Bessere Ausrüstung macht Kämpfe gegen Vorstände spürbar kürzer.
+- Die Rohrpost zeigt deine Stärke neben der des Vorstands.
+- Neue Räume mit Tür: Bad, Umkleide, Pausenraum, Spielzimmer, Lager, Datenraum und Kasse. Dinge stehen dort, wo sie hingehören.
+- Jeder Standort sagt dir, warum du dort bist, und hat eigene Aufträge. Jeder erfüllte Auftrag schwächt den Vorstand dort.
+
 ## 4.1 · 27. Dezember 2026
 
 - Einstellungen: Musik, Waffen und alles andere einzeln leiser stellen. Dazu Schärfe, Zielhilfe, Filme, Hinweise und mehr, alles auf einer Seite.
