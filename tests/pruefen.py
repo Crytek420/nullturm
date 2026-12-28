@@ -38,7 +38,7 @@ def dateien():
         pruefe("JavaScript ohne Syntaxfehler", r.returncode == 0, r.stderr[-400:])
 
 
-HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;resize();
+HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;SB='http://127.0.0.1:9';resize();
   save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1),w2:mkW('shotgun',5)});
   save.st=null;stS().he={start:1};stS().s=FILME}"""
 
@@ -227,6 +227,54 @@ def browser():
         s.context.close()
 
         # Zähler, Vorstände, Finale und die drei Enden
+        # Umweg über den Server: ein nachgebauter Nachrichtendienst (eine Leitung, mehrere Kanäle), der jedes zehnte Paket verliert
+        import functools
+        import http.server
+        import threading
+
+        class Still(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        dienst = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(ORDNER)))
+        threading.Thread(target=dienst.serve_forever, daemon=True).start()
+        raum_ = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
+        raum_.add_init_script("""(()=>{const bc=new BroadcastChannel('rt');let n=0;window.VERL=0;window.PAKETE=0;window.WebSocket=class{constructor(u){this.readyState=0;this.T=new Set();this.rt=u.includes('/realtime/');if(!this.rt||window.OHNE){setTimeout(()=>{this.readyState=3;this.onerror?.();this.onclose?.()},60);return}
+          bc.addEventListener('message',e=>{const m=JSON.parse(e.data);if(this.readyState===1&&this.T.has(m.topic))this.onmessage?.({data:e.data})});setTimeout(()=>{this.readyState=1;this.onopen?.()},40)}
+          send(x){const m=JSON.parse(x);if(m.event==='phx_join'){this.T.add(m.topic);setTimeout(()=>this.onmessage?.({data:JSON.stringify({topic:m.topic,event:'phx_reply',ref:m.ref,payload:{status:'ok',response:{}}})}),30)}else if(m.event==='phx_leave')this.T.delete(m.topic);else if(m.event==='broadcast'&&this.T.has(m.topic)){window.PAKETE++;if(++n%10===0){window.VERL++;return}setTimeout(()=>bc.postMessage(x),50)}}
+          close(){if(this.readyState>2)return;this.readyState=3;setTimeout(()=>this.onclose?.(),5)}}})()""")
+
+        def umseite(name):
+            s = raum_.new_page()
+            s.on("pageerror", lambda e: pannen.append(f"{name}: {(e.stack or str(e))[:400]}"))
+            s.goto(f"http://localhost:{dienst.server_port}/index.html", wait_until="domcontentloaded")
+            s.wait_for_timeout(400)
+            s.evaluate(HELD, name)
+            # keine direkte Verbindung möglich
+            s.evaluate("()=>{const O=RTCPeerConnection;save.ein={...save.ein,film:false};mkOffer=()=>new Promise(()=>{})}")
+            return s
+        h, g = umseite("Umweg Gastgeber"), umseite("Umweg Gast")
+        h.evaluate("hostRoom()")
+        pruefe("Umweg: Raum ist auch ohne Vermittlung für Direktverbindungen online", warte(h, "N.net==='ok'"))
+        g.evaluate("c=>join(c,1)", h.evaluate("N.code"))
+        pruefe("Umweg: Gast kommt hinein und beide sehen sich", warte(g, "N.heim&&N.guest&&N.conns[0].um===1&&N.kol.size===1") and warte(h, "N.conns.length===1&&N.kol.size===1"))
+        g.evaluate("()=>{raumAuf()}")
+        warte(h, "N.conns[0]&&N.conns[0].r")
+        h.evaluate("()=>{panel.hidden=true;N.view='lobby';NET.go()}")
+        pruefe("Umweg: Gast geht mit in die Runde", warte(g, "run&&run.floor===1&&G.mode==='play'&&ps.length===2") or warte(h, "ps.length===2"))
+        h.evaluate("()=>{for(let i=0;i<3;i++){run.floor=1+i;run.rb=undefined;next()}for(const p of ps)p.inv=1e9}")
+        pruefe("Umweg: Abschnitte und Bewegungen kommen trotz verlorener Pakete an", warte(g, "run&&run.floor===4&&N.got>20&&ens.length>0&&ps.length===2") and h.evaluate("VERL") + g.evaluate("VERL") > 2 and h.evaluate("JSON.stringify([...L.t])") == g.evaluate("JSON.stringify([...L.t])"))
+        n1 = h.evaluate("PAKETE") + g.evaluate("PAKETE")
+        h.wait_for_timeout(4000)
+        n2 = h.evaluate("PAKETE") + g.evaluate("PAKETE")
+        pruefe("Umweg: bleibt sparsam", n2 - n1 < 4 * 22, n2 - n1)
+        g.evaluate("()=>{tx(N.conns[0],{t:'bye'});N.conns[0].raus();menu()}")
+        pruefe("Umweg: Abmelden kommt an", warte(h, "N.conns.length===0"))
+        h.evaluate("()=>{menu()}")
+        g.evaluate("join('QQQQ',1)")
+        pruefe("Umweg: Raum ohne Gastgeber wird verständlich gemeldet", warte(g, "/Den Raum gibt es nicht mehr/.test(pin.innerText)&&!N.guest&&!N.um"))
+        raum_.close()
+        dienst.shutdown()
+
         s = seite("Handlanger")
         pruefe("Handlanger: je Standort einer im dritten Abschnitt, mit Namen, Attacke und Karte", s.evaluate("""()=>{hub();save.ein={...save.ein,film:false};const F=[];for(let i=0;i<6;i++){run.floor=i*JE+2;run.rb=undefined;next();const e=L.elite;if(!e?.mini||e.mini!==i+1||L.boss)return'fehlt '+i;
           G.mode='play';G.faT=0;me.inv=1e9;ens=[e];bz=[];bul=[];wake(e);if(!$('bt').textContent.includes(handl().name))return'Titel '+i;e.mt=0;use(me);miniSchlag(e,.1,200,true,0);if(!bz.length&&bul.length<3)return'Attacke '+i;for(let k=0;k<200;k++){step(1/60)}if(isNaN(e.x)||isNaN(me.hp))return'NaN';
@@ -237,7 +285,7 @@ def browser():
         for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
             s = seite("Horst", breit, hoch)
             s.evaluate("()=>{save.ein={...save.ein,film:false};hub();stS().he.start=1;run.floor=1;run.rb=undefined;next();me.inv=1e9}")
-            pruefe(f"Horst sagt vor jedem Abschnitt, wer als Nächstes kommt, {lage}", warte(s, "!$('rad').hidden&&$('radT').textContent===SO[0].funk.etage[1]&&$('radW').textContent.includes(SO[0].handlanger.name)&&$('radW').querySelectorAll('i').length===5&&$('radW').offsetHeight>12&&(()=>{const r=$('rad').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<innerHeight*.62})()", 25000))
+            pruefe(f"Horst sagt vor jedem Abschnitt, wer als Nächstes kommt, {lage}", warte(s, "!$('rad').hidden&&$('radT').textContent===SO[0].funk.etage[1]&&$('radW').textContent.includes(SO[0].handlanger.name)&&$('radW').querySelectorAll('i').length===5&&$('radW').offsetHeight>12&&(()=>{const r=$('rad').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.top<90&&r.bottom<175&&getComputedStyle($('goal')).visibility==='hidden'})()", 25000))
             if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + ".png")
             pruefe(f"Pause zeigt den Weg zum Vorstand, {lage}", s.evaluate("()=>{G.mode='play';pause();return /Abschnitt 2 von 5/.test(pin.innerText)&&/Nächster Gegner: Ute Stempel/.test(pin.innerText)&&panel.scrollWidth<=panel.clientWidth+1}"))
             s.context.close()
