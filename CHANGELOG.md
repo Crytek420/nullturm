@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.3 · 28. Dezember 2026
+
+- Drohne: Verbessern macht jetzt die eine Drohne stärker. Sie schießt schneller, wird größer und feuert ab Stufe 2 auch Raketen. Die Raketen verletzen dich nicht.
+- Zusammen spielen: Alle stehen jetzt in derselben Basis und sehen sich. Über jedem steht, wo er gerade ist, zum Beispiel am Waffenschrank. Waffen und Schmeckes hat weiter jeder für sich.
+- Spezialfähigkeiten verbessern: Im Fähigkeitsschrank baust du jede Fähigkeit bis Stufe 5 aus. Das Geschütz steht länger und schießt weiter, der Bassdrop hält länger und reicht weiter.
+
 ## 4.2 · 28. Dezember 2026
 
 - Spielzeit: Du siehst, wie viele Stunden du schon gespielt hast. Im Raum siehst du es auch bei den anderen.
