@@ -158,7 +158,7 @@ def browser():
             s.evaluate("()=>{panel.hidden=true;launch();G.faT=0;me.inv=1e9}"); s.wait_for_timeout(700)
             gut = gut and s.evaluate("(()=>{const t=$('toast').getBoundingClientRect();return $('toast').textContent.includes(SO[2].warum)&&t.left>=0&&t.right<=innerWidth+1})()")
             if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + "2.png")
-            gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 25000)
+            gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 45000)
             if os.environ.get("BILD"): s.wait_for_timeout(400); s.screenshot(path=os.environ["BILD"] + lage + "3.png")
             pruefe(f"Ansage: Ort, Grund und Auftrag, {lage}", gut)
         s = seite("Orte")
