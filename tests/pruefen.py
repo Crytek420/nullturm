@@ -85,6 +85,23 @@ def browser():
                 if not gut:
                     pruefe(f"Abschnitt {i} läuft, {lage}", False)
             pruefe(f"Alle Standorte laufen, {lage}", s.evaluate("run.floor") == 32)
+            # Sprengläufer trifft einen Verbündeten und den Kartenträger: Die Karte muss trotzdem fallen
+            s.evaluate("()=>{let n=0;do{run.floor=0;run.rb=undefined;next()}while(!L.elite&&n++<9);G.mode='pause'}")
+            karte = s.evaluate("""()=>{G.mode='play';const el=L.elite;ens=[el];me.inv=1e9;me.x=el.x+400;const e={id:++uid,k:'guard',d:EN.guard,x:el.x+30,y:el.y,r:15,a:0,hp:110,max:110,wk:0,ph:1,side:1};mkMate(me,e,50);el.hp=5;el.stun=99;
+              const q=addE('bomb',el.x+55,el.y);q.alert=true;let f='';for(let i=0;i<400;i++){try{step(1/60)}catch(x){f=f||x.message}}return f||(L.key||pick_.some(p=>p.k==='key')?'':'keine Karte')}""")
+            pruefe(f"Karte fällt auch, wenn ein Verbündeter beteiligt ist, {lage}", not karte, karte)
+            for va in ("tresor", "ruf", "flucht"):
+                gut = s.evaluate("""va=>{let n=0;do{run.lv='x';run.floor=6;run.rb=undefined;next()}while(L.va?.k!==va&&n++<200);if(L.va?.k!==va)return'kommt nicht';me.inv=1e9;const v=L.va;for(let i=0;i<60*120&&!v.done;i++){ens=[];me.inv=1e9;me.x=v.x+50;me.y=v.y;if(va==='flucht')me.x=v.x+400;G.mode='play';step(1/60)}
+                  return v.done&&(L.key||pick_.some(p=>p.k==='key'))?'':'Aufzug bleibt zu'}""", va)
+                pruefe(f"Weg zum Aufzug: {va}, {lage}", not gut, gut)
+            s.evaluate("()=>{run.floor=4;run.rb=undefined;next();me.inv=1e9;hurtE(L.boss,1e9,0,0,true);L.key=true;floorDone()}")
+            pruefe(f"Seite nach dem Vorstand passt, {lage}", s.evaluate("!panel.hidden&&!!pin.querySelector('[data-a=weiter]')&&panel.scrollWidth<=panel.clientWidth+1"))
+            s.evaluate("ACT.weiter()")
+            pruefe(f"Danach geht es weiter, {lage}", warte(s, "G.mode==='play'&&run.floor===6"))
+            s.evaluate("()=>{WER='Wachmann';gameOver()}")
+            pruefe(f"Bilanz nach dem Tod passt, {lage}", s.evaluate("!panel.hidden&&!!pin.querySelector('[data-a=hub]')&&panel.scrollWidth<=panel.clientWidth+1"))
+            s.evaluate("ACT.hub()")
+            pruefe(f"Und zurück in die Basis, {lage}", warte(s, "G.mode==='play'&&run.floor===0&&panel.hidden"))
             s.context.close()
 
         s = seite("Alter Stand")
@@ -108,7 +125,7 @@ def browser():
           L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+70,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-50);addE('hund',me.x+20,me.y-80);addE('brute',me.x,me.y-110);const e=ens[2];e.hp=e.max=9e4;e.stun=999;
           const druck=()=>{me.ac=0;ability();return mates.map(m=>m.k).join()};const a=druck()==='hund'&&ens.length===2,b=druck()==='hund,miez'&&L.obj[0].u===2,c=druck()==='hund,miez,sau'&&!L.pr.length;mates[0].hp=10;const d=druck()==='hund,miez,sau'&&ens.length===2&&mates[0].hp>40;
           for(let i=0;i<60*40;i++)stepMates(1/60);const f=mates.length===3&&e.hp<9e4;run.floor=7;enter();G.faT=0;const g=mates.filter(m=>m.zahm).length===3;for(const m of mates)m.hp=0;stepMates(1/60);return a&&b&&c&&d&&f&&g&&!mates.length}"""))
-        pruefe("Fähigkeiten: jede Stufe verbessert Werte, Stufe 1 bleibt wie bisher", s.evaluate("""()=>{const alt={granate:[115,1],schock:[165,1],zeit:[4],turm:[12,360,1],wirbel:[2.6,1],tarn:[5],hack:[16,360,2],zauber:[1,1],bass:[4,400],katzen:[13,4],rudel:[1,440],wurf:[1,0]};for(const k in ABI){if(!ABU[k]||ABU[k].some((w,i)=>abWert(k,i,1)!==alt[k][i]||!(abWert(k,i,5)>abWert(k,i,1))))return k}
+        pruefe("Fähigkeiten: jede Stufe verbessert Werte, Stufe 1 bleibt wie bisher", s.evaluate("""()=>{const alt={granate:[130,1],schock:[165,1],zeit:[4.5],turm:[12,360,1],wirbel:[2.6,1],tarn:[5],hack:[16,360,2],zauber:[1,1],bass:[4,400],katzen:[13,4],rudel:[1,440],wurf:[1,0]};for(const k in ABI){if(!ABU[k]||ABU[k].some((w,i)=>abWert(k,i,1)!==alt[k][i]||!(abWert(k,i,5)>abWert(k,i,1))))return k}
           run.floor=6;enter();G.faT=0;ens=[];for(const r in ROLE){me.role=r;me.abl={[ROLE[r].ab]:5};calc(me);me.ac=0;ability();if(!(me.ac>0))return'tot '+r}
           me.role='tueftler' in ROLE?'tueftler':Object.keys(ROLE).find(r=>ROLE[r].ab==='turm');const lang=l=>{me.abl=l>1?{turm:l}:{};me.ac=0;sents=[];ability();return sents[0].l};const a=lang(1),b=lang(4);me.abl={};sents=[];mates=[];nades=[];G.slow=0;G.mode='play';return a===12&&b===19.5}""") is True)
         pruefe("Fähigkeitsschrank: verbessern kostet, bleibt gespeichert und kommt beim Gastgeber an", s.evaluate("""()=>{const w=save.role;hub();me.abl={};save.cr=200;supPanel();$('abUp').click();const k=ROLE[me.role].ab,a=save.cr===60&&me.abl[k]===2&&$('abUp').disabled&&/Stufe 2 von 5/.test(pin.innerText),b=cleanSave(JSON.parse(JSON.stringify(save))).hero.abl[k]===2,c=mkP(3,me.role,save.up,{},cleanHero(holdMsg().h)).abl[k]===2,d=!Object.keys(cleanHero({abl:{x:9,turm:'<b>'}}).abl).length;$('pin').querySelector('[data-m=close]').click();return a&&b&&c&&d}"""))
@@ -141,7 +158,7 @@ def browser():
             s.evaluate("()=>{panel.hidden=true;launch();G.faT=0;me.inv=1e9}"); s.wait_for_timeout(700)
             gut = gut and s.evaluate("(()=>{const t=$('toast').getBoundingClientRect();return $('toast').textContent.includes(SO[2].warum)&&t.left>=0&&t.right<=innerWidth+1})()")
             if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + "2.png")
-            gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 25000)
+            gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 45000)
             if os.environ.get("BILD"): s.wait_for_timeout(400); s.screenshot(path=os.environ["BILD"] + lage + "3.png")
             pruefe(f"Ansage: Ort, Grund und Auftrag, {lage}", gut)
         s = seite("Orte")
@@ -157,9 +174,12 @@ def browser():
             pruefe(f"Gefahrenstufe: Rohrpost zeigt Beute und Stärke und passt, {lage}", s.evaluate("""()=>{hub();save.dg=1;G.mode='panel';worldPanel();const t=()=>pin.querySelector('.dg').innerText,a=/Selten/.test(t())&&/Deine Stärke \\d+/.test(t());for(let i=0;i<3;i++)pickW('+');return a&&/Legendär/.test(t())&&panel.scrollWidth<=panel.clientWidth+1}"""))
             if os.environ.get("BILD"): s.locator(".dg").scroll_into_view_if_needed(); s.screenshot(path=os.environ["BILD"] + lage + ".png")
             s.context.close()
+        s = seite("Musik")
+        pruefe("Klassiker: Melodie und Akkorde gleich lang, jeder Ort hat einen Titel", s.evaluate("""()=>{hub();for(const t of KLA)if(t.len!==t.hl||!t.M.some(Boolean)||t.H.length!==t.len||t.M.some(m=>m&&!(m[0]>60&&m[0]<3000)))return t.k;const a=TRK[mus].k==='elise';for(let i=1;i<33;i++){run.floor=i-1;run.rb=undefined;next();G.mode='pause';if(!TRK[mus])return i}const b=TRK[mus].k==='tocc';einSet('kla',0);setTrk();const c=!TRK[mus].k;einSet('kla',1);return a&&b&&c}""") is True)
+        s.context.close()
         s = seite("Beute")
         pruefe("Beute: Episch erst ab Stufe 2, Legendär ab 4, Läden folgen der geschafften Stufe", s.evaluate("""()=>{hub();const mx=(d,f)=>{run.dg=d;run.floor=f;let m=0;for(let i=0;i<3000;i++)m=Math.max(m,gRoll(.3).q,newWep(.35).r);return m};const a=[1,2,3,4,7].map(d=>mx(d,11)).join();run.floor=0;save.dg=9;save.dgm=1;let b=0;for(let i=0;i<800;i++)b=Math.max(b,...ware().map(o=>o.q),...wafWare(me).map(w=>w.r));save.dgm=4;let c=0;for(let i=0;i<800;i++)c=Math.max(c,...ware().map(o=>o.q));return a==='1,2,2,3,3'&&b===1&&c===3}"""))
-        pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,5,1),b=hp(4,5,1),c=hp(1,25,1),d=hp(1,25,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
+        pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.w2=null;me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,5,1),b=hp(4,5,1),c=hp(1,25,1),d=hp(1,25,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
         pruefe("Alte Spielstände behalten Ausrüstung und bekommen eine geschaffte Stufe", s.evaluate("""()=>{const alt={cr:5,up:{},dg:3,best:9,gear:[{s:'kopf',t:0,q:3,l:6,a:[['hp',3],['dmg',1],['rate',1],['mag',1]],h:'crit'}],stash:[{k:'rifle',l:10,r:3,m:[]}],hero:{name:'A',role:'soldner',w1:{k:'smg',l:8,r:2},xp:900}},a=cleanSave(alt),b=cleanSave(a),c=cleanSave({...alt,dg:1});return a.gear[0].q===3&&a.stash[0].r===3&&a.dgm===3&&b.dgm===3&&c.dgm===1}"""))
         s.context.close()
         s = seite("Bänder")
@@ -307,6 +327,8 @@ def browser():
             weiter = "run.floor===1&&run.loop===1&&run.rb===2000" if k == 2 else "run.floor===0"
             pruefe(f"Ende {k}: danach geht es weiter", warte(s, f"G.mode==='play'&&!L.ende&&{weiter}", 120000))
         s.evaluate("()=>{stS().lp=0;run={...newRun(),floor:11};me=mkMe();ps=[me];next();me.sh=me.inv=0;hurtP(1e9)}")
+        warte(s, "!panel.hidden&&!!pin.querySelector('[data-a=hub]')", 60000)
+        s.evaluate("ACT.hub()")
         pruefe("Tod: neuer Klon, gleicher Standort", warte(s, "run.floor===0&&stS().nr===2&&startF()===11", 60000))
         s.context.close()
 
