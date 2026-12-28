@@ -1581,6 +1581,7 @@ function bdWeg(zu,lang){const w=L.w,h=L.h,DX=[1,0,-1,0],DY=[0,1,0,-1],ok=(x,y)=>
  return best}
 function bdLegen(n,lang){const zu=new Set(),w=L.w,sperr=(o,r)=>{for(let y=Math.floor((o.y-r)/T);y<=(o.y+r)/T;y++)for(let x=Math.floor((o.x-r)/T);x<=(o.x+r)/T;x++)if(Math.hypot((x+.5)*T-o.x,(y+.5)*T-o.y)<r)zu.add(y*w+x)};
  for(const m of L.mach)sperr(m,112);sperr(L.exit,118);sperr(pl,130);for(const o of L.obj)sperr(o,o.k==='haufen'?30:OB[o.k]?.flat?40:58);for(const b of bar)sperr(b,40);for(const o of L.pr||[])sperr(o,40);if(L.br)L.br.forEach?.((v,i)=>{if(v)zu.add(i)});
+ for(const r of L.nr||[])for(let v=0;v<6;v++)for(let u=v<2?0:-2;u<(v<2?1:3);u++){const[a,b]=nrK(r,u,v);zu.add(b*w+a)}
  L.bd=[];for(let i=0;i<n;i++){const q=bdWeg(zu,lang);if(!q)break;L.bd.push(bdBau(q.E));for(const[x,y]of q.F)for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)zu.add((y+b)*w+x+a)}}
 // Aus den Ecken: feine Punkte mit Richtung, Kacheln zum Mitfahren, Maschinen auf geraden Stücken
 function bdBau(E){const P=[];for(let i=0;i<E.length;i+=2)P.push([(E[i]+.5)*T,(E[i+1]+.5)*T]);const o={e:E,p:[],k:new Map(),st:[],i:L.bd.length},n=P.length,sg=(a,b)=>[Math.sign(b[0]-a[0]),Math.sign(b[1]-a[1])];
