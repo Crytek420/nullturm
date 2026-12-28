@@ -130,6 +130,26 @@ def browser():
         pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,3,1),b=hp(4,3,1),c=hp(1,15,1),d=hp(1,15,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
         pruefe("Alte Spielstände behalten Ausrüstung und bekommen eine geschaffte Stufe", s.evaluate("""()=>{const alt={cr:5,up:{},dg:3,best:9,gear:[{s:'kopf',t:0,q:3,l:6,a:[['hp',3],['dmg',1],['rate',1],['mag',1]],h:'crit'}],stash:[{k:'rifle',l:10,r:3,m:[]}],hero:{name:'A',role:'soldner',w1:{k:'smg',l:8,r:2},xp:900}},a=cleanSave(alt),b=cleanSave(a),c=cleanSave({...alt,dg:1});return a.gear[0].q===3&&a.stash[0].r===3&&a.dgm===3&&b.dgm===3&&c.dgm===1}"""))
         s.close()
+        s = seite("Bänder")
+        pruefe("Fertigungsstraßen: von Wand zu Wand, frei und mit Maschinen", s.evaluate("""()=>{hub();let n=0;for(let i=0;i<12;i++){run.floor=[6,7,9,12][i%4];run.rb=undefined;next();G.mode='pause';for(const b of L.bd){n++;const e=b.e,m=e.length,w=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,c])=>at(x+a,y+c)===1);
+          if(!w(e[0],e[1])||!w(e[m-2],e[m-1])||b.k.size<7||!b.st.length)return false;for(const k of b.k.keys())if(L.t[k]!==0||dist(L.exit,{x:(k%L.w+.5)*T,y:(Math.floor(k/L.w)+.5)*T})<100)return false}}return n>=12}"""))
+        pruefe("Band nimmt Spieler mit, Presse trifft Gegner und Spieler", s.evaluate("""()=>{let b;for(let i=0;i<20&&!b;i++){run.floor=6;next();b=L.bd.find(b=>b.st.some(s=>s.k==='presse'))}if(!b)return false;G.mode='play';G.faT=0;KF=null;ens=[];bz=[];const q=b.p[40];me.x=q[0];me.y=q[1];for(let i=0;i<30;i++)stepBd(1/60,1);const weg=dist(me,{x:q[0],y:q[1]});
+          const s=b.st.find(s=>s.k==='presse');bz=[];s.w=0;const e=addE('guard',s.x,s.y);me.inv=0;me.sh=0;me.hp=100;for(let i=0;i<70;i++){me.x=e.x=s.x;me.y=e.y=s.y;me.inv=0;use(me);stepZ(1/60,1);stepBd(1/60,1)}G.mode='pause';return weg>15&&weg<30&&me.hp<100&&e.hp<e.max}"""))
+        pruefe("Straßen vom Gastgeber werden geprüft", s.evaluate("""()=>{run.floor=6;next();G.mode='pause';const a=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin(JSON.parse(JSON.stringify(L.bd.map(b=>b.e))));const b=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin([[1,2,3],'x',[1,1,5,5],[NaN,1e9,2,2]]);return a.join()===b.join()&&a.length>0&&!L.bd.length}"""))
+        s.close()
+        s = seite("Schrank")
+        s.evaluate("()=>{save.stash=[mkW('tesla',9,2),mkW('rifle',3,0)];hub();const m=L.mach.find(m=>m.k==='arm');use(me);openMach(me,m)}")
+        pruefe("Waffenschrank: Zerlegen fragt einmal nach und zerlegt dann", s.evaluate("""()=>{const k=q=>{const b=pin.querySelector(q);b?.click();return b},n=save.cr;k('.fach [data-l=pv]');k('[data-l=del]');
+          const a=save.stash.length===2&&pin.querySelector('[data-l=del]')?.textContent==='Wirklich zerlegen?';k('[data-l=del]');return a&&save.stash.length===1&&save.stash[0].k==='rifle'&&save.cr>n}"""))
+        s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Ruhe", breit, hoch)
+            pruefe(f"Zerlegen: Nachfrage bleibt unter dem Finger, {lage}", s.evaluate("""()=>{for(let i=0;i<24;i++)save.stash.push(mkW(['tesla','rifle','smg'][i%3],3+i,i%4));for(let i=0;i<9;i++)save.gear.push(mkG('kopf',i%4,2,i));hub();const auf=k=>{const m=L.mach.find(m=>m.k===k);use(me);openMach(me,m)},y=q=>q.getBoundingClientRect().top,sicht=q=>{const r=q.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1};
+              auf('arm');let a=[...pin.querySelectorAll('.fach>[data-l=pv]')].at(-4);a.scrollIntoView({block:'center'});const id=a.dataset.k,y0=y(a);a.click();a=pin.querySelector(`.fach>[data-k="${id}"]`);let d=pin.querySelector('[data-l=del]');const w1=Math.abs(y(a)-y0)<140&&sicht(d),y1=y(d);d.click();d=pin.querySelector('[data-l=del]');const w2=Math.abs(y(d)-y1)<2&&/Wirklich/.test(d.textContent);d.click();const w3=save.stash.length===23;machDo(me,'close');
+              auf('umk');CHO.sel('kopf');let g=[...pin.querySelectorAll('[data-h=weg]')].at(-2);g.scrollIntoView({block:'center'});const k=g.dataset.k,y2=y(g);g.click();g=pin.querySelector(`[data-h=weg][data-k="${k}"]`);const w4=Math.abs(y(g)-y2)<2&&/^Sicher/.test(g.textContent);const n=save.gear.length,st=panel.scrollTop;g.click();return w1&&w2&&w3&&w4&&save.gear.length===n-1&&Math.abs(panel.scrollTop-st)<260}"""))
+            s.evaluate("()=>{machDo(me,'close');openMach(me,L.mach.find(m=>m.k==='arm'));pin.querySelectorAll('.fach>[data-l=pv]')[4].click();pin.querySelector('[data-l=del]').click()}")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + ".png")
+            s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
@@ -224,6 +244,9 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
+        h.evaluate("()=>{run.floor=6;run.rb=undefined;next();for(const p of ps)p.inv=1e9}")
+        warte(g, "run&&run.floor===7&&G.mode==='play'")
+        pruefe("Gast sieht dieselben Fertigungsstraßen", h.evaluate("L.bd.length>0&&JSON.stringify(L.bd.map(b=>b.e))") == g.evaluate("JSON.stringify(L.bd.map(b=>b.e))"))
         for i in (3, 6, 12, 15, 18, 19, 20):
             h.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();for(const p of ps)p.inv=1e9}", i)
             gut = warte(g, f"run&&run.floor==={i}&&run.rb===rbStart({i})&&(!istBoss({i})||!!L.boss)")
