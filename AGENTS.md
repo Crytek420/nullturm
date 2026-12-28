@@ -55,13 +55,14 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
 | Orte | `RTH` Themen der großen Räume, `NR` Pläne der Nebenräume (Bad, Umkleide …), `NRW` welche es wo gibt, `ORT` was in welchen Raum gehört |
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
+| Bewegung | `ABL` Abläufe (stehen, schlendern, gehen, laufen, ausholen, zuschlagen, umfallen), `lauf()` Tempo und Schritt je Figur, `figA()` zeichnet, der Shader blendet zwischen zwei Abläufen. Alle Haltungen einer Figur brauchen gleich viele Teile derselben Form, sonst passt das Überblenden nicht (wird geprüft). `schlender()` bewegt Gegner, die noch nichts gemerkt haben |
 | Handlanger | `handlanger` im Block `texte`, `hl1` bis `hl6` in `HUM` (Kleidung), `miniSchlag()` Attacken, `e.mini` ist die Nummer des Standorts |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
 | Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `fundW()` Stufe von Funden und Ladenware passend zur eigenen Waffe, `wWert()` und `wTab()` Werte im Vergleich, `KUR` Schwierigkeit je Standort, `save.dgm` höchste geschaffte Stufe |
 | Wege zum Aufzug | `VA`, `vaWahl()`, `vaBau()`, `stepVa()`: Kartenträger, Tresor, Aufzug rufen, Räumung. Nur allein, dann ist `L.elite` leer und `L.va` gesetzt |
 | Zwischenseiten | `bilanz()` nach dem Tod, `nachBoss()` nach einem Vorstand, `endFilm()` für die drei Enden. Alles nur allein, zu mehreren läuft das Spiel weiter |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten, `ABU` ihre Werte je Stufe (`fk()` liest sie, `hero.abl` speichert sie), `DRO` Begleitdrohne je Stufe |
-| Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
+| Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `m.d` Vierteldrehungen (`sxR()`, `rueck()`), `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Musik | `TRK` eigene Titel, `KLA` Klassiker als Techno (Melodie und Akkorde als Text), `beat()` spielt, `setTrk()` und `G.mk` wählen passend zum Ort. Nur gemeinfreie Werke: Komponist seit mindestens 70 Jahren tot, keine Aufnahmen, keine fremden Bearbeitungen |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
