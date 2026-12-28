@@ -55,6 +55,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
 | Orte | `RTH` Themen der großen Räume, `NR` Pläne der Nebenräume (Bad, Umkleide …), `NRW` welche es wo gibt, `ORT` was in welchen Raum gehört |
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
+| Handlanger | `handlanger` im Block `texte`, `hl1` bis `hl6` in `HUM` (Kleidung), `miniSchlag()` Attacken, `e.mini` ist die Nummer des Standorts |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
 | Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `save.dgm` höchste geschaffte Stufe |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten, `ABU` ihre Werte je Stufe (`fk()` liest sie, `hero.abl` speichert sie), `DRO` Begleitdrohne je Stufe |
@@ -68,7 +69,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Förderstraßen | `L.bd`, `bdLegen()` sucht Wege von Wand zu Wand, `stepBd()` nimmt Figuren mit, `BDA` Farben und Maschinen je Standort |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
-`T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 18, immer drei Abschnitte je Standort, der dritte ist der Vorstand. 19 ist die dunkle Hauptverwaltung, 20 der Keller.
+`T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 30, immer fünf Abschnitte je Standort (`JE`): zwei normale, dann der Handlanger (`istMini()`), noch ein normaler, dann der Vorstand (`istBoss()`). 31 ist die dunkle Hauptverwaltung (`HEIMW`), 32 der Keller (`KELLER`). Nie mit festen Zahlen rechnen, sondern mit `soI()`, `absch()`, `erst()`. **Schaden, Lohn und Schwellen rechnen mit `fe()`**, nicht mit `run.floor`: Das läuft weiter von 1 bis 18, damit fünf Abschnitte so schwer werden wie früher drei. Alte Stände rechnet `neuF()` einmal um, `save.je` merkt sich das.
 
 ## Android-App
 
@@ -92,9 +93,10 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 - Zeigen statt schreiben, aber der Spieler weiß immer, wo er ist und warum. Alle Texte stehen im Block `texte`. Je Standort: `warum` (ein bis zwei kurze Sätze) und `auftraege` (Auftrag, wozu, was danach gilt).
 - Aufträge passen zum Standort. Jeder erfüllte (`run.mz`, höchstens zwei) schwächt den Vorstand dort um ein Zehntel (`misBoss()`).
-- Filme (`film()`, Modus `film`) gibt es nur am Anfang, vor jedem Boss und als kurze Kamerafahrt. Sie laufen ohne Ladepause aus dem Spiel heraus, sind überspringbar und kommen je Durchgang nur einmal (`once('fs1')`). Stil: Standbild, Explosionen, Name in Riesenbuchstaben (`auftritt()`). Im Mehrspieler startet und überspringt nur der Gastgeber (`bf`, `fe`).
+- Filme (`film()`, Modus `film`) gibt es nur am Anfang, vor jedem Boss und als kurze Kamerafahrt, auch zum Handlanger. Sie laufen ohne Ladepause aus dem Spiel heraus, sind überspringbar und kommen je Durchgang nur einmal (`once('fs1')`). Stil: Standbild, Explosionen, Name in Riesenbuchstaben (`auftritt()`). Im Mehrspieler startet und überspringt nur der Gastgeber (`bf`, `fe`).
 - Firmensprüche an den Wänden (`sprueche` im Block `texte`, `DEK.spruch`) sind trocken und ironisch, höchstens zwei kurze Sätze. Neue sind willkommen.
-- Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden.
+- **Horst, der Hausmeister**, funkt vor jedem Abschnitt (`funk()`, Texte `funk` je Standort und `horst`): was kommt und wer wartet. Er ist Zeitarbeiter, zählt also nicht, duzt den Spieler, ist trocken und ahnt mit der Zeit etwas. Höchstens zwei bis drei kurze Sätze, unter 130 Zeichen. Er darf andeuten, aber nie sagen, dass HERTA der letzte Boss ist. Darunter zeigt `wegT()` den Weg zum Vorstand.
+- Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden, Horst höchstens gut fünf.
 - Hinweise (`TIP`) halten das Spiel an, bis man sie bestätigt. `TZIEL` sagt, wohin die Kamera dabei fährt. Im Mehrspieler gibt es keine.
 - HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
 - Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Die Personalnummer (`KO.p`) ist fest: eine je Konto, der Reihe nach vergeben von `meine_nummer()` in der Datenbank. Ohne Konto steht „Aushilfe“ da. Tode zählt `stS().nr` als „Klon 2, 3 …“.
