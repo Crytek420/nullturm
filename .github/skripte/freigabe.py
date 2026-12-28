@@ -46,16 +46,47 @@ def naechste():
     return v["c"] + 1, f"{a}.{b + 1}" if b < 9 else f"{a + 1}.0"
 
 
+def zurueck(sha):
+    """Nummern der Vorschläge, die nach einem Nein wieder aus dev genommen wurden."""
+    return set(re.findall(r"^Zurückgenommen: #(\d+)$", lauf("git", "log", "--format=%s", f"origin/main..{sha}"), re.M))
+
+
+def fremde(sha):
+    """Vorschläge von außen, die seit der letzten Version dazugekommen sind: (Nummer, Name, Commit)."""
+    weg, l = zurueck(sha), []
+    for z in lauf("git", "log", "--first-parent", "--reverse", "--format=%H %s", f"origin/main..{sha}").split("\n"):
+        m = re.match(r"([0-9a-f]{40}) .*\(#(\d+)\)$", z)
+        if m and m[2] not in weg:
+            p = api(f"pulls/{m[2]}")
+            if p["user"]["login"] != BESITZER and (p["head"]["repo"] or {}).get("full_name") != REPO:
+                l.append((int(m[2]), p["user"]["login"], m[1]))
+    return l
+
+
+# Stellen, die in einem Vorschlag von außen stutzig machen. Es zählt, was gegenüber vorher dazukommt
+AUFFAELLIG = {"neue Internetadresse": r"(?:https?|wss?)://[^\s'\"`)<]+", "Code aus Text ausführen": r"\beval\s*\(|\bFunction\s*\(|import\s*\(|\batob\s*\(",
+              "eigene Netzverbindung": r"\bfetch\s*\(|XMLHttpRequest|new WebSocket|sendBeacon|RTCPeerConnection", "Zugriff auf Konto oder Speicher": r"localStorage|sessionStorage|indexedDB|document\.cookie|\bKO\.|\bSBK?\b",
+              "Zugriff auf die Android-App": r"\bNT\.", "fremdes Skript": r"<script|<iframe|createElement\(\s*['\"`](?:script|iframe)"}
+
+
+def auffaellig(commit):
+    vor, nach = (lauf("git", "show", f"{commit}{x}:index.html") for x in ("^", ""))
+    return [n for n, q in AUFFAELLIG.items() if len(re.findall(q, nach)) > len(re.findall(q, vor)) or n == "neue Internetadresse" and set(re.findall(q, nach)) - set(re.findall(q, vor))]
+
+
 def neues(sha):
-    fuer, offen, still = [], [], 0
+    fuer, offen, still, weg = [], [], 0, zurueck(sha)
     for titel in lauf("git", "log", "--first-parent", "--reverse", "--format=%s", f"origin/main..{sha}").split("\n"):
         m = re.search(r"\(#(\d+)\)$", titel)
         if not m:
-            if titel and not titel.startswith(("Merge", "Version ")):
+            if titel and not titel.startswith(("Merge", "Version ", "Zurückgenommen: ")):
                 fuer.append(titel[:200])
             continue
-        text = api(f"pulls/{m[1]}")["body"]
-        z = [q for q in abschnitt(text, "Für Spieler") if not re.match(r"nichts sichtbares", q, re.I)]
+        if m[1] in weg:
+            continue
+        p = api(f"pulls/{m[1]}")
+        text, von = p["body"], "" if p["user"]["login"] == BESITZER else f" (von {p['user']['login']})"
+        z = [q + von for q in abschnitt(text, "Für Spieler") if not re.match(r"nichts sichtbares", q, re.I)]
         still += not z
         fuer += z
         offen += [q for q in abschnitt(text, "Nicht getestet") if not re.match(r"(nichts|keine|-)\W*$", q, re.I)]
@@ -78,9 +109,12 @@ def frage():
         fuer.append("Kleinere Verbesserungen unter der Haube.")
     liste = "\n".join("- " + z for z in fuer) or "- Kleinere Verbesserungen."
     text = f"@{BESITZER} Version {version} ist fertig und getestet.\n\n**Was ist neu?**\n\n{liste}\n"
+    warnung = [f"- [#{nr}](https://github.com/{REPO}/pull/{nr}) von {wer}: {', '.join(a)}" for nr, wer, c in fremde(sha) if (a := auffaellig(c))]
+    if warnung:
+        text += "\n**Achtung, vor einem Ja ansehen lassen**\n\nIn Vorschlägen von außen steckt etwas, das hier nicht üblich ist:\n\n" + "\n".join(warnung) + "\n"
     if offen:
         text += "\n**Nicht getestet**\n\n" + "\n".join("- " + z for z in offen[:6]) + "\n"
-    text += f"\n---\n\n**Soll das live gehen? Antworte mit `ja` oder `nein`.** Das geht auch direkt als Antwort auf die E-Mail. Bei einem Nein kannst du dazuschreiben, was anders sein soll.\n\n<!-- stand:{sha} -->"
+    text += f"\n---\n\n**Soll das live gehen? Antworte mit `ja`, `nein` oder `vielleicht`.** Das geht auch direkt als Antwort auf die E-Mail. Schreib bei Nein oder Vielleicht gern dazu, warum. Vorschläge von anderen nimmt ein Nein wieder heraus, und sie bekommen deinen Grund zu lesen.\n\n<!-- stand:{sha} -->"
     i = api("issues", {"title": f"Nullturm {version}: ja oder nein?", "body": text, "labels": [MARKE], "assignees": [BESITZER]})
     print("Gefragt:", i["html_url"])
 

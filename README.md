@@ -26,8 +26,8 @@ Gebaut wird auf `dev`, `main` ist die Live-Seite. **Eigene Kopie (Fork) ohne `de
 So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
 
 1. **Bauen:** Eigener Zweig von `dev`, eine Sache pro Zweig, Pull Request nach `dev`.
-2. **Prüfen:** GitHub testet jeden Pull Request. Ist alles grün, wird er automatisch nach `dev` übernommen. Vorschläge von außen liest vorher eine KI gegen.
-3. **Fragen:** GitHub schickt Crytek420 eine kurze Zusammenfassung mit der Frage „ja oder nein?“.
+2. **Prüfen:** GitHub testet jeden Pull Request. Ist alles grün, wird er automatisch nach `dev` übernommen. Das gilt auch für Vorschläge aus eigenen Kopien, solange sie nur `index.html`, `tests/pruefen.py` oder `README.md` ändern.
+3. **Fragen:** GitHub schickt Crytek420 eine kurze Zusammenfassung mit der Frage „ja oder nein?“. Bei einem Nein kommt ein Vorschlag wieder heraus, der Grund steht dann im Pull Request.
 4. **Live:** Nach dem Ja erhöht GitHub die Version, baut und signiert die App, schreibt den Changelog und stellt alles online.
 
 ## Schnellstart

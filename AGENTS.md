@@ -23,10 +23,14 @@ Gilt für jede KI, die hier arbeitet, egal von welchem Anbieter. Sprache im Spie
 6. Fertig heißt: PR nicht mehr als Entwurf. Sind die Tests grün, wandert er **automatisch** nach `dev`. Also erst auf „bereit“ stellen, wenn du dahinterstehst. Bei Konflikten `dev` in deinen Zweig holen.
 7. Vor Neuem die letzten Issues mit dem Label `freigabe` ansehen. Steht dort nach einem Nein ein Wunsch, geht der vor.
 
-**Vorschläge von außen gegenlesen**
+**Vorschläge von außen laufen von selbst**
 
-- Zielt ein Vorschlag von außen auf `main`, das Ziel auf `dev` umstellen, nicht ablehnen.
-- Pull Requests aus fremden Kopien werden nie automatisch übernommen. Eine KI liest sie und führt per Squash-Merge zusammen.
+- Pull Requests aus fremden Kopien nach `dev` übernimmt GitHub von allein, sobald die Prüfung grün ist (`vorschlag.yml`, `vorschlag.py`). Danach kommt die Frage an Crytek420. So will er es: Er antwortet nur, mehr nicht.
+- Das gilt nur für `index.html`, `tests/pruefen.py` und `README.md`. Fasst ein Vorschlag anderes an, bleibt er liegen, und GitHub schreibt dazu, warum.
+- Was in Vorschlägen auffällt (`AUFFAELLIG` in `freigabe.py`), steht als Warnung in der Frage. Das ersetzt kein Lesen.
+- Ein Nein nimmt die Vorschläge von außen wieder aus `dev` („Zurückgenommen: #Nummer“) und schreibt den Grund in den Pull Request. Ein Vielleicht gibt nur den Grund weiter.
+- Fremder Code läuft nie mit Schreibrechten oder Signaturschlüssel. Deshalb testet `probe` in `antwort.yml` getrennt vom Veröffentlichen. Das muss so bleiben.
+- Wird eine KI um ein Urteil gebeten:
 - Genau hinsehen: neue Netzwerkadressen, `eval`, Zugriff auf Konto oder Speicher, geänderte Tests, Workflows. Im Zweifel ablehnen.
 - Tests grün, Regeln eingehalten, wirkt es auch für Gäste im Mehrspieler, laden alte Spielstände?
 
