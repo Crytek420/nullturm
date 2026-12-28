@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.6 · 28. Dezember 2026
+
+- Klassiker als Techno: Für Elise in der Basis, Walkürenritt beim Vorstand, der Bergkönig beim Handlanger und 13 weitere. In den Einstellungen abschaltbar.
+- Neue Abschnitte: Mal knackst du einen Tresor, mal rufst du den Aufzug und hältst durch, mal musst du schnell raus. Nach jedem Vorstand wählst du, ob du mehr wagst oder heimgehst, und jedes Ende hat einen kleinen Film.
+- Fairer und klarer: Gefundene Waffen passen zu deiner Stufe und zeigen, ob sie stärker sind. Gegner schießen nur noch, wenn du sie siehst. Der Aufzug bleibt nicht mehr für immer zu.
+
 ## 4.5 · 28. Dezember 2026
 
 - Zusammen spielen über Internet: Klappt die direkte Verbindung nicht, geht es jetzt automatisch über einen Umweg. Wer einen Raum sieht, kommt auch hinein.
