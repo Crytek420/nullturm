@@ -108,6 +108,10 @@ def browser():
           L.obj=[{k:'katze',x:me.x-60,y:me.y,a:0,u:0}];L.pr=[{k:'schwein',x:me.x+70,y:me.y,vx:0,vy:0,a:0,t:0,h:0,w:0}];addE('hund',me.x,me.y-50);addE('hund',me.x+20,me.y-80);addE('brute',me.x,me.y-110);const e=ens[2];e.hp=e.max=9e4;e.stun=999;
           const druck=()=>{me.ac=0;ability();return mates.map(m=>m.k).join()};const a=druck()==='hund'&&ens.length===2,b=druck()==='hund,miez'&&L.obj[0].u===2,c=druck()==='hund,miez,sau'&&!L.pr.length;mates[0].hp=10;const d=druck()==='hund,miez,sau'&&ens.length===2&&mates[0].hp>40;
           for(let i=0;i<60*40;i++)stepMates(1/60);const f=mates.length===3&&e.hp<9e4;run.floor=5;enter();G.faT=0;const g=mates.filter(m=>m.zahm).length===3;for(const m of mates)m.hp=0;stepMates(1/60);return a&&b&&c&&d&&f&&g&&!mates.length}"""))
+        pruefe("Fähigkeiten: jede Stufe verbessert Werte, Stufe 1 bleibt wie bisher", s.evaluate("""()=>{const alt={granate:[115,1],schock:[165,1],zeit:[4],turm:[12,360,1],wirbel:[2.6,1],tarn:[5],hack:[16,360,2],zauber:[1,1],bass:[4,400],katzen:[13,4],rudel:[1,440],wurf:[1,0]};for(const k in ABI){if(!ABU[k]||ABU[k].some((w,i)=>abWert(k,i,1)!==alt[k][i]||!(abWert(k,i,5)>abWert(k,i,1))))return k}
+          run.floor=4;enter();G.faT=0;ens=[];for(const r in ROLE){me.role=r;me.abl={[ROLE[r].ab]:5};calc(me);me.ac=0;ability();if(!(me.ac>0))return'tot '+r}
+          me.role='tueftler' in ROLE?'tueftler':Object.keys(ROLE).find(r=>ROLE[r].ab==='turm');const lang=l=>{me.abl=l>1?{turm:l}:{};me.ac=0;sents=[];ability();return sents[0].l};const a=lang(1),b=lang(4);me.abl={};sents=[];mates=[];nades=[];G.slow=0;G.mode='play';return a===12&&b===19.5}""") is True)
+        pruefe("Fähigkeitsschrank: verbessern kostet, bleibt gespeichert und kommt beim Gastgeber an", s.evaluate("""()=>{const w=save.role;hub();me.abl={};save.cr=200;supPanel();$('abUp').click();const k=ROLE[me.role].ab,a=save.cr===60&&me.abl[k]===2&&$('abUp').disabled&&/Stufe 2 von 5/.test(pin.innerText),b=cleanSave(JSON.parse(JSON.stringify(save))).hero.abl[k]===2,c=mkP(3,me.role,save.up,{},cleanHero(holdMsg().h)).abl[k]===2,d=!Object.keys(cleanHero({abl:{x:9,turm:'<b>'}}).abl).length;$('pin').querySelector('[data-m=close]').click();return a&&b&&c&&d}"""))
         pruefe("Drohne: jede Stufe macht die eine Drohne besser, ab Stufe 2 mit Raketen", s.evaluate("""()=>{const lauf=n=>{run.floor=4;enter();G.faT=0;G.rauch=0;ens=[];mates=[];bul=[];haz=[];L.pr=[];L.obj=[];L.mach=[];L.br=null;me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=(L.w>>1)+i,y=(L.h>>1)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}
           me.perks={drone:n};calc(me);use(me);me.dr={};me.od=me.or=undefined;const e=addE('brute',me.x+150,me.y);e.hp=e.max=9e6;let s=0,r=0;for(let i=0;i<720;i++){bul=[];e.hp=9e6;stepDr(1/60);stepExtra(1/60,1/60);for(const b of bul)b.boom?r++:s++}return[Object.keys(me.dr).length,s,r]};
           const a=[1,2,3,4].map(lauf);me.hp=50;me.sh=0;me.inv=0;explode(me.x,me.y,70,30,2);const heil=me.hp===50;me.perks={};calc(me);use(me);return heil&&a.every(q=>q[0]===1)&&a[0][2]===0&&a[1][2]>0&&a[3][2]>a[1][2]&&a[1][1]>a[0][1]&&a[2][1]>a[1][1]&&a[3][1]>a[2][1]||JSON.stringify(a)+heil}""") is True)
@@ -246,11 +250,16 @@ def browser():
 
         h, g = seite("Gastgeber"), seite("Gast")
         h.evaluate("hostRoom()")
-        pruefe("Raum öffnen führt in die eigene Basis", warte(h, "G.mode==='play'&&!!N.heim&&N.host"))
+        pruefe("Raum öffnen führt in die Basis", warte(h, "G.mode==='play'&&!!N.heim&&N.host"))
         angebot = h.evaluate("async()=>{const[c,o]=await mkOffer(false);N.offer=c;return o}")
         antwort = g.evaluate("async o=>{N.guest=true;N.host=false;N.code='';N.view='join';const[c,a]=await mkAnswer(o,false);N.conns=[c];c.fail=()=>{};return a}", angebot)
         h.evaluate("a=>{N.ans=1;scanned(a)}", antwort)
-        pruefe("Gast kommt in seine eigene Basis", warte(g, "G.mode==='play'&&!!N.heim&&N.guest"))
+        pruefe("Gast kommt in die Basis", warte(g, "G.mode==='play'&&!!N.heim&&N.guest"))
+        plan = "JSON.stringify([L.w,L.h,[...L.t],L.mach.map(m=>[m.k,m.x,m.y]),L.obj.map(o=>[o.k,Math.round(o.x),Math.round(o.y)])])"
+        pruefe("Gemeinsame Basis: gleicher Raum, beide sehen sich", warte(h, "N.kol.size===1") and warte(g, "N.kol.size===1") and h.evaluate(plan) == g.evaluate(plan) and h.evaluate("ps.length===1") and g.evaluate("Math.hypot(me.x-N.kol.get(0).x,me.y-N.kol.get(0).y)>30&&N.kol.get(0).name===N.list[0][2]"))
+        g.evaluate("()=>{const m=L.mach.find(m=>m.k==='arm');save.stash=[mkW('tesla',3,1)];me.x=m.x;me.y=m.y+30;openMach(me,m)}")
+        pruefe("Gastgeber sieht den Gast am Waffenschrank, jeder hat eigene Waffen", warte(h, "(()=>{const p=[...N.kol.values()][0],m=L.mach.find(m=>m.k==='arm');return p&&MAK[p.wo-2]==='arm'&&Math.hypot(p.x-m.x,p.y-m.y)<70})()") and h.evaluate("!save.stash.some(w=>w.k==='tesla')"))
+        g.evaluate("()=>{machDo(me,'close');save.stash=[]}")
         # Wer noch in der Basis ist, wird angezeigt, nicht mitgerissen und kann nachkommen
         h.evaluate("raumAuf()")
         pruefe("Gastgeber sieht, wer noch in der Basis ist", warte(h, "/Gast.* noch in der Basis/.test(pin.innerText)&&!!pin.querySelector('[data-net=wart]')&&panel.scrollWidth<=panel.clientWidth+1"))

@@ -57,7 +57,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
 | Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `save.dgm` höchste geschaffte Stufe |
-| Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
+| Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten, `ABU` ihre Werte je Stufe (`fk()` liest sie, `hero.abl` speichert sie), `DRO` Begleitdrohne je Stufe |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
@@ -80,11 +80,12 @@ grep -n "function floorDone" index.html | cut -c1-600
 ## Mehrspieler
 
 - Der Gastgeber rechnet die Runde, Gäste bekommen Momentaufnahmen und Ereignisse.
-- **`alsHost()` und `alsGast()`**: gerade gemeinsam im Turm. **`imRaum()`**: Raum ist offen, auch wenn man noch in der eigenen Basis steht (`N.heim`). Für Spiellogik immer die ersten beiden nehmen, nicht `N.host` oder `N.guest`.
+- **`alsHost()` und `alsGast()`**: gerade gemeinsam im Turm. **`imRaum()`**: Raum ist offen, auch wenn man noch in der Basis steht (`N.heim`). Für Spiellogik immer die ersten beiden nehmen, nicht `N.host` oder `N.guest`.
 - Effekte, die alle sehen sollen, gehen über `addB()`, `say()`, `sfx()` und `ev()`. Neue Arten von Ereignissen brauchen einen Eintrag in `guestMsg()`.
 - Ändert sich, was Geräte austauschen, muss `PROT` um eins steigen, einmal pro Veröffentlichung. Sonst spielen alte und neue Version gegeneinander kaputt.
 - Alles vom Netz ist fremde Eingabe: durch `cleanHero()`, `cleanW()`, `cleanG()`, `ci()` und `cleanName()` schicken.
-- Bereit ist ein Gast erst, wenn er in seiner Basis im Aufzug steht (`c.r`, Nachricht `rdy`). Wer es nicht ist, bleibt beim Start zurück und kommt in einem späteren Abschnitt nach.
+- Die Basis ist gemeinsam: Alle bauen denselben Raum aus dem Startwert `N.bs` (`saat()`) und sehen einander (`N.kol`, Nachricht `bp`). Gerechnet wird sie trotzdem bei jedem selbst, Waffen, Läden und Schränke gehören jedem allein. Zufall in `hubBau()` und `fillObj()` darf deshalb nicht vom Spielstand abhängen.
+- Bereit ist ein Gast erst, wenn er in der Basis im Aufzug steht (`c.r`, Nachricht `rdy`). Wer es nicht ist, bleibt beim Start zurück und kommt in einem späteren Abschnitt nach.
 - Bis zu zehn Spieler (`MAXS`). Neue Daten in `snapOut()` kosten den Gastgeber Upload mal neun.
 
 ## Geschichte: „Mitarbeiter des Monats“
