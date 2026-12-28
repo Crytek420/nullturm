@@ -120,6 +120,14 @@ def browser():
         pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.close()
+        s = seite("Orte")
+        pruefe("Nebenräume: Toiletten nur im Bad, alles erreichbar, passende Räume", s.evaluate("""()=>{hub();let nr=0,n=0,pass=0,ding=0;const im=o=>L.rooms.find(r=>r.typ==='neben'&&o.x>r.x*T&&o.x<(r.x+r.w)*T&&o.y>r.y*T&&o.y<(r.y+r.h)*T);
+          const heil=()=>{const w=L.w,d=new Uint8Array(w*L.h),q=[Math.floor(pl.y/T)*w+Math.floor(pl.x/T)];d[q[0]]=1;for(const c of q)for(const e of[1,-1,w,-w])if(!d[c+e]&&(L.t[c+e]===0||L.t[c+e]===8&&L.br?.[c+e])){d[c+e]=1;q.push(c+e)}return(L.nr||[]).every(r=>{const[x,y]=nrK(r,0,3);return d[y*w+x]})};
+          if(!L.obj.some(o=>o.k==='klo'&&im(o)?.th==='bad')||!heil())return'Basis';
+          for(let i=0;i<60;i++){run.floor=[0,3,6,9,12,15][i%6]+(i%2);run.rb=undefined;next();G.mode='pause';n++;if(L.nr.length)nr++;if(L.obj.some(o=>o.k==='klo'&&im(o)?.th!=='bad'))return'Klo';if(!heil())return'Weg '+run.floor;
+            for(const o of L.obj)if(ORT[o.k]&&o.k!=='klo'){ding++;const r=im(o)||L.rooms.find(r=>r.th&&o.x>r.x*T&&o.x<(r.x+r.w)*T&&o.y>r.y*T&&o.y<(r.y+r.h)*T);if(r&&ORT[o.k].includes(r.th))pass++}}
+          return nr/n>.7&&pass/ding>.55?true:[nr/n,pass/ding].join()}""") is True)
+        s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
@@ -214,6 +222,10 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
+        h.evaluate("()=>{run.floor=0;for(let i=0;i<9;i++){run.floor=0;run.rb=undefined;next();if(L.nr.length)break}for(const p of ps)p.inv=1e9}")
+        warte(g, "run&&run.floor===1&&G.mode==='play'&&L.rooms.some(r=>r.th==='bad'||r.th==='pause'||r.th==='umkleide'||r.th==='kammer')")
+        raum = "JSON.stringify([L.rooms.map(r=>r.th||''),L.dk.filter(Boolean).map(o=>o.k+o.i+'-'+o.j+'-'+o.r).sort()])"
+        pruefe("Gast sieht dieselben Räume und Möbel", h.evaluate(raum) == g.evaluate(raum))
         for i in (3, 6, 12, 15, 18, 19, 20):
             h.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();for(const p of ps)p.inv=1e9}", i)
             gut = warte(g, f"run&&run.floor==={i}&&run.rb===rbStart({i})&&(!istBoss({i})||!!L.boss)")
