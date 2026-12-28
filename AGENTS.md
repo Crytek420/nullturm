@@ -57,7 +57,9 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Handlanger | `handlanger` im Block `texte`, `hl1` bis `hl6` in `HUM` (Kleidung), `miniSchlag()` Attacken, `e.mini` ist die Nummer des Standorts |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
-| Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `save.dgm` höchste geschaffte Stufe |
+| Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `fundW()` Stufe von Funden und Ladenware passend zur eigenen Waffe, `wWert()` und `wTab()` Werte im Vergleich, `KUR` Schwierigkeit je Standort, `save.dgm` höchste geschaffte Stufe |
+| Wege zum Aufzug | `VA`, `vaWahl()`, `vaBau()`, `stepVa()`: Kartenträger, Tresor, Aufzug rufen, Räumung. Nur allein, dann ist `L.elite` leer und `L.va` gesetzt |
+| Zwischenseiten | `bilanz()` nach dem Tod, `nachBoss()` nach einem Vorstand, `endFilm()` für die drei Enden. Alles nur allein, zu mehreren läuft das Spiel weiter |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten, `ABU` ihre Werte je Stufe (`fk()` liest sie, `hero.abl` speichert sie), `DRO` Begleitdrohne je Stufe |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
@@ -107,6 +109,10 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 - `pl` und `st` sind der gerade bearbeitete Spieler. Nach `use(p)` immer `use(me)`.
 - Alles teilt sich einen Namensraum. Vor einer neuen Funktion mit `grep` prüfen, ob es den Namen schon gibt.
+- `pl` kann ein Verbündeter ohne Waffe sein (Tier, gehackter Gegner, Roboter), solange Gegner rechnen. Wer in `killE()` und Co. `pl.wep` braucht, muss damit umgehen.
+- Normale Gegner schießen nur, wenn sie im Bild sind (`ausBild()`). `randPfeile()` zeigt die anderen am Rand.
+- `WER` sagt, von wem der Schaden gerade kommt. Neue Angriffe laufen über `eshot()` oder `addZ()`, dann stimmt die Bilanz von selbst.
+- Stationen der Basis öffnen nach Fortschritt (`FREI`, `frStat()`). Die Basis selbst sieht für alle gleich aus, gesperrt ist nur für den Einzelnen.
 - Bilder für Geräte ohne WebGL mitdenken: `usable3()`.
 - Menüs müssen hoch und quer passen, ab 390 × 844 und 844 × 390 Pixel. Tippflächen mindestens 40 Pixel.
 - Keine Fremdbibliotheken nachladen. Das Spiel muss ohne Internet laufen.
