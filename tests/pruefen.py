@@ -127,6 +127,19 @@ def browser():
           const s=b.st.find(s=>s.k==='presse');bz=[];s.w=0;const e=addE('guard',s.x,s.y);me.inv=0;me.sh=0;me.hp=100;for(let i=0;i<70;i++){me.x=e.x=s.x;me.y=e.y=s.y;me.inv=0;use(me);stepZ(1/60,1);stepBd(1/60,1)}G.mode='pause';return weg>15&&weg<30&&me.hp<100&&e.hp<e.max}"""))
         pruefe("Straßen vom Gastgeber werden geprüft", s.evaluate("""()=>{run.floor=6;next();G.mode='pause';const a=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin(JSON.parse(JSON.stringify(L.bd.map(b=>b.e))));const b=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin([[1,2,3],'x',[1,1,5,5],[NaN,1e9,2,2]]);return a.join()===b.join()&&a.length>0&&!L.bd.length}"""))
         s.close()
+        s = seite("Schrank")
+        s.evaluate("()=>{save.stash=[mkW('tesla',9,2),mkW('rifle',3,0)];hub();const m=L.mach.find(m=>m.k==='arm');use(me);openMach(me,m)}")
+        pruefe("Waffenschrank: Zerlegen fragt einmal nach und zerlegt dann", s.evaluate("""()=>{const k=q=>{const b=pin.querySelector(q);b?.click();return b},n=save.cr;k('.fach [data-l=pv]');k('[data-l=del]');
+          const a=save.stash.length===2&&pin.querySelector('[data-l=del]')?.textContent==='Wirklich zerlegen?';k('[data-l=del]');return a&&save.stash.length===1&&save.stash[0].k==='rifle'&&save.cr>n}"""))
+        s.close()
+        for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
+            s = seite("Ruhe", breit, hoch)
+            pruefe(f"Zerlegen: Nachfrage bleibt unter dem Finger, {lage}", s.evaluate("""()=>{for(let i=0;i<24;i++)save.stash.push(mkW(['tesla','rifle','smg'][i%3],3+i,i%4));for(let i=0;i<9;i++)save.gear.push(mkG('kopf',i%4,2,i));hub();const auf=k=>{const m=L.mach.find(m=>m.k===k);use(me);openMach(me,m)},y=q=>q.getBoundingClientRect().top,sicht=q=>{const r=q.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1};
+              auf('arm');let a=[...pin.querySelectorAll('.fach>[data-l=pv]')].at(-4);a.scrollIntoView({block:'center'});const id=a.dataset.k,y0=y(a);a.click();a=pin.querySelector(`.fach>[data-k="${id}"]`);let d=pin.querySelector('[data-l=del]');const w1=Math.abs(y(a)-y0)<140&&sicht(d),y1=y(d);d.click();d=pin.querySelector('[data-l=del]');const w2=Math.abs(y(d)-y1)<2&&/Wirklich/.test(d.textContent);d.click();const w3=save.stash.length===23;machDo(me,'close');
+              auf('umk');CHO.sel('kopf');let g=[...pin.querySelectorAll('[data-h=weg]')].at(-2);g.scrollIntoView({block:'center'});const k=g.dataset.k,y2=y(g);g.click();g=pin.querySelector(`[data-h=weg][data-k="${k}"]`);const w4=Math.abs(y(g)-y2)<2&&/^Sicher/.test(g.textContent);const n=save.gear.length,st=panel.scrollTop;g.click();return w1&&w2&&w3&&w4&&save.gear.length===n-1&&Math.abs(panel.scrollTop-st)<260}"""))
+            s.evaluate("()=>{machDo(me,'close');openMach(me,L.mach.find(m=>m.k==='arm'));pin.querySelectorAll('.fach>[data-l=pv]')[4].click();pin.querySelector('[data-l=del]').click()}")
+            if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + ".png")
+            s.close()
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
