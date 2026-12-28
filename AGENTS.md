@@ -55,6 +55,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Karten | `KTEIL` Grundrisse, `karte()`, `karteXL()` ab vier Spielern |
 | Gegner | `EN` Werte, `klug()` Verhalten, `BO` Vorstände und HERTA, `DRF` ihre Körper, `HAUT` Kleidung je Standort |
 | Waffen | `WEP` Werte, `MOD` Module, `schick()` Rohrpost in den Waffenschrank |
+| Beute und Gefahr | `beute()` Seltenheit je Gefahrenstufe (Episch ab 2, Legendär ab 4), `soll()` was ein Vorstand verlangt, `DPSR()` erwarteter Schaden, `staerke()` des Spielers, `save.dgm` höchste geschaffte Stufe |
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
