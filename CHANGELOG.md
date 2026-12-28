@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.5 · 28. Dezember 2026
+
+- Zusammen spielen über Internet: Klappt die direkte Verbindung nicht, geht es jetzt automatisch über einen Umweg. Wer einen Raum sieht, kommt auch hinein.
+- Ansagen vom Hausmeister stehen jetzt schmal am oberen Rand statt mitten im Bild.
+
 ## 4.4 · 28. Dezember 2026
 
 - Mehr Etagen: Jeder Standort hat jetzt fünf Abschnitte statt drei. Im dritten wartet ein Handlanger des Vorstands mit eigenem Namen und eigener Attacke. Dein Spielstand wird umgerechnet.
