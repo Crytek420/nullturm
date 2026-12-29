@@ -79,22 +79,22 @@ def browser():
                 pruefe(f"Station {k} öffnet und passt, {lage}", gut)
                 s.evaluate("()=>{Cr=null;if(me.busy)machDo(me,'close')}")
             for i in range(1, 33):
-                s.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();me.inv=1e9}", i)
+                s.evaluate("i=>{run.floor=i-1;next();me.inv=1e9}", i)
                 gut = warte(s, f"G.mode==='play'&&run.floor==={i}&&(!!L.boss===istBoss({i}))")
                 s.wait_for_timeout(500)
                 if not gut:
                     pruefe(f"Abschnitt {i} läuft, {lage}", False)
             pruefe(f"Alle Standorte laufen, {lage}", s.evaluate("run.floor") == 32)
             # Sprengläufer trifft einen Verbündeten und den Kartenträger: Die Karte muss trotzdem fallen
-            s.evaluate("()=>{let n=0;do{run.floor=0;run.rb=undefined;next()}while(!L.elite&&n++<9);G.mode='pause'}")
+            s.evaluate("()=>{let n=0;do{run.floor=0;next()}while(!L.elite&&n++<9);G.mode='pause'}")
             karte = s.evaluate("""()=>{G.mode='play';const el=L.elite;ens=[el];/* Platz frei räumen, sonst steht manchmal eine Kiste dazwischen */L.obj=[];L.mach=[];bar=[];for(let y=-2;y<3;y++)for(let x=-2;x<4;x++)clr(Math.floor(el.x/T)+x,Math.floor(el.y/T)+y);me.inv=1e9;me.x=el.x+400;const e={id:++uid,k:'guard',d:EN.guard,x:el.x+30,y:el.y,r:15,a:0,hp:110,max:110,wk:0,ph:1,side:1};mkMate(me,e,50);el.hp=5;el.stun=99;
               const q=addE('bomb',el.x+55,el.y);q.alert=true;let f='';for(let i=0;i<400;i++){try{step(1/60)}catch(x){f=f||x.message}}return f||(L.key||pick_.some(p=>p.k==='key')?'':'keine Karte, '+[!!el.dead,q.dead,Math.round(dist(q,el)),mates.length,run.floor,G.mode].join())}""")
             pruefe(f"Karte fällt auch, wenn ein Verbündeter beteiligt ist, {lage}", not karte, karte)
             for va in ("tresor", "ruf", "flucht"):
-                gut = s.evaluate("""va=>{let n=0;do{run.lv='x';run.floor=6;run.rb=undefined;next()}while(L.va?.k!==va&&n++<200);if(L.va?.k!==va)return'kommt nicht';me.inv=1e9;const v=L.va;for(let i=0;i<60*120&&!v.done;i++){ens=[];me.inv=1e9;me.x=v.x+50;me.y=v.y;if(va==='flucht')me.x=v.x+400;G.mode='play';step(1/60)}
+                gut = s.evaluate("""va=>{let n=0;do{run.lv='x';run.floor=6;next()}while(L.va?.k!==va&&n++<200);if(L.va?.k!==va)return'kommt nicht';me.inv=1e9;const v=L.va;for(let i=0;i<60*120&&!v.done;i++){ens=[];me.inv=1e9;me.x=v.x+50;me.y=v.y;if(va==='flucht')me.x=v.x+400;G.mode='play';step(1/60)}
                   return v.done&&(L.key||pick_.some(p=>p.k==='key'))?'':'Aufzug bleibt zu'}""", va)
                 pruefe(f"Weg zum Aufzug: {va}, {lage}", not gut, gut)
-            s.evaluate("()=>{run.floor=4;run.rb=undefined;next();me.inv=1e9;hurtE(L.boss,1e9,0,0,true);L.key=true;floorDone()}")
+            s.evaluate("()=>{run.floor=4;next();me.inv=1e9;hurtE(L.boss,1e9,0,0,true);L.key=true;floorDone()}")
             pruefe(f"Seite nach dem Vorstand passt, {lage}", s.evaluate("!panel.hidden&&!!pin.querySelector('[data-a=weiter]')&&panel.scrollWidth<=panel.clientWidth+1"))
             s.evaluate("ACT.weiter()")
             pruefe(f"Danach geht es weiter, {lage}", warte(s, "G.mode==='play'&&run.floor===6"))
@@ -133,13 +133,15 @@ def browser():
           if(new Set(H).size!==H.length)return'Liste doppelt';addE('hund',me.x,me.y-50);uid+=H.length-1;for(let i=0;i<40;i++){addE('hund',me.x,me.y-60);if(i%3===0)uid+=H.length-1}if(new Set(n()).size!==41)return'doppelt';
           const w=ens[0],a=hundN(w);if(werN(w)!=='Wachhund '+a)return'Bilanz';ens=ens.slice(0,3);me.ac=0;ability();const m=mates[0];if(m?.k!=='hund'||hundN(m)!==a)return'gezähmt';
           ens=[];mates=[];me.ac=0;ability();if(!H.includes(hundN(mates[0])))return'Streuner';mates=[];return true}""") is True)
-        pruefe("Fähigkeiten: jede Stufe verbessert Werte, Stufe 1 hat die festen Startwerte", s.evaluate("""()=>{const alt={granate:[130,1],schock:[165,1],zeit:[4.5],turm:[12,360,1],wirbel:[2.6,1],tarn:[5],hack:[10,360,1],zauber:[1,1],bass:[4,400],katzen:[13,4],rudel:[1,440],wurf:[1,0]};for(const k in ABI){if(!ABU[k]||ABU[k].some((w,i)=>abWert(k,i,1)!==alt[k][i]||!(abWert(k,i,5)>abWert(k,i,1))))return k}
+        pruefe("Fähigkeiten: jede Stufe verbessert Werte, Stufe 1 hat die festen Startwerte", s.evaluate("""()=>{const alt={granate:[130,1],schock:[165,1],zeit:[4.5],turm:[12,360,1],wirbel:[2.6,1],tarn:[5],hack:[1,360,1],zauber:[1,1],bass:[4,400],katzen:[13,4],rudel:[1,440],wurf:[1,0]};for(const k in ABI){if(!ABU[k]||ABU[k].some((w,i)=>abWert(k,i,1)!==alt[k][i]||!(abWert(k,i,5)>abWert(k,i,1))))return k}
           run.floor=6;enter();G.faT=0;ens=[];for(const r in ROLE){me.role=r;me.abl={[ROLE[r].ab]:5};calc(me);me.ac=0;ability();if(!(me.ac>0))return'tot '+r}
           me.role='tueftler' in ROLE?'tueftler':Object.keys(ROLE).find(r=>ROLE[r].ab==='turm');const lang=l=>{me.abl=l>1?{turm:l}:{};me.ac=0;sents=[];ability();return sents[0].l};const a=lang(1),b=lang(4);me.abl={};sents=[];mates=[];nades=[];G.slow=0;G.mode='play';return a===12&&b===19.5}""") is True)
-        pruefe("Hacken: erst einer, höchstens drei, auf Zeit, und er jagt allein auch weit weg vom Spieler", s.evaluate("""()=>{const alt=me.role;me.role=Object.keys(ROLE).find(r=>ROLE[r].ab==='hack');const lauf=l=>{run.floor=6;enter();G.mode='play';G.faT=0;G.rauch=0;L.va=null;L.elite=null;ens=[];mates=[];bul=[];haz=[];L.obj=[];L.mach=[];L.br=null;me.inv=1e9;
+        pruefe("Streiken: erst einer, höchstens drei, ohne Zeitlimit, jagt allein und platzt, statt umzufallen", s.evaluate("""()=>{const alt=me.role;me.role=Object.keys(ROLE).find(r=>ROLE[r].ab==='hack');const lauf=l=>{run.floor=6;enter();G.mode='play';G.faT=0;G.rauch=0;L.va=null;L.elite=null;ens=[];mates=[];bul=[];haz=[];L.obj=[];L.mach=[];L.br=null;me.inv=1e9;
           for(let y=1;y<L.h-1;y++)for(let x=1;x<L.w-1;x++)L.t[y*L.w+x]=0;me.x=5*T;me.y=5*T;me.abl={hack:l};calc(me);use(me);for(let i=0;i<5;i++){const e=addE('guard',me.x+90+i*30,me.y+40);e.alert=true}hack(me);const n=mates.length;hack(me);mates=mates.filter(m=>m.left>0);return[n,mates.length]};
           const a=lauf(1),b=lauf(5);if(a.join()!=='1,1'||b.join()!=='3,3')return'Zahl '+a+' '+b;lauf(1);const m=mates[0];ens=[];const z=addE('turret',(L.w-4)*T,(L.h-4)*T);z.hp=z.max=9e6;const d0=dist(m,z),h0=z.hp;let nah=d0;for(let i=0;i<60*8;i++){m.hp=m.max;stepMates(1/60);nah=Math.min(nah,dist(m,z))}if(d0-nah<400)return'folgt nicht '+[d0|0,nah|0];
-          for(let i=0;i<60*4;i++)stepMates(1/60);const weg=!mates.length;me.role=alt;me.abl={};calc(me);use(me);ens=[];mates=[];return weg||'endet nicht'}""") is True)
+          for(let i=0;i<60*60;i++){m.hp=m.max;stepMates(1/60)}const lebt=mates.includes(m);corp=[];par=[];m.hp=0;stepMates(1/60);const weg=lebt&&!mates.length&&!corp.length&&par.length>9;me.role=alt;me.abl={};calc(me);use(me);ens=[];mates=[];return weg||'Ende falsch '+lebt}""") is True)
+        pruefe("Bewegte Möbel: jede Haltung hat gleich viele Teile derselben Form, neue Möbel stehen hinten", s.evaluate("""()=>{for(const k in BEW){if(!DKO[k])return k;BEW[k].forEach((B,i)=>{if(!B.art)bewM(k,B.f)(0)});for(let i=0;i<BEW[k].length;i++){const B=BEW[k][i];if(!B.art)continue;const l=bewT(k,i,B),q=P=>P.map(p=>p.m+(p.mini?1:0)).join();if(l.length<ABL[B.art]||l.some(P=>q(P)!==q(l[0])||P.some(p=>[...p.p,...p.s].some(z=>!isFinite(z)))))return k+i}}
+          for(const k in RTH)if(RTH[k].p.some(q=>!DKO[q]))return'fehlt '+k;return DKK.indexOf('ventilator')===DKK.indexOf('kommode')+1||'Reihenfolge'}""") is True)
         pruefe("Fähigkeitsschrank: verbessern kostet, bleibt gespeichert und kommt beim Gastgeber an", s.evaluate("""()=>{const w=save.role;hub();me.abl={};save.cr=200;supPanel();$('abUp').click();const k=ROLE[me.role].ab,a=save.cr===60&&me.abl[k]===2&&$('abUp').disabled&&/Stufe 2 von 5/.test(pin.innerText),b=cleanSave(JSON.parse(JSON.stringify(save))).hero.abl[k]===2,c=mkP(3,me.role,save.up,{},cleanHero(holdMsg().h)).abl[k]===2,d=!Object.keys(cleanHero({abl:{x:9,turm:'<b>'}}).abl).length;$('pin').querySelector('[data-m=close]').click();return a&&b&&c&&d}"""))
         pruefe("Drohne: jede Stufe macht die eine Drohne besser, ab Stufe 2 mit Raketen", s.evaluate("""()=>{const lauf=n=>{run.floor=6;enter();G.faT=0;G.rauch=0;ens=[];mates=[];bul=[];haz=[];L.pr=[];L.obj=[];L.mach=[];L.br=null;me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;for(let j=-7;j<8;j++)for(let i=-7;i<8;i++){const x=(L.w>>1)+i,y=(L.h>>1)+j;if(x>0&&y>0&&x<L.w-1&&y<L.h-1)L.t[y*L.w+x]=0}
           me.perks={drone:n};calc(me);use(me);me.dr={};me.od=me.or=undefined;const e=addE('brute',me.x+150,me.y);e.hp=e.max=9e6;let s=0,r=0;for(let i=0;i<720;i++){bul=[];e.hp=9e6;stepDr(1/60);stepExtra(1/60,1/60);for(const b of bul)b.boom?r++:s++}return[Object.keys(me.dr).length,s,r]};
@@ -159,7 +161,7 @@ def browser():
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.context.close()
         s = seite("Aufträge")
-        pruefe("Aufträge passen zum Standort und schwächen dort den Vorstand", s.evaluate("""()=>{hub();for(let f=1;f<=LETZT;f++){if(istBoss(f))continue;for(let i=0;i<4;i++){run.floor=f-1;run.rb=undefined;next();G.mode='pause';const o=SO[soI(f)];if(!o.warum||!L.ms||!o.auftraege[L.ms.k]||!misTxt().includes(o.auftraege[L.ms.k][0]))return false}}
+        pruefe("Aufträge passen zum Standort und schwächen dort den Vorstand", s.evaluate("""()=>{hub();for(let f=1;f<=LETZT;f++){if(istBoss(f))continue;for(let i=0;i<4;i++){run.floor=f-1;next();G.mode='pause';const o=SO[soI(f)];if(!o.warum||!L.ms||!o.auftraege[L.ms.k]||!misTxt().includes(o.auftraege[L.ms.k][0]))return false}}
           const hp=n=>{run.floor=15;run.mz=n;me.wep=mkW('rifle',1,0);enter();G.mode='pause';return L.boss.max};const a=hp(0),b=hp(2);run.floor=10;run.mz=2;next();G.mode='pause';const neu=run.mz===0;misDone();misDone();return neu&&run.mz===2&&Math.abs(b/a-.8)<.01}"""))
         s.context.close()
         for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
@@ -177,7 +179,7 @@ def browser():
         pruefe("Nebenräume: Toiletten nur im Bad, alles erreichbar, passende Räume", s.evaluate("""()=>{hub();let nr=0,n=0,pass=0,ding=0;const im=o=>L.rooms.find(r=>r.typ==='neben'&&o.x>r.x*T&&o.x<(r.x+r.w)*T&&o.y>r.y*T&&o.y<(r.y+r.h)*T);
           const heil=()=>{const w=L.w,d=new Uint8Array(w*L.h),q=[Math.floor(pl.y/T)*w+Math.floor(pl.x/T)];d[q[0]]=1;for(const c of q)for(const e of[1,-1,w,-w])if(!d[c+e]&&(L.t[c+e]===0||L.t[c+e]===8&&L.br?.[c+e])){d[c+e]=1;q.push(c+e)}return(L.nr||[]).every(r=>{const[x,y]=nrK(r,0,3);return d[y*w+x]})};
           if(!L.obj.some(o=>o.k==='klo'&&im(o)?.th==='bad')||!heil())return'Basis';
-          for(let i=0;i<24;i++){run.floor=[0,5,10,15,20,25][i%6]+(i%2);run.rb=undefined;next();G.mode='pause';n++;if(L.nr.length)nr++;if(L.obj.some(o=>o.k==='klo'&&im(o)?.th!=='bad'))return'Klo';if(!heil())return'Weg '+run.floor;
+          for(let i=0;i<24;i++){run.floor=[0,5,10,15,20,25][i%6]+(i%2);next();G.mode='pause';n++;if(L.nr.length)nr++;if(L.obj.some(o=>o.k==='klo'&&im(o)?.th!=='bad'))return'Klo';if(!heil())return'Weg '+run.floor;
             for(const o of L.obj)if(ORT[o.k]&&o.k!=='klo'){ding++;const r=im(o)||L.rooms.find(r=>r.th&&o.x>r.x*T&&o.x<(r.x+r.w)*T&&o.y>r.y*T&&o.y<(r.y+r.h)*T);if(r&&ORT[o.k].includes(r.th))pass++}}
           return nr/n>.6&&pass/ding>.5?true:[nr/n,pass/ding].join()}""") is True)
         s.context.close()
@@ -187,20 +189,20 @@ def browser():
             if os.environ.get("BILD"): s.locator(".dg").scroll_into_view_if_needed(); s.screenshot(path=os.environ["BILD"] + lage + ".png")
             s.context.close()
         s = seite("Musik")
-        pruefe("Musik: in normalen Abschnitten Stücke für Kenner, die Ohrwürmer nur bei Handlanger und Vorstand", s.evaluate("""()=>{hub();const hits=new Set([...Object.values(KORT),...KBOSS]);for(let i=0;i<6;i++){const k=[];for(let j=0;j<JE;j++){run.floor=i*JE+j;run.rb=undefined;next();if(L.va?.k==='flucht')L.va=null;setTrk();k.push(TRK[mus].k||'');G.mode='pause'}if(k[1]||hits.has(k[0])||hits.has(k[3])||!k[0]||!k[3]||k[0]===k[3]||!hits.has(k[2])||!hits.has(k[4]))return i+': '+k}return true}""") is True)
+        pruefe("Musik: in normalen Abschnitten Stücke für Kenner, die Ohrwürmer nur bei Handlanger und Vorstand", s.evaluate("""()=>{hub();const hits=new Set([...Object.values(KORT),...KBOSS]);for(let i=0;i<6;i++){const k=[];for(let j=0;j<JE;j++){run.floor=i*JE+j;next();if(L.va?.k==='flucht')L.va=null;setTrk();k.push(TRK[mus].k||'');G.mode='pause'}if(k[1]||hits.has(k[0])||hits.has(k[3])||!k[0]||!k[3]||k[0]===k[3]||!hits.has(k[2])||!hits.has(k[4]))return i+': '+k}return true}""") is True)
         pruefe("Spielautomat: kostet 5, Walzen halten nacheinander, Gewinn kommt danach, das Haus gewinnt auf Dauer", s.evaluate("""()=>{const Z=zock,warte=()=>{for(let i=0;i<60*3;i++){G.time+=1/60;stepProps(1/60)}};const spiel=(r,vor)=>{hub();G.mode='play';save.cr=100;const o=L.obj.find(o=>o.k==='arcade');if(!o)return'kein Automat';me.x=o.x-Math.sin(o.a)*30;me.y=o.y+Math.cos(o.a)*30;me.busy=null;zock=()=>r;use(me);useObj();zock=Z;const a=save.cr;warte();return a+','+save.cr};
           const e=[[0,0,0],[1,1,1],[2,2,2],[1,3,1],[0,1,2]].map(r=>spiel(r)).join(' ');if(e!=='95,135 95,110 95,100 95,100 95,95')return e;let g_=0;const N=60000;for(let i=0;i<N;i++){const r=Z(),n=new Set(r).size;g_+=n===1?[40,15,5,5,20][r[0]]:n===2?5:0}if(g_/N>4.95||g_/N<4.2)return'Quote '+g_/N;
-          run.floor=6;run.rb=undefined;next();G.mode='play';run.earn=50;const o={k:'arcade',x:me.x,y:me.y-20,a:0,u:0};L.obj=[o];me.hp=20;const sp=r=>{o.cd=0;zock=()=>r;use(me);useObj();zock=Z;warte()};sp([2,2,2]);if(!(me.hp>20))return'Herz';me.ac=9;sp([3,3,3]);if(me.ac>0)return'Blitz';const n=pick_.length;sp([4,4,4]);if(pick_.length!==n+1)return'Modul';run.earn=3;sp([0,0,0]);const ok=run.earn===3;SLO=[];return ok||'umsonst'}""") is True)
-        pruefe("Klassiker: Melodie und Akkorde gleich lang, jeder Ort hat einen Titel", s.evaluate("""()=>{hub();for(const t of KLA)if(t.len!==t.hl||!t.M.some(Boolean)||t.H.length!==t.len||t.M.some(m=>m&&!(m[0]>60&&m[0]<3000)))return t.k;const a=TRK[mus].k==='elise';for(let i=1;i<33;i++){run.floor=i-1;run.rb=undefined;next();G.mode='pause';if(!TRK[mus])return i}const b=TRK[mus].k==='tocc';einSet('kla',0);setTrk();const c=!TRK[mus].k;einSet('kla',1);return a&&b&&c}""") is True)
+          run.floor=6;next();G.mode='play';run.earn=50;const o={k:'arcade',x:me.x,y:me.y-20,a:0,u:0};L.obj=[o];me.hp=20;const sp=r=>{o.cd=0;zock=()=>r;use(me);useObj();zock=Z;warte()};sp([2,2,2]);if(!(me.hp>20))return'Herz';me.ac=9;sp([3,3,3]);if(me.ac>0)return'Blitz';const n=pick_.length;sp([4,4,4]);if(pick_.length!==n+1)return'Modul';run.earn=3;sp([0,0,0]);const ok=run.earn===3;SLO=[];return ok||'umsonst'}""") is True)
+        pruefe("Klassiker: Melodie und Akkorde gleich lang, jeder Ort hat einen Titel", s.evaluate("""()=>{hub();for(const t of KLA)if(t.len!==t.hl||!t.M.some(Boolean)||t.H.length!==t.len||t.M.some(m=>m&&!(m[0]>60&&m[0]<3000)))return t.k;const a=TRK[mus].k==='elise';for(let i=1;i<33;i++){run.floor=i-1;next();G.mode='pause';if(!TRK[mus])return i}const b=TRK[mus].k==='tocc';einSet('kla',0);setTrk();const c=!TRK[mus].k;einSet('kla',1);return a&&b&&c}""") is True)
         s.context.close()
         s = seite("Beute")
         pruefe("Beute: Episch erst ab Stufe 2, Legendär ab 4, Läden folgen der geschafften Stufe", s.evaluate("""()=>{hub();const mx=(d,f)=>{run.dg=d;run.floor=f;let m=0;for(let i=0;i<3000;i++)m=Math.max(m,gRoll(.3).q,newWep(.35).r);return m};const a=[1,2,3,4,7].map(d=>mx(d,11)).join();run.floor=0;save.dg=9;save.dgm=1;let b=0;for(let i=0;i<800;i++)b=Math.max(b,...ware().map(o=>o.q),...wafWare(me).map(w=>w.r));save.dgm=4;let c=0;for(let i=0;i<800;i++)c=Math.max(c,...ware().map(o=>o.q));return a==='1,2,2,3,3'&&b===1&&c===3}"""))
-        pruefe("Vorstand: ab dem dritten reicht einfaches Durchlaufen nicht, Überstunden machen ihn stärker", s.evaluate("""()=>{hub();const S=[1,2,3,4,5].map(i=>soll(i*JE,1));if(S.some((v,i)=>i&&v<=S[i-1])||S[3]-S[0]<6)return'Kurve '+S;run.dg=1;run.floor=3*JE-1;run.rb=undefined;next();const e=L.boss;if(!e)return'kein Vorstand';me.inv=1e9;G.mode='play';ps=[me];const d0=e.dm;e.zk=0;ueStd(e,UEB-1);if(e.dm!==d0)return'zu früh';let q=0;for(let i=0;i<20;i++)q=ueStd(e,1);return e.dm>d0*1.5&&e.dm<=d0*3.6&&q>1&&q<=1.5||'Überstunden '+e.dm/d0+' '+q}""") is True)
+        pruefe("Vorstand: ab dem dritten reicht einfaches Durchlaufen nicht, Überstunden machen ihn stärker", s.evaluate("""()=>{hub();const S=[1,2,3,4,5].map(i=>soll(i*JE,1));if(S.some((v,i)=>i&&v<=S[i-1])||S[3]-S[0]<6)return'Kurve '+S;run.dg=1;run.floor=3*JE-1;next();const e=L.boss;if(!e)return'kein Vorstand';me.inv=1e9;G.mode='play';ps=[me];const d0=e.dm;e.zk=0;ueStd(e,UEB-1);if(e.dm!==d0)return'zu früh';let q=0;for(let i=0;i<20;i++)q=ueStd(e,1);return e.dm>d0*1.5&&e.dm<=d0*3.6&&q>1&&q<=1.5||'Überstunden '+e.dm/d0+' '+q}""") is True)
         pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.w2=null;me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,5,1),b=hp(4,5,1),c=hp(1,25,1),d=hp(1,25,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
         pruefe("Alte Spielstände behalten Ausrüstung und bekommen eine geschaffte Stufe", s.evaluate("""()=>{const alt={cr:5,up:{},dg:3,best:9,gear:[{s:'kopf',t:0,q:3,l:6,a:[['hp',3],['dmg',1],['rate',1],['mag',1]],h:'crit'}],stash:[{k:'rifle',l:10,r:3,m:[]}],hero:{name:'A',role:'soldner',w1:{k:'smg',l:8,r:2},xp:900}},a=cleanSave(alt),b=cleanSave(a),c=cleanSave({...alt,dg:1});return a.gear[0].q===3&&a.stash[0].r===3&&a.dgm===3&&b.dgm===3&&c.dgm===1}"""))
         s.context.close()
         s = seite("Bänder")
-        pruefe("Fertigungsstraßen: von Wand zu Wand, frei und mit Maschinen", s.evaluate("""()=>{hub();let n=0;for(let i=0;i<12;i++){run.floor=[10,11,15,20][i%4];run.rb=undefined;next();G.mode='pause';for(const b of L.bd){n++;const e=b.e,m=e.length,w=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,c])=>at(x+a,y+c)===1);
+        pruefe("Fertigungsstraßen: von Wand zu Wand, frei und mit Maschinen", s.evaluate("""()=>{hub();let n=0;for(let i=0;i<12;i++){run.floor=[10,11,15,20][i%4];next();G.mode='pause';for(const b of L.bd){n++;const e=b.e,m=e.length,w=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,c])=>at(x+a,y+c)===1);
           if(!w(e[0],e[1])||!w(e[m-2],e[m-1])||b.k.size<7||!b.st.length)return false;for(const k of b.k.keys())if(L.t[k]!==0||dist(L.exit,{x:(k%L.w+.5)*T,y:(Math.floor(k/L.w)+.5)*T})<100)return false}}return n>=12}"""))
         pruefe("Band nimmt Spieler mit, Presse trifft Gegner und Spieler", s.evaluate("""()=>{let b;for(let i=0;i<20&&!b;i++){run.floor=10;next();b=L.bd.find(b=>b.st.some(s=>s.k==='presse'))}if(!b)return false;G.mode='play';G.faT=0;KF=null;ens=[];bz=[];const q=b.p[40];me.x=q[0];me.y=q[1];for(let i=0;i<30;i++)stepBd(1/60,1);const weg=dist(me,{x:q[0],y:q[1]});
           const s=b.st.find(s=>s.k==='presse');bz=[];s.w=0;const e=addE('guard',s.x,s.y);me.inv=0;me.sh=0;me.hp=100;for(let i=0;i<70;i++){me.x=e.x=s.x;me.y=e.y=s.y;me.inv=0;use(me);stepZ(1/60,1);stepBd(1/60,1)}G.mode='pause';return weg>15&&weg<30&&me.hp<100&&e.hp<e.max}"""))
@@ -298,7 +300,7 @@ def browser():
         warte(h, "N.conns[0]&&N.conns[0].r")
         h.evaluate("()=>{panel.hidden=true;N.view='lobby';NET.go()}")
         pruefe("Umweg: Gast geht mit in die Runde", warte(g, "run&&run.floor===1&&G.mode==='play'&&ps.length===2") or warte(h, "ps.length===2"))
-        h.evaluate("()=>{for(let i=0;i<3;i++){run.floor=1+i;run.rb=undefined;next()}for(const p of ps)p.inv=1e9}")
+        h.evaluate("()=>{for(let i=0;i<3;i++){run.floor=1+i;next()}for(const p of ps)p.inv=1e9}")
         pruefe("Umweg: Abschnitte und Bewegungen kommen trotz verlorener Pakete an", warte(g, "run&&run.floor===4&&N.got>20&&ens.length>0&&ps.length===2") and h.evaluate("VERL") + g.evaluate("VERL") > 2 and h.evaluate("JSON.stringify([...L.t])") == g.evaluate("JSON.stringify([...L.t])"))
         n1 = h.evaluate("PAKETE") + g.evaluate("PAKETE")
         h.wait_for_timeout(4000)
@@ -313,7 +315,7 @@ def browser():
         dienst.shutdown()
 
         s = seite("Handlanger")
-        pruefe("Handlanger: je Standort einer im dritten Abschnitt, mit Namen, Attacke und Karte", s.evaluate("""()=>{hub();save.ein={...save.ein,film:false};const F=[];for(let i=0;i<6;i++){run.floor=i*JE+2;run.rb=undefined;next();const e=L.elite;if(!e?.mini||e.mini!==i+1||L.boss)return'fehlt '+i;
+        pruefe("Handlanger: je Standort einer im dritten Abschnitt, mit Namen, Attacke und Karte", s.evaluate("""()=>{hub();save.ein={...save.ein,film:false};const F=[];for(let i=0;i<6;i++){run.floor=i*JE+2;next();const e=L.elite;if(!e?.mini||e.mini!==i+1||L.boss)return'fehlt '+i;
           G.mode='play';G.faT=0;me.inv=1e9;ens=[e];bz=[];bul=[];wake(e);if(!$('bt').textContent.includes(handl().name))return'Titel '+i;e.mt=0;use(me);miniSchlag(e,.1,200,true,0);if(!bz.length&&bul.length<3)return'Attacke '+i;for(let k=0;k<200;k++){step(1/60)}if(isNaN(e.x)||isNaN(me.hp))return'NaN';
           hud?.();pick_=[];e.dead=false;e.hp=1;use(me);hurtE(e,1e9,0,0,true);if(!pick_.some(p=>p.k==='key'))return'Karte '+i;F.push(handl().name)}return new Set(F).size===6}""") is True)
         pruefe("Schwierigkeit: fünf Abschnitte reichen genau so weit wie früher drei", s.evaluate("()=>[1,5,6,10,30,31,32].map(f3).join()==='1,3,4,6,18,19,20'&&Array.from({length:31},(_,i)=>stufe(i+2)-stufe(i+1)).every(d=>d>0)"))
@@ -321,27 +323,27 @@ def browser():
         s.context.close()
         for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
             s = seite("Horst", breit, hoch)
-            s.evaluate("()=>{save.ein={...save.ein,film:false};hub();stS().he.start=1;run.floor=1;run.rb=undefined;next();me.inv=1e9}")
+            s.evaluate("()=>{save.ein={...save.ein,film:false};hub();stS().he.start=1;run.floor=1;next();me.inv=1e9}")
             pruefe(f"Horst sagt vor jedem Abschnitt, wer als Nächstes kommt, {lage}", warte(s, "!$('rad').hidden&&$('radT').textContent===SO[0].funk.etage[1]&&$('radW').textContent.includes(SO[0].handlanger.name)&&$('radW').querySelectorAll('i').length===5&&$('radW').offsetHeight>12&&(()=>{const r=$('rad').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.top<90&&r.bottom<175&&getComputedStyle($('goal')).visibility==='hidden'})()", 25000))
             if os.environ.get("BILD"): s.screenshot(path=os.environ["BILD"] + lage + ".png")
             pruefe(f"Pause zeigt den Weg zum Vorstand, {lage}", s.evaluate("()=>{G.mode='play';pause();return /Abschnitt 2 von 5/.test(pin.innerText)&&/Nächster Gegner: Ute Stempel/.test(pin.innerText)&&panel.scrollWidth<=panel.clientWidth+1}"))
             s.context.close()
         s = seite("Geschichte")
-        texte = s.evaluate("()=>[SO.length,SO.map(o=>o.rest).join(),Object.keys(TXT.herta).length,SO.every(o=>o.name&&o.plakat&&o.boss.name&&o.boss.amt&&o.handlanger.satz&&o.funk.etage.length===JE-1&&[o.funk.basis,o.funk.nach,o.funk.weg,...o.funk.etage].every(t=>t&&t.length<130))]")
-        pruefe("Texte der Geschichte vollständig", texte == [6, "1650,1300,800,400,120,1", 5, True], texte)
+        texte = s.evaluate("()=>[SO.length,Object.keys(TXT.herta).length,SO.every(o=>o.name&&o.plakat&&o.boss.name&&o.boss.amt&&o.handlanger.satz&&o.funk.etage.length===JE-1&&[o.funk.basis,o.funk.nach,o.funk.weg,...o.funk.etage].every(t=>t&&t.length<130))]")
+        pruefe("Texte der Geschichte vollständig", texte == [6, 5, True], texte)
         s.evaluate("()=>{run=newRun();me=mkMe();ps=[me];use(me)}")
-        staende = s.evaluate("""()=>SO.map((o,i)=>{run.floor=i*JE+JE-1;run.rb=undefined;next();const e={k:'guard',za:0},a=run.rb;zaehl(e);const b=run.rb;e.za=1;zaehl(e);const c=run.rb;run.rb=o.rest+1;e.za=0;zaehl(e);const d=run.rb===o.rest+1;
-          for(const q of ens)if(['rack','barren','holo'].includes(q.k))q.dead=true;L.boss.sch=0;hurtE(L.boss,1e9,0,0,true);return[a-b,b-c,d,run.rb===o.rest,stS().so===i+1].join()})""")
-        pruefe("Restbelegschaft zählt richtig", all(x == "1,0,true,true,true" for x in staende), staende)
-        for k, rest in ((1, 0), (3, 1), (2, 2000)):
+        staende = s.evaluate("""()=>SO.map((o,i)=>{run.floor=i*JE+JE-1;next();for(const q of ens)if(['rack','barren','holo'].includes(q.k))q.dead=true;L.boss.sch=0;hurtE(L.boss,1e9,0,0,true);return stS().so===i+1&&!('rb'in run)})""")
+        pruefe("Jeder Vorstand bringt die Geschichte weiter", all(staende), staende)
+        pruefe("Personalnummer steht in der Basis, nicht in der Runde, Restbelegschaft nirgends", s.evaluate("""()=>{hub();hud();const a=$('nr').hidden;run.floor=1;next();hud();return a||!$('nr').hidden||$('rest')||/Restbeleg/.test($('hud').innerHTML)?'zeigt':true}""") is True)
+        for k in (1, 3, 2):
             # Nach jedem Ende kommen die Filme wieder. Hier geht es um das Finale, also gelten sie als gesehen
             s.evaluate("()=>{stS().s.push('fh1');run={...newRun(),floor:KELLER-1};me=mkMe();ps=[me];next();me.inv=1e9;for(const q of ens)if(q.k==='rack')hurtE(q,1e9,0,0,true)}")
             warte(s, "L.boss&&!L.boss.sch")
             s.evaluate("()=>{L.boss.p2=L.boss.p3=1;hurtE(L.boss,1e9,0,0,true)}")
             pruefe(f"Drei Wege stehen offen, Ende {k}", warte(s, "!!L.wege", 60000))
             s.evaluate("k=>{me.inv=1e9;if(k===1)hurtE(ens.find(e=>e.k==='anlage'),1e9,0,0,true);else{const w=WEG[k===2?'sessel':'tuer'];me.x=w[0]*T;me.y=w[1]*T}}", k)
-            pruefe(f"Ende {k}: Zähler stimmt", warte(s, f"L.ende&&L.ende.k==={k}&&run.rb==={rest}", 60000))
-            weiter = "run.floor===1&&run.loop===1&&run.rb===2000" if k == 2 else "run.floor===0"
+            pruefe(f"Ende {k} beginnt", warte(s, f"L.ende&&L.ende.k==={k}", 60000))
+            weiter = "run.floor===1&&run.loop===1" if k == 2 else "run.floor===0"
             pruefe(f"Ende {k}: danach geht es weiter", warte(s, f"G.mode==='play'&&!L.ende&&{weiter}", 120000))
         s.evaluate("()=>{stS().lp=0;run={...newRun(),floor:11};me=mkMe();ps=[me];next();me.sh=me.inv=0;hurtP(1e9)}")
         warte(s, "!panel.hidden&&!!pin.querySelector('[data-a=hub]')", 60000)
@@ -385,16 +387,16 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
-        h.evaluate("()=>{run.floor=0;for(let i=0;i<9;i++){run.floor=0;run.rb=undefined;next();if(L.nr.length)break}for(const p of ps)p.inv=1e9}")
+        h.evaluate("()=>{run.floor=0;for(let i=0;i<9;i++){run.floor=0;next();if(L.nr.length)break}for(const p of ps)p.inv=1e9}")
         warte(g, "run&&run.floor===1&&G.mode==='play'&&L.rooms.some(r=>r.th==='bad'||r.th==='pause'||r.th==='umkleide'||r.th==='kammer')")
         raum = "JSON.stringify([L.rooms.map(r=>r.th||''),L.dk.filter(Boolean).map(o=>o.k+o.i+'-'+o.j+'-'+o.r).sort()])"
         pruefe("Gast sieht dieselben Räume und Möbel", h.evaluate(raum) == g.evaluate(raum))
-        h.evaluate("()=>{run.floor=10;run.rb=undefined;next();for(const p of ps)p.inv=1e9}")
+        h.evaluate("()=>{run.floor=10;next();for(const p of ps)p.inv=1e9}")
         warte(g, "run&&run.floor===11&&G.mode==='play'")
         pruefe("Gast sieht dieselben Fertigungsstraßen", h.evaluate("L.bd.length>0&&JSON.stringify(L.bd.map(b=>b.e))") == g.evaluate("JSON.stringify(L.bd.map(b=>b.e))"))
         for i in (3, 5, 10, 20, 25, 30, 31, 32):
-            h.evaluate("i=>{run.floor=i-1;run.rb=undefined;next();for(const p of ps)p.inv=1e9}", i)
-            gut = warte(g, f"run&&run.floor==={i}&&run.rb===rbStart({i})&&(!istBoss({i})||!!L.boss)")
+            h.evaluate("i=>{run.floor=i-1;next();for(const p of ps)p.inv=1e9}", i)
+            gut = warte(g, f"run&&run.floor==={i}&&(!istBoss({i})||!!L.boss)")
             g.wait_for_timeout(900)
             if i == 3:
                 pruefe("Gast sieht den Handlanger und hört Horst", warte(g, "L.elite?.mini===1&&!!L.elite&&($('radT').textContent===SO[0].funk.etage[2]||RQ.some(q=>q.f))"))
