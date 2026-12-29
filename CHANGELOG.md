@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.8 · 29. Dezember 2026
+
+- Hacken ist schwächer: Am Anfang wechselt nur noch ein Gegner die Seite, und nur für 10 Sekunden. Mit höherer Stufe werden es mehr (höchstens drei) und sie bleiben länger.
+- Gehackte laufen dir nicht mehr hinterher. Sie ziehen allein los und suchen sich ihre Gegner selbst.
+- Der Ring um den Gehackten läuft ab und zeigt, wie lange er noch für dich kämpft.
+
 ## 4.7 · 28. Dezember 2026
 
 - Jeder Hund hat jetzt einen eigenen Namen, der über ihm steht. Zähmst du ihn, behält er ihn. Und nach dem Tod weißt du, welcher Wachhund dich erwischt hat.
