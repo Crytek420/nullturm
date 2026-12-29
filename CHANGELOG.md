@@ -2,6 +2,14 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.3 · 29. Dezember 2026
+
+- **Keine Zweitwaffe mehr:** Du trägst eine Waffe und eine schwere. Deine bisherige zweite Waffe liegt im Waffenschrank. Hebst du unterwegs eine neue auf, bleibt die alte liegen und landet nach dem Abschnitt im Schrank.
+- **Zuschlagen:** Neben dem Zielstick gibt es einen kleinen rosa Knopf. Er schlägt den nächsten Gegner, gedrückt halten schlägt weiter.
+- **Nahkampfmeter:** Jeder Treffer füllt den Ring um den Knopf. Ist er voll, triffst du mit dem nächsten Schlag alle um dich herum, fast dreimal so stark.
+- **Schwert auf dem Rücken:** Damit trifft jeder Schlag etwa doppelt so hart, reicht weiter und wirft Kugeln zurück. Ein besseres Schwert schlägt noch stärker.
+- **Aufgeräumt:** Im Pausemenü fehlt jetzt „Waffe in den Schrank schicken“, das braucht niemand mehr.
+
 ## 5.2 · 29. Dezember 2026
 
 - **Streiken statt Hacken:** Du überredest einen Gegner zum Streik. Er trägt ein Schild, kämpft allein für dich und hört nicht mehr nach ein paar Sekunden auf. Er hat einen Lebensbalken, und wenn der leer ist, platzt er. Mehr Stufen geben ihm mehr Leben.
