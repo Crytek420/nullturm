@@ -39,7 +39,7 @@ def dateien():
 
 
 HELD = """n=>{const FILME=['gintro',...[1,2,3,4,5,6].flatMap(i=>['fs'+i,'gs'+(i-1)]),'fh1'];save.snd=false;TIP.length=0;resCap=.4;g4s=.4;SB='http://127.0.0.1:9';resize();
-  save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1),w2:mkW('shotgun',5)});
+  save.hero=cleanHero({name:n,look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1)});
   save.st=null;stS().he={start:1};stS().s=FILME}"""
 
 
@@ -198,7 +198,7 @@ def browser():
         s = seite("Beute")
         pruefe("Beute: Episch erst ab Stufe 2, Legendär ab 4, Läden folgen der geschafften Stufe", s.evaluate("""()=>{hub();const mx=(d,f)=>{run.dg=d;run.floor=f;let m=0;for(let i=0;i<3000;i++)m=Math.max(m,gRoll(.3).q,newWep(.35).r);return m};const a=[1,2,3,4,7].map(d=>mx(d,11)).join();run.floor=0;save.dg=9;save.dgm=1;let b=0;for(let i=0;i<800;i++)b=Math.max(b,...ware().map(o=>o.q),...wafWare(me).map(w=>w.r));save.dgm=4;let c=0;for(let i=0;i<800;i++)c=Math.max(c,...ware().map(o=>o.q));return a==='1,2,2,3,3'&&b===1&&c===3}"""))
         pruefe("Vorstand: ab dem dritten reicht einfaches Durchlaufen nicht, Überstunden machen ihn stärker", s.evaluate("""()=>{hub();const S=[1,2,3,4,5].map(i=>soll(i*JE,1));if(S.some((v,i)=>i&&v<=S[i-1])||S[3]-S[0]<6)return'Kurve '+S;run.dg=1;run.floor=3*JE-1;next();const e=L.boss;if(!e)return'kein Vorstand';me.inv=1e9;G.mode='play';ps=[me];const d0=e.dm;e.zk=0;ueStd(e,UEB-1);if(e.dm!==d0)return'zu früh';let q=0;for(let i=0;i<20;i++)q=ueStd(e,1);return e.dm>d0*1.5&&e.dm<=d0*3.6&&q>1&&q<=1.5||'Überstunden '+e.dm/d0+' '+q}""") is True)
-        pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.w2=null;me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,5,1),b=hp(4,5,1),c=hp(1,25,1),d=hp(1,25,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
+        pruefe("Vorstand: Ausdauer steigt mit Stufe und Standort, bessere Waffen verkürzen den Kampf", s.evaluate("""()=>{const hp=(d,f,w)=>{run.dg=d;run.floor=f;run.w=wOf(f);me.wep=mkW('rifle',w,0);calc(me);const e=addE('boss',500,500);bossIn(e);ens=[];return[e.max,e.max/dpsV(me)]};const a=hp(1,5,1),b=hp(4,5,1),c=hp(1,25,1),d=hp(1,25,14);return b[0]>a[0]*1.4&&c[0]>a[0]*1.5&&d[0]===c[0]&&d[1]<c[1]*.7}"""))
         pruefe("Alte Spielstände behalten Ausrüstung und bekommen eine geschaffte Stufe", s.evaluate("""()=>{const alt={cr:5,up:{},dg:3,best:9,gear:[{s:'kopf',t:0,q:3,l:6,a:[['hp',3],['dmg',1],['rate',1],['mag',1]],h:'crit'}],stash:[{k:'rifle',l:10,r:3,m:[]}],hero:{name:'A',role:'soldner',w1:{k:'smg',l:8,r:2},xp:900}},a=cleanSave(alt),b=cleanSave(a),c=cleanSave({...alt,dg:1});return a.gear[0].q===3&&a.stash[0].r===3&&a.dgm===3&&b.dgm===3&&c.dgm===1}"""))
         s.context.close()
         s = seite("Bänder")
@@ -239,9 +239,17 @@ def browser():
             pruefe(f"Einstellungen: aus der Pause und zurück, {lage}", s.evaluate("()=>{stS().s=['gintro'];hub();pause();ACT.ein();const a=!!$('eZ');$('eZ').click();return a&&G.mode==='pause'&&!!pin.querySelector('[data-a=resume]')&&!$('eZ')}"))
             s.context.close()
         s = seite("Waffenshop")
-        pruefe("Waffenshop: kaufen, alte Waffe in den Schrank, zahlen", s.evaluate("""()=>{stS().s=['gintro'];save.cr=9000;hub();const auf=()=>{const m=L.mach.find(m=>m.k==='waf');use(me);openMach(me,m);return m},m=auf(),of=m.of[me.id],alt=[me.wep.k,me.w2.k],n=save.stash.length,c=wPreis(of[0],0),neu=of[0].k;
-          pin.querySelector('[data-m=wkauf]').click();const a=me.wep.k===neu&&me.w2.k===alt[1]&&save.cr===9000-c&&save.stash.length===n+1&&save.stash.at(-1).k===alt[0]&&of[0]===null&&save.hero.w1.k===neu;
+        pruefe("Waffenshop: kaufen, alte Waffe in den Schrank, zahlen", s.evaluate("""()=>{stS().s=['gintro'];save.cr=9000;hub();const auf=()=>{const m=L.mach.find(m=>m.k==='waf');use(me);openMach(me,m);return m},m=auf(),of=m.of[me.id],alt=[me.wep.k],n=save.stash.length,c=wPreis(of[0],0),neu=of[0].k;
+          pin.querySelector('[data-m=wkauf]').click();const a=me.wep.k===neu&&save.cr===9000-c&&save.stash.length===n+1&&save.stash.at(-1).k===alt[0]&&of[0]===null&&save.hero.w1.k===neu;
           pin.querySelector('[data-wf="3"]').click();const h=of[3].k;pin.querySelector('[data-m=wkauf]').click();const b=me.hw?.k===h&&me.hw.am>0;save.cr=0;machDo(me,'wkauf','1');const d=!!of[1]&&save.cr===0;pin.querySelector('[data-m=close]').click();return a&&b&&d&&G.mode==='play'}"""))
+        pruefe("Eine Waffe: die alte zweite landet einmal im Schrank, Aufheben tauscht, nichts geht verloren", s.evaluate("""()=>{const alt=n=>({cr:1,up:{},best:3,hero:{name:'A',role:'soldner',w1:mkW('rifle',3),w2:mkW('shotgun',7,2),hw:mkW('rocket',2)},stash:Array.from({length:n},()=>mkW('smg',2))}),z=a=>a.stash.filter(w=>w.k==='shotgun'&&w.l===7).length;
+          const a=cleanSave(alt(2)),b=cleanSave(a),c=cleanSave(alt(40));if(z(a)!==1||z(b)!==1||a.stash.length!==3||'w2'in a.hero||a.hero.w1.k!=='rifle'||a.hero.hw?.k!=='rocket')return'Übernahme';if(z(c)!==1||c.stash.length!==41)return'voll '+c.stash.length;
+          start();G.mode='play';ens=[];const k=me.wep.k,n=save.stash.length,w=mkW('plasma',4),e={k:'wep',w,x:me.x,y:me.y};pick_=[e];me.near=e;use(me);take();if(me.wep.k!=='plasma'||pick_.length!==1||pick_[0].w.k!==k)return'Tausch';bergen();return save.stash.length===n+1&&save.stash.at(-1).k===k&&!$('bSw')||'Schrank'}""") is True)
+        pruefe("Zuschlagen: Ring füllt sich, dann Rundumschlag, Schwert trifft härter, weiter und wirft Kugeln zurück", s.evaluate("""()=>{run.floor=2;enter();G.mode='play';G.rauch=0;ens=[];bul=[];mates=[];L.obj=[];L.mach=[];L.br=null;me.inv=1e9;for(let y=1;y<L.h-1;y++)for(let x=1;x<L.w-1;x++)L.t[y*L.w+x]=0;me.x=(L.w>>1)*T;me.y=(L.h>>1)*T;me.a=0;
+          const leer=()=>{ens=[];bul=[];me.nk=0;me.ht=0},geg=(x,y)=>{const e=addE('brute',me.x+x,me.y+y);e.hp=e.max=1e6;return e},hau=()=>{me.ht=0;use(me);hieb()},alt=me.gear.rueck,cr=Math.random;Math.random=()=>.99;
+          const lauf=g=>{if(g)me.gear.rueck=g;else delete me.gear.rueck;calc(me);use(me);leer();let e=geg(40,0);hau();const d=1e6-e.hp,nk=me.nk;leer();e=geg(95,0);hau();const w=e.hp<1e6;leer();bul=[{x:me.x+40,y:me.y,vx:-200,vy:0,r:4,d:5,l:2,en:1,h:[]}];hau();return[d,nk,w,!bul[0].en]};
+          const f=lauf(null),s=lauf({s:'rueck',t:2,q:2,l:5,a:[['critd',1]],h:''});leer();const a=geg(40,0),b=geg(-40,0);me.a=0;hau();const eins=(a.hp<1e6)+(b.hp<1e6);let n=0;while(me.nk<1&&n++<20)hau();const h0=a.hp,h1=b.hp;hau();const rund=a.hp<h0&&b.hp<h1&&me.nk===0;me.ht=G.time+.3;const z=me.hn;hieb();const warte_=me.hn===z;Math.random=cr;if(alt)me.gear.rueck=alt;else delete me.gear.rueck;calc(me);use(me);ens=[];bul=[];
+          return f[0]>0&&f[1]>0&&!f[2]&&!f[3]&&s[0]>f[0]*1.8&&s[2]&&s[3]&&eins===1&&n>3&&n<9&&rund&&warte_||JSON.stringify([f,s,eins,n,rund,warte_])}""") is True)
         pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<40;i++){run.floor=[2,6,12,22][i%4];enter();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
         s.context.close()
         s = seite("Tafeln")
@@ -387,6 +395,9 @@ def browser():
         warte(g, "!!me.near")
         g.evaluate("schickAb('boden')")
         pruefe("Rohrpost bringt die Waffe zum Gast", warte(g, "save.stash.some(w=>w.k==='tesla')"))
+        h.evaluate("()=>{const p=ps.find(p=>p!==me);p.nk=0;p.hn=0;ens=ens.filter(e=>dist(e,p)>200);const e=addE('brute',p.x+34,p.y);e.hp=e.max=1e6;e.stun=99;window.hz_=e}")
+        g.evaluate("()=>{G.mode='play';panel.hidden=true;me.ht=0;schlagen()}")
+        pruefe("Zuschlagen: der Schlag des Gasts trifft beim Gastgeber, der Ring kommt zurück", warte(h, "hz_.hp<1e6") and warte(g, "me.nk>0"))
         h.evaluate("()=>{run.floor=0;for(let i=0;i<9;i++){run.floor=0;next();if(L.nr.length)break}for(const p of ps)p.inv=1e9}")
         warte(g, "run&&run.floor===1&&G.mode==='play'&&L.rooms.some(r=>r.th==='bad'||r.th==='pause'||r.th==='umkleide'||r.th==='kammer')")
         raum = "JSON.stringify([L.rooms.map(r=>r.th||''),L.dk.filter(Boolean).map(o=>o.k+o.i+'-'+o.j+'-'+o.r).sort()])"
