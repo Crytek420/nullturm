@@ -113,9 +113,13 @@ def browser():
 
         # Filme: Anfang, jeder Vorstand, danach geht es an derselben Stelle weiter
         s = seite("Filme")
-        durch = "()=>{for(let i=0;i<900&&KF;i++){filmStep(1/30);if(i%25===0&&KF)filmBild()}return G.mode==='play'&&!$('hud').hidden}"
+        durch = "()=>{for(let i=0;i<4000&&KF;i++){filmStep(1/30);if(i%50===0&&KF)filmBild()}return G.mode==='play'&&!$('hud').hidden}"
         pruefe("Film am Anfang läuft durch", s.evaluate("()=>{stS().s=[];hub();return G.mode==='film'}") and s.evaluate(durch))
         pruefe("Film am Anfang kommt nur einmal", s.evaluate("()=>{hub();return G.mode==='play'}"))
+        pruefe("Filmbilder: jede Szene hat ihr Bild, keine Leiche im Block, Sätze kurz, Vorspann um eine Minute", s.evaluate("""()=>{const B=new Set,F=film;let d=0,lang='';film=P=>{for(const s of P){for(const n of[s.B,s.B2])if(n)B.add(n);if(s.satz?.length>150)lang=s.satz}d||=P.reduce((a,s)=>a+(s.f||0)+(s.d||0),0)};
+          introFilm(()=>{});for(let k=1;k<4;k++)endFilm(k,()=>{});for(const k of['s1','s2','s3','s4','s5','s6','h1'])film(rueckB(k));film=F;G.mk=null;kiB('laden');const da=Object.keys(KID);if(lang)return lang;if(d<45||d>85)return'Dauer '+d;const f=[...B].filter(n=>!da.includes(n)||!KID[n][0]),z=da.filter(n=>!B.has(n));return f.length||z.length?'fehlt '+f+' übrig '+z:true}""") is True)
+        pruefe("Vorspann: Tippen zeigt erst den Satz, dann das nächste Bild", s.evaluate("""()=>{introFilm(()=>{});filmStep(.1);filmWeiter();const a=KF.P[0].ganz;for(let i=0;i<8;i++)filmStep(.1);filmWeiter();const b=KF.P[0].ganz&&KF.i===0;filmStep(.02);filmWeiter();for(let i=0;i<6;i++)filmStep(.1);const c=KF.i===1;filmAus();return!a&&b&&c&&!KF&&!KIG&&!Object.keys(KI).length}"""))
+        pruefe("Alte Stände sehen die neuen Filme einmal", s.evaluate("""()=>{const f=(best,fv)=>cleanSave({cr:1,up:{},best,je:JE,fv,st:{s:['gintro','fs1','fh1','gs0'],x:[],w:{}}}).st.s.length;return f(7)===1&&f(7,2)===4&&f(0)===4}"""))
         for i in (5, 10, 15, 20, 25, 30, 32):
             pruefe(f"Auftritt in Abschnitt {i}", s.evaluate("i=>{if(run.floor===0)start();run.floor=i;let x,y;const B=bossFilm;bossFilm=h=>{x=L.boss.x;y=L.boss.y;B(h)};enter();bossFilm=B;const a=G.mode==='film',b=("
                    + durch + ")(),d=Math.hypot(L.boss.x-x,L.boss.y-y)<5;enter();return a&&b&&d&&G.mode==='play'}", i))
