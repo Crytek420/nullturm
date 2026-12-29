@@ -3006,7 +3006,7 @@ function bossFilm(host){const e=L.boss;if(!e)return;const bx=e.x,by=e.y,ba=e.a,k
 // ---------- Der Vorspann: Wie aus einem Laden für Büroklammern die letzte Firma der Welt wurde ----------
 const mausB=(x,y,u)=>{g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.moveTo(x,y);for(const[a,b]of[[0,2.6],[.7,1.95],[1.2,3],[1.65,2.8],[1.15,1.75],[1.95,1.7]])g.lineTo(x+a*u,y+b*u);g.closePath();g.fill();g.stroke()};
 // Der Klick auf „Akzeptieren“: im Vorspann und am Ende noch einmal
-const klickB=(a,s)=>t=>{const q=weichA(clamp((t-a+1.3)/1.2,0,1)),[x,y]=kiXY(s(),.53+.16*(1-q),.475+.24*(1-q));if(t>a-1.4){const u=s().F.h*.013*(t>a&&t<a+.15?.8:1);mausB(x,y,u)}};
+const klickB=(a,s)=>t=>{const q=weichA(clamp((t-a+1.3)/1.2,0,1)),[x,y]=kiXY(s(),.54+.16*(1-q),.5+.22*(1-q));if(t>a-1.4){const u=s().F.h*.013*(t>a&&t<a+.15?.8:1);mausB(x,y,u)}};
 const klang={kling(){tone(1568,1568,.35,'sine',.1);tone(2093,2093,.5,'sine',.07,.09)},kasse(i=0){tone(1200+i*70,1200+i*70,.06,'square',.05);tone(1800+i*70,1800+i*70,.18,'triangle',.08,.06)},dumpf(v=.2){tone(64,30,1.1,'sawtooth',v);hiss(260,.8,v*1.6)},wind(d=4){hiss(420,d,.13);hiss(900,d*.7,.05,.6)}};
 function introFilm(cb){const V=TXT.film.vorspann,mk_=(a,b)=>{G.mk=[a,b]};let S7;
  // Der Zähler: Aus Millionen Firmen wird eine
