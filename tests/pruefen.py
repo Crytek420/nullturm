@@ -87,8 +87,8 @@ def browser():
             pruefe(f"Alle Standorte laufen, {lage}", s.evaluate("run.floor") == 32)
             # Sprengläufer trifft einen Verbündeten und den Kartenträger: Die Karte muss trotzdem fallen
             s.evaluate("()=>{let n=0;do{run.floor=0;run.rb=undefined;next()}while(!L.elite&&n++<9);G.mode='pause'}")
-            karte = s.evaluate("""()=>{G.mode='play';const el=L.elite;ens=[el];me.inv=1e9;me.x=el.x+400;const e={id:++uid,k:'guard',d:EN.guard,x:el.x+30,y:el.y,r:15,a:0,hp:110,max:110,wk:0,ph:1,side:1};mkMate(me,e,50);el.hp=5;el.stun=99;
-              const q=addE('bomb',el.x+55,el.y);q.alert=true;let f='';for(let i=0;i<400;i++){try{step(1/60)}catch(x){f=f||x.message}}return f||(L.key||pick_.some(p=>p.k==='key')?'':'keine Karte')}""")
+            karte = s.evaluate("""()=>{G.mode='play';const el=L.elite;ens=[el];/* Platz frei räumen, sonst steht manchmal eine Kiste dazwischen */L.obj=[];L.mach=[];bar=[];for(let y=-2;y<3;y++)for(let x=-2;x<4;x++)clr(Math.floor(el.x/T)+x,Math.floor(el.y/T)+y);me.inv=1e9;me.x=el.x+400;const e={id:++uid,k:'guard',d:EN.guard,x:el.x+30,y:el.y,r:15,a:0,hp:110,max:110,wk:0,ph:1,side:1};mkMate(me,e,50);el.hp=5;el.stun=99;
+              const q=addE('bomb',el.x+55,el.y);q.alert=true;let f='';for(let i=0;i<400;i++){try{step(1/60)}catch(x){f=f||x.message}}return f||(L.key||pick_.some(p=>p.k==='key')?'':'keine Karte, '+[!!el.dead,q.dead,Math.round(dist(q,el)),mates.length,run.floor,G.mode].join())}""")
             pruefe(f"Karte fällt auch, wenn ein Verbündeter beteiligt ist, {lage}", not karte, karte)
             for va in ("tresor", "ruf", "flucht"):
                 gut = s.evaluate("""va=>{let n=0;do{run.lv='x';run.floor=6;run.rb=undefined;next()}while(L.va?.k!==va&&n++<200);if(L.va?.k!==va)return'kommt nicht';me.inv=1e9;const v=L.va;for(let i=0;i<60*120&&!v.done;i++){ens=[];me.inv=1e9;me.x=v.x+50;me.y=v.y;if(va==='flucht')me.x=v.x+400;G.mode='play';step(1/60)}
