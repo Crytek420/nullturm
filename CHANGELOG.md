@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 4.9 · 29. Dezember 2026
+
+- Am Spielautomaten kannst du jetzt zocken: 5 Schmeckes rein, drei Walzen drehen sich. Drei Gleiche bringen Schmeckes, Leben, deine Fähigkeit oder ein Modul. In der Basis steht immer einer.
+- Neue Musik für Kenner: In den normalen Abschnitten laufen acht unbekanntere Stücke, zum Beispiel La Folia, das Thema des Königs und Didos Klage. Die großen Ohrwürmer kommen nur noch beim Handlanger und beim Vorstand.
+
 ## 4.8 · 29. Dezember 2026
 
 - Hacken ist schwächer: Am Anfang wechselt nur noch ein Gegner die Seite, und nur für 10 Sekunden. Mit höherer Stufe werden es mehr (höchstens drei) und sie bleiben länger.
