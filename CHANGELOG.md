@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.0 · 29. Dezember 2026
+
+- Die Fließbänder sind jetzt echt dreidimensional: Rahmen, laufende Stege, Kurven, Stützen, Not-Aus-Knöpfe und Tore in der Wand.
+- Roboterarme in 3D arbeiten im Takt mit: Einer schweißt am vorbeifahrenden Teil, der andere holt Teile aus einer Kiste und legt sie auf.
+- Pressen haben einen fahrenden Stempel, Tunnel einen drehenden Lüfter und Dampf. Auch die Ware ist 3D, vom Stahlblock bis zum fertigen Klon. Gilt in der Fabrik, im Klonlabor und in der Bank.
+
 ## 4.9 · 29. Dezember 2026
 
 - Am Spielautomaten kannst du jetzt zocken: 5 Schmeckes rein, drei Walzen drehen sich. Drei Gleiche bringen Schmeckes, Leben, deine Fähigkeit oder ein Modul. In der Basis steht immer einer.
