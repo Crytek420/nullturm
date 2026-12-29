@@ -71,6 +71,8 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Mehrspieler | `N` Raum, `hostMsg()`, `guestMsg()`, `snapOut()`, `snap()` |
 | Geschichte | Block `<script id="texte">` für alle Texte, `WORLD` Standorte, `stS()` Fortschritt, `DEK` und `schmuck()` Wandbilder |
 | Förderstraßen | `L.bd`, `bdLegen()` sucht Wege von Wand zu Wand, `stepBd()` nimmt Figuren mit, `BDA` Farben und Maschinen je Standort. In 3D: `drawBd3()` legt je Kachel ein Teil (`b.kt`), `bdArm()` bewegt die Roboterarme im Takt der Werkstücke, `bdMasch3()` Maschinen. `drawBd()` und `bdMasch()` sind der flache Ersatz ohne WebGL |
+| Bewegte Möbel | `BEW` was sich an einem Möbel aus `DKO` bewegt (drehen mit `w`, Ablauf mit `art`), `dkBew()` zeichnet es. Jeder Raum bekommt möglichst eines (`einrichten()`). Neue Möbel immer hinten an `DKO` anhängen. Gesehen wird von schräg oben: Was sich nur nach vorn oder unten bewegt, sieht niemand |
+| Streiken | `hack()`, im Code weiter `hack`. Der Streikende (`m.frei`) hat kein Zeitlimit, kämpft bis zum Tod und platzt dann. `ABU.hack` Leben, Reichweite, Zahl je Stufe |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 30, immer fünf Abschnitte je Standort (`JE`): zwei normale, dann der Handlanger (`istMini()`), noch ein normaler, dann der Vorstand (`istBoss()`). 31 ist die dunkle Hauptverwaltung (`HEIMW`), 32 der Keller (`KELLER`). Nie mit festen Zahlen rechnen, sondern mit `soI()`, `absch()`, `erst()`. **Schaden, Lohn und Schwellen rechnen mit `fe()`**, nicht mit `run.floor`: Das läuft weiter von 1 bis 18, damit fünf Abschnitte so schwer werden wie früher drei. Alte Stände rechnet `neuF()` einmal um, `save.je` merkt sich das.
@@ -104,14 +106,14 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Sonst hält nichts aus der Geschichte das Spiel an. Einblendungen dauern höchstens drei Sekunden, Horst höchstens gut fünf.
 - Hinweise (`TIP`) halten das Spiel an, bis man sie bestätigt. `TZIEL` sagt, wohin die Kamera dabei fährt. Im Mehrspieler gibt es keine.
 - HERTA sagt genau vier Sätze, jeder Vorstand einen. Dass sie der letzte Boss ist, verrät vorher kein Menü. Andeutungen in der Umgebung sind erwünscht.
-- Restbelegschaft (`run.rb`): Start 2.000, nach jedem Vorstand der feste Wert, Zeitarbeiter (`e.za`) zählen nicht. Die Personalnummer (`KO.p`) ist fest: eine je Konto, der Reihe nach vergeben von `meine_nummer()` in der Datenbank. Ohne Konto steht „Aushilfe“ da. Tode zählt `stS().nr` als „Klon 2, 3 …“.
+- Einen Zähler „Restbelegschaft“ gibt es nicht mehr, Crytek420 wollte ihn weg. Die Personalnummer (`KO.p`) ist fest: eine je Konto, der Reihe nach vergeben von `meine_nummer()` in der Datenbank. Ohne Konto steht „Aushilfe“ da. Zu sehen ist sie im Menü und in der Basis, nicht während der Runde. Tode zählt `stS().nr` als „Klon 2, 3 …“.
 - Der Spieler spricht nie. Amtssprache ist Deutsch.
 
 ## Fallen
 
 - `pl` und `st` sind der gerade bearbeitete Spieler. Nach `use(p)` immer `use(me)`.
 - Alles teilt sich einen Namensraum. Vor einer neuen Funktion mit `grep` prüfen, ob es den Namen schon gibt.
-- `pl` kann ein Verbündeter ohne Waffe sein (Tier, gehackter Gegner, Roboter), solange Gegner rechnen. Wer in `killE()` und Co. `pl.wep` braucht, muss damit umgehen.
+- `pl` kann ein Verbündeter ohne Waffe sein (Tier, streikender Gegner, Roboter), solange Gegner rechnen. Wer in `killE()` und Co. `pl.wep` braucht, muss damit umgehen.
 - Normale Gegner schießen nur, wenn sie im Bild sind (`ausBild()`). `randPfeile()` zeigt die anderen am Rand.
 - `WER` sagt, von wem der Schaden gerade kommt. Neue Angriffe laufen über `eshot()` oder `addZ()`, dann stimmt die Bilanz von selbst.
 - Stationen der Basis öffnen nach Fortschritt (`FREI`, `frStat()`). Die Basis selbst sieht für alle gleich aus, gesperrt ist nur für den Einzelnen.
