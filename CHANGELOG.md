@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.9 · 29. Dezember 2026
+
+- Das Spiel braucht nur noch etwa halb so viel Rechenzeit je Bild. Ziel sind 60 Bilder pro Sekunde.
+- Die Automatik für langsame Handys arbeitet jetzt in kleinen Schritten: erst etwas weniger Schärfe, und nur wenn nötig weniger Schatten und Nebel. Bringt das nichts, bleibt die volle Schönheit.
+- Neu in den Einstellungen: „Tempo anzeigen“ zeigt die Bilder pro Sekunde.
+
 ## 5.8 · 29. Dezember 2026
 
 - Alle Menüs passen jetzt zur neuen Spielwelt: altes Blech, Warnstreifen und gedämpfte Farben statt Neon.
