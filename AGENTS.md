@@ -75,6 +75,9 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Streiken | `hack()`, im Code weiter `hack`. Der Streikende (`m.frei`) hat kein Zeitlimit, kämpft bis zum Tod und platzt dann. `ABU.hack` Leben, Reichweite, Zahl je Stufe |
 | Zuschlagen | `hieb()` rechnet, `schlagen()` ist der Knopf (`bHb`, Taste V), `klinge_()` ist 0 für Fäuste und sonst die Stärke des Schwerts auf dem Rücken (`gear.rueck`, Sorte 2), `p.nk` der Ring am Knopf, voll gibt es einen Rundumschlag. Bei Gästen kommen Ring und Schlag gepackt über Platz 14 in `snapOut()` |
 | Knöpfe und Hut | Die vier Knöpfe rechts liegen im Bogen um den Schieß-Stick, `stMitte()` ist die Mitte. `kopfOrt(p, Höhe)` sagt, wo ein Punkt an der geneigten Figur im Bild liegt: Alles auf dem Kopf dort zeichnen, nicht über `p.x` |
+| Looks | `LOOK` drei Stimmungen je Standort (Boden, Wand, Licht, Nebel, Wetter, Raumthemen), `look()` die aktuelle. Böden, Wände, Lava und die Schmutzkarte `detail` sind in Blender gebackene Kacheln im Block `<script id="bilder">` (WebP als Text), `txMuster()` macht ein Muster daraus. `lichtKarte()` rechnet klein, wo es hell ist, und wird über das Bild multipliziert: Alles, was mit `drawGlow()` leuchtet, beleuchtet auch die Umgebung. Danach Gezeichnetes bleibt hell (Kugeln, Schrift). `wetter()` braucht keinen Speicher. Ein Look zeigt nur Dinge, die zu ihm passen: Raumthemen `RTH`, Reihenfolge nie ändern, nur anhängen. `z` nennt große Flecken am Boden (`flecken()`, Bilder `d_…`), `u` was über den Köpfen hängt (`oben()`), `q` die Kisten. Schriften am Boden stehen als `boden` im Block `texte` |
+| Anordnung | Nichts steht im Raster: `dkMitte()` verschiebt und dreht jedes Möbel, Reihen (`REIHEN`) nur leicht. Alles kommt aus `hsh()`, nie aus `Math.random()`, sonst sehen Gäste etwas anderes. Der gesperrte Platz bleibt auf den Kacheln. `arenaRand()` stellt die Dinge aus `ARK` im Kreis um den Vorstand |
+| Oberflächen | Der Figuren-Shader legt `detail` auf jedes Teil: Schmutz, Kratzer, Metallglanz (`g` je Teil) und je Look Rost, Sand oder Schnee (`o` in `LOOK`). Er zeichnet auch die Schatten auf dem Boden (Durchgang 2). Auf „Schnell“ oder wenn das Gerät nicht mitkommt (`leicht()`), entfallen Schatten, Nebel und Wetter. Kleine Teile nimmt `bake()` von allein mit weniger Ecken |
 | Finale | `buildHeim()`, `buildKeller()`, `h1` in `BO`, `ende()` |
 
 `T = 48` Pixel pro Kachel. `run.floor` läuft von 1 bis 30, immer fünf Abschnitte je Standort (`JE`): zwei normale, dann der Handlanger (`istMini()`), noch ein normaler, dann der Vorstand (`istBoss()`). 31 ist die dunkle Hauptverwaltung (`HEIMW`), 32 der Keller (`KELLER`). Nie mit festen Zahlen rechnen, sondern mit `soI()`, `absch()`, `erst()`. **Schaden, Lohn und Schwellen rechnen mit `fe()`**, nicht mit `run.floor`: Das läuft weiter von 1 bis 18, damit fünf Abschnitte so schwer werden wie früher drei. Alte Stände rechnet `neuF()` einmal um, `save.je` merkt sich das.
@@ -128,6 +131,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 
 So will Crytek420 das Spiel haben:
 
+- Die Spielwelt ist düster, gefährlich und hat Atmosphäre: wenig Licht, Schatten, Nebel, abgenutzte Oberflächen. Nichts darf nach Spielzeug aussehen, und jedes Ding passt zu seinem Standort.
 - Aufgeräumt: wenig gleichzeitig auf dem Bildschirm, keine doppelten Wege zum selben Ziel.
 - Fühlbar: Treffer, Heilung und Beute sieht man an der Figur, nicht nur in einer Ecke.
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
