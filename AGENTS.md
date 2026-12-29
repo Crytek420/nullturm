@@ -64,7 +64,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 | Körper | `BIO` und `PERK` Benefits, `KOE` Körperteile, `ROLE` und `ABI` Spezialfähigkeiten, `ABU` ihre Werte je Stufe (`fk()` liest sie, `hero.abl` speichert sie), `DRO` Begleitdrohne je Stufe |
 | Stationen | `MA` Namen und Symbole, `ST3` 3D-Modelle, `SX` Kollision, `m.d` Vierteldrehungen (`sxR()`, `rueck()`), `machPanel()` Menüs |
 | Filme | `film()` Kamerafahrten, `auftritt()` Standbild, `bossFilm()`, `introFilm()`, `ortFahrt()` |
-| Musik | `TRK` eigene Titel, `KLA` Klassiker als Techno (Melodie und Akkorde als Text), `beat()` spielt, `setTrk()` und `G.mk` wählen passend zum Ort. Nur gemeinfreie Werke: Komponist seit mindestens 70 Jahren tot, keine Aufnahmen, keine fremden Bearbeitungen |
+| Musik | `TRK` eigene Titel, `KLA` Klassiker als Techno (Melodie und Akkorde als Text), `beat()` spielt, `setTrk()` und `G.mk` wählen passend zum Ort. Bekannte Stücke nur bei Handlanger (`KORT`) und Vorstand (`KBOSS`), in normalen Abschnitten Stücke für Kenner (`KNISCH`). Nur gemeinfreie Werke: Komponist seit mindestens 70 Jahren tot, keine Aufnahmen, keine fremden Bearbeitungen |
 | Menüs | `show()` baut ein Menü, `toast()` kurze Meldung |
 | Spielzeit | `save.zeit` in Sekunden, `zeitZu()` zählt, `zeitT()` schreibt sie aus |
 | Einstellungen | `einstell()` Seite, `ein(k)` Wert lesen, `EIN0` Vorgaben, `kM` `kW` `kS` Lautstärken für Musik, Waffen, Rest |
