@@ -2,6 +2,13 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.1 · 29. Dezember 2026
+
+- Das Spiel ist deutlich schwerer, vor allem die Vorstände: Ab dem Werbeviertel halten sie mehr aus und schlagen härter zu. Spätestens im Eiskeller reicht einfaches Durchlaufen nicht mehr.
+- Kommst du nicht weiter, spiel einen früheren Standort auf höherer Gefahr. Dort gibt es bessere Beute. Das Spiel sagt dir, wenn deine Waffen zu schwach sind.
+- Überstunden: Steht ein Vorstand nach 80 Sekunden noch, wird er immer stärker und schneller.
+- Auch normale Gegner sind ab dem dritten Standort zäher und gefährlicher. Der Einstieg bleibt fast wie bisher.
+
 ## 5.0 · 29. Dezember 2026
 
 - Die Fließbänder sind jetzt echt dreidimensional: Rahmen, laufende Stege, Kurven, Stützen, Not-Aus-Knöpfe und Tore in der Wand.
