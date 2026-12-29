@@ -2359,7 +2359,7 @@ const zu=(e,s)=>e.t0<s&&e.t1>=s,rp=(e,s,d,n)=>{const i=Math.floor((e.t1-s)/d),j=
 const geh=(e,a,v,dt)=>{e.x+=Math.cos(a)*v*dt;e.y+=Math.sin(a)*v*dt;e.wk=(e.wk||0)+v*dt*.05},dreh=(e,a,dt,k=5)=>{e.a+=angd(e.a,a)*Math.min(1,dt*k)};
 const schlend=(e,a,dt,v=80,D=165)=>{const d=dist(e,pl);dreh(e,a,dt);if(Math.random()<dt*.35)e.side*=-1;geh(e,d>D?a:a+Math.PI/2*e.side,d>D?v:v*.6,dt)};
 function stoss(e,dt,v){const X=e.x+Math.cos(e.ca)*v*dt,Y=e.y+Math.sin(e.ca)*v*dt,q=e.r*.8;const hx=at(Math.floor((X+Math.sign(Math.cos(e.ca))*q)/T),Math.floor(e.y/T)),hy=at(Math.floor(e.x/T),Math.floor((Y+Math.sign(Math.sin(e.ca))*q)/T)),b=v=>v===1||v>3;e.ram=.1;let k=false;if(b(hx)){e.ca=Math.PI-e.ca;k=true}if(b(hy)){e.ca=-e.ca;k=true}if(!k){e.x=X;e.y=Y}e.a=e.ca;return k}
-function bossIn(e){const k=bKey(),B=BO[k];e.bk=k;e.r=B.r;{const n=ps.length,z=(48+fe()*1.2)*(run.floor===KELLER?.6:1)*(1+((B.hp||1)-1)*.4),t=soll(run.floor,run.dg||1)+(run.loop||0)*2.5;
+function bossIn(e){const k=bKey(),B=BO[k];e.bk=k;e.r=B.r;{const n=ps.length,z=(48+fe()*1.2)*(run.floor===KELLER?.48:1)*(1+((B.hp||1)-1)*.4),t=soll(run.floor,run.dg||1)+(run.loop||0)*2.5;
  // Feste Ausdauer je Standort und Stufe: gute Ausrüstung verkürzt den Kampf spürbar. Nur ganz überlegene Spieler bekommen etwas dazu
  e.max=DPSR(t)*z*(1+.8*(n-1));e.max=Math.max(e.max,ps.reduce((a,p)=>a+dpsV(p),0)*z*.4)}if(run.floor===KELLER)e.max*=1-.08*Math.min(6,stS().hx||0);e.max=Math.round(e.max);e.hp=e.max;e.dm*=soI(run.floor)?1.2:1.08;e.dm0=e.dm;e.zk=0;e.ac=-1;e.t0=e.t1=0;e.rest=2.4;e.bag=B.erst===undefined?[]:[B.erst];bz=[]}
 // Jede Phase eines Vorstands bringt Schmeckes. So lohnt sich auch ein verlorener Kampf
