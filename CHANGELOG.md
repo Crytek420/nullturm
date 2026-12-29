@@ -2,6 +2,15 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.8 · 29. Dezember 2026
+
+- Alle Menüs passen jetzt zur neuen Spielwelt: altes Blech, Warnstreifen und gedämpfte Farben statt Neon.
+- Neues Titelbild: der Nullturm bei Nacht im Regen, mit flackerndem Zeichen.
+- Deine Figur sieht aus wie ein Kämpfer statt wie Spielzeug: abgenutzte Panzerplatten, Gurte, Taschen, Knieschutz und Holster.
+- Auch die Gegner haben neue Körper: Westen mit Magazinen, Stiefel und ernste Gesichter. Die Chefs tragen weiter ihre Anzüge.
+- Die Vorstände treten vor dunklem Gegenlicht auf statt vor buntem Comic-Hintergrund.
+- Lebensbalken, Knöpfe und kleine Karte sind im selben Stil.
+
 ## 5.7 · 29. Dezember 2026
 
 - Die neue Spielwelt läuft jetzt viel flüssiger, bei gleichem Aussehen.
