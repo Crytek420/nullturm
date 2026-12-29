@@ -2,6 +2,12 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.5 · 29. Dezember 2026
+
+- **Knöpfe im Bogen:** Schlagen, Nachladen, Fähigkeit und schwere Waffe liegen jetzt rund um den Stick zum Schießen. Alle sind gleich weit vom Daumen weg.
+- **Hüte:** Der Hut sitzt jetzt auf dem Kopf und geht mit, wenn du losrennst, bremst oder dich drehst.
+- **Waffe aufheben:** Die Anzeige verdeckt auf dem Handy keine Knöpfe mehr.
+
 ## 5.4 · 29. Dezember 2026
 
 - **Schlag-Knopf:** Er sitzt jetzt unten, direkt links neben dem Stick zum Schießen.
