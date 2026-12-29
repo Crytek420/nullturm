@@ -2,6 +2,22 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.7 · 29. Dezember 2026
+
+- Die neue Spielwelt läuft jetzt viel flüssiger, bei gleichem Aussehen.
+- Ruckelt es trotzdem, schaltet das Spiel nach kurzer Zeit von allein Schatten, Nebel und Wetter ab.
+- Im Eiskeller standen die Server des Vorstands manchmal in der Wand. Jetzt kommt man immer an sie heran.
+- Rund um den letzten Vorstand im Orbit stehen jetzt mehr Dinge.
+
+## 5.6 · 29. Dezember 2026
+
+- Die ganze Spielwelt sieht neu aus: düsterer, dreckiger und gefährlicher. Es gibt Taschenlampen, flackernde Lichter, Schatten, Nebel und Wetter.
+- Jeder Standort hat jetzt drei eigene Schauplätze, zum Beispiel Regengasse, Nachtmarkt und Aufstand im Werbeviertel oder Serverhalle, Gletscher und Null im Eiskeller.
+- Über 80 neu gebaute Möbel und viel Kleinkram. Jedes Ding steht nur dort, wo es hinpasst.
+- Nichts steht mehr im Raster: Möbel, Kisten und Schutt liegen frei und schief im Raum. Am Boden liegen Papier, Kabel, Blut, Ruß und Sand, über den Köpfen hängen Träger und Rohre.
+- Um jeden Vorstand herum stehen passende Dinge im Kreis, zum Beispiel Eiskapseln oder Goldtürme.
+- Ruckelt das Handy, schaltet das Spiel Schatten, Nebel und Wetter von allein ab.
+
 ## 5.5 · 29. Dezember 2026
 
 - **Knöpfe im Bogen:** Schlagen, Nachladen, Fähigkeit und schwere Waffe liegen jetzt rund um den Stick zum Schießen. Alle sind gleich weit vom Daumen weg.
