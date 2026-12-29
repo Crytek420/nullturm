@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.4 · 29. Dezember 2026
+
+- **Schlag-Knopf:** Er sitzt jetzt unten, direkt links neben dem Stick zum Schießen.
+- **Waffe aufheben:** Die Anzeige dafür verdeckt auf dem Handy keine Knöpfe und Sticks mehr.
+
 ## 5.3 · 29. Dezember 2026
 
 - **Keine Zweitwaffe mehr:** Du trägst eine Waffe und eine schwere. Deine bisherige zweite Waffe liegt im Waffenschrank. Hebst du unterwegs eine neue auf, bleibt die alte liegen und landet nach dem Abschnitt im Schrank.
