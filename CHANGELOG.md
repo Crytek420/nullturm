@@ -2,6 +2,13 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.7 · 29. Dezember 2026
+
+- Die neue Spielwelt läuft jetzt viel flüssiger, bei gleichem Aussehen.
+- Ruckelt es trotzdem, schaltet das Spiel nach kurzer Zeit von allein Schatten, Nebel und Wetter ab.
+- Im Eiskeller standen die Server des Vorstands manchmal in der Wand. Jetzt kommt man immer an sie heran.
+- Rund um den letzten Vorstand im Orbit stehen jetzt mehr Dinge.
+
 ## 5.6 · 29. Dezember 2026
 
 - Die ganze Spielwelt sieht neu aus: düsterer, dreckiger und gefährlicher. Es gibt Taschenlampen, flackernde Lichter, Schatten, Nebel und Wetter.
