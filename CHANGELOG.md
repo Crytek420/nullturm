@@ -2,6 +2,14 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 5.2 · 29. Dezember 2026
+
+- **Streiken statt Hacken:** Du überredest einen Gegner zum Streik. Er trägt ein Schild, kämpft allein für dich und hört nicht mehr nach ein paar Sekunden auf. Er hat einen Lebensbalken, und wenn der leer ist, platzt er. Mehr Stufen geben ihm mehr Leben.
+- **Mehr Bewegung in allen Standorten:** Zehn neue Dinge, zum Beispiel tanzende Schlauchmänner, Winkekatzen, Zahnräder, Geldzählmaschinen, ein Proberoboter und ein Planetenmodell. Viele alte Möbel bewegen sich jetzt auch: Schaukel, Waschmaschine, Globus, Brunnen, Lüfter und der Roboterarm in der Werks
+- **Pressen:** Das seltsame Rechteck beim Herunterfahren ist weg.
+- **Weniger auf dem Bildschirm:** Die Restbelegschaft gibt es nicht mehr. Deine Personalnummer steht nur noch im Menü und in der Basis.
+- **Klarere Anzeige:** Es heißt jetzt „Vorstand noch zu stark“. Gemeint ist nur der Boss am Ende, nicht der ganze Standort.
+
 ## 5.1 · 29. Dezember 2026
 
 - Das Spiel ist deutlich schwerer, vor allem die Vorstände: Ab dem Werbeviertel halten sie mehr aus und schlagen härter zu. Spätestens im Eiskeller reicht einfaches Durchlaufen nicht mehr.
