@@ -2,6 +2,15 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.0 · 30. Dezember 2026
+
+- Ein neuer, langer Vorspann erzählt, wie alles kam: Aus einem Laden für Büroklammern wurde die einzige Firma der Welt. Dann war das Geld nichts mehr wert.
+- Vor jedem Vorstand gibt es eine Rückblende: Was hat er getan, als alles zusammenbrach?
+- Alle drei Enden haben neue Bilder.
+- Horst, der Hausmeister, erzählt die Geschichte und hat ein neues Gesicht.
+- Antippen blättert weiter. Den Vorspann gibt es noch einmal im Hauptmenü unter Einstellungen.
+- Neue Sprüche an den Wänden und auf den Böden.
+
 ## 5.9 · 29. Dezember 2026
 
 - Das Spiel braucht nur noch etwa halb so viel Rechenzeit je Bild. Ziel sind 60 Bilder pro Sekunde.
