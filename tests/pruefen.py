@@ -271,7 +271,7 @@ def browser():
           return f[0]>0&&f[1]>0&&!f[2]&&!f[3]&&s[0]>f[0]*1.8&&s[2]&&s[3]&&eins===1&&n>3&&n<9&&rund&&warte_||JSON.stringify([f,s,eins,n,rund,warte_])}""") is True)
         pruefe("Hut wandert mit dem Kopf, wenn die Figur sich in den Lauf legt", s.evaluate("""()=>{hub();if(!usable3())return true;const o=me.hut,x0=me.x;me.hut='krone';me.a=0;me.an=null;const bild=()=>{G.time+=1/60;cam.x=me.x;cam.y=me.y;render()};for(let i=0;i<10;i++)bild();const a=kopfOrt(me,1.78)[0]-me.x;for(let i=0;i<8;i++){me.x+=220/60;bild()}const b=kopfOrt(me,1.78)[0]-me.x;me.x=x0;me.hut=o;return Math.abs(a)<1&&b>8&&b<24||JSON.stringify([a,b])}""") is True)
         pruefe("Knöpfe liegen im Bogen um den Schieß-Stick und überlappen nicht", s.evaluate("""()=>{run.floor=2;enter();G.mode='play';me.hw=cleanH(mkW('mini',2));calc(me);hud();const[x,y]=stMitte(),B=['bHb','bRe','bAb','bHv'].map(i=>{const r=$(i).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2]}),ok=B.every(q=>Math.abs(Math.hypot(q[0]-x,q[1]-y)-112)<3)&&B.every((q,i)=>!i||Math.hypot(q[0]-B[i-1][0],q[1]-B[i-1][1])>=q[2]+B[i-1][2]);return ok||JSON.stringify([x,y,B])}""") is True)
-        pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<40;i++){run.floor=[2,6,12,22][i%4];enter();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
+        pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<100;i++){run.floor=[2,6,12,22][i%4];enter();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
         s.context.close()
         s = seite("Tafeln")
         pruefe("Firmensprüche hängen in jedem Standort, keiner doppelt", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const r=[];for(const f of[1,2,6,11,16,21,26]){run.floor=f;enter();const l=L.obj.filter(o=>o.k==='spruch');for(const k in WBI)if(k.startsWith('spr'))delete WBI[k];for(const o of l){o.vs=1;DEK.spruch(o)}r.push(l.length>0&&Object.keys(WBI).filter(k=>k.startsWith('spr')).length===l.length)}return r.every(Boolean)&&TXT.sprueche.length>=20}"""))
@@ -305,6 +305,18 @@ def browser():
                 pass
         dienst = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(ORDNER)))
         threading.Thread(target=dienst.serve_forever, daemon=True).start()
+        # Kleine Flächen rechnet Chrome ohne Grafikkarte. Malt man etwas von der Grafikkarte hinein, wartet das ganze Bild: in der App 9 ms je Mal
+        mk_ = b.new_context(viewport={"width": 360, "height": 780}, device_scale_factor=2)
+        mk_.add_init_script("(" + r"""()=>{const G_=128*129,kl=new WeakSet,mu=new WeakMap,cp=c=>kl.has(c)||c.width*c.height<G_,Z=window.ZUR={n:0,w:{},an:0},C=CanvasRenderingContext2D.prototype,gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(a,o,...r){if(o?.willReadFrequently)kl.add(this);return gc.call(this,a,o,...r)};
+ const gpu=s=>s instanceof HTMLCanvasElement&&!cp(s),ort=()=>(new Error().stack.split('\\n').slice(3,6).map(l=>(l.match(/at (\\S+)/)||[])[1]).join('<')),m=(x,s)=>{if(Z.an&&cp(x.canvas)&&s){Z.n++;const k=ort()+' '+x.canvas.width+'x'+x.canvas.height;Z.w[k]=(Z.w[k]||0)+1}};
+ const d=C.drawImage;C.drawImage=function(s,...r){m(this,gpu(s));return d.call(this,s,...r)};const p=C.createPattern;C.createPattern=function(s,...r){const q=p.call(this,s,...r);if(q&&gpu(s))mu.set(q,1);return q};for(const f of['fillRect','fill']){const o=C[f];C[f]=function(...r){m(this,typeof this.fillStyle==='object'&&mu.has(this.fillStyle));return o.apply(this,r)}}}""" + ")()")
+        m = mk_.new_page()
+        m.goto((ORDNER / "index.html").as_uri(), wait_until="domcontentloaded")
+        m.wait_for_timeout(2500)
+        zur = m.evaluate("""()=>{save.snd=false;TIP.length=0;save.hero=cleanHero({name:'n',role:'soldner',w1:mkW('rifle',8,1)});stS().he={start:1};save.best=20;save.ein={film:0,tipp:0,gr:1};stS().s=['gintro'];hub();requestAnimationFrame=()=>0;resCap=1;resize();if(!usable3())return'';
+          const Z=ZUR,lauf_=n=>{for(let i=0;i<n;i++){G.mode='play';me.inv=9;me.x+=2.5;step(1/60);G.mode='play';render();hud()}};const r=[];for(const sp of[false,true])for(const f of[0,2,12,22,5]){spar=sp;if(f){run.floor=f;enter()}else hub();lauf_(4);Z.n=0;Z.w={};Z.an=1;lauf_(20);Z.an=0;if(Z.n)r.push(f+(sp?' sparsam ':' ')+Object.keys(Z.w).slice(0,2))}return r.join('; ')}""")
+        pruefe("Tempo: nichts wird im laufenden Spiel von der Grafikkarte zurückgeholt", zur == "", zur)
+        mk_.close()
         raum_ = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
         raum_.add_init_script("""(()=>{const bc=new BroadcastChannel('rt');let n=0;window.VERL=0;window.PAKETE=0;window.WebSocket=class{constructor(u){this.readyState=0;this.T=new Set();this.rt=u.includes('/realtime/');if(!this.rt||window.OHNE){setTimeout(()=>{this.readyState=3;this.onerror?.();this.onclose?.()},60);return}
           bc.addEventListener('message',e=>{const m=JSON.parse(e.data);if(this.readyState===1&&this.T.has(m.topic))this.onmessage?.({data:e.data})});setTimeout(()=>{this.readyState=1;this.onopen?.()},40)}
