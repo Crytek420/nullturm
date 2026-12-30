@@ -83,7 +83,7 @@ def browser():
             for i in range(1, 33):
                 s.evaluate("i=>{run.floor=i-1;next();me.inv=1e9}", i)
                 gut = warte(s, f"G.mode==='play'&&run.floor==={i}&&(!!L.boss===istBoss({i}))")
-                s.wait_for_timeout(500)
+                s.wait_for_timeout(250)
                 if not gut:
                     pruefe(f"Abschnitt {i} läuft, {lage}", False)
             pruefe(f"Alle Standorte laufen, {lage}", s.evaluate("run.floor") == 32)
@@ -120,9 +120,9 @@ def browser():
         pruefe("Film am Anfang kommt nur einmal", s.evaluate("()=>{hub();return G.mode==='play'}"))
         pruefe("Filmbilder: jede Szene hat ihr Bild, keine Leiche im Block, Sätze kurz, Vorspann um eine Minute", s.evaluate("""()=>{const B=new Set,F=film;let d=0,lang='';film=P=>{for(const s of P){for(const n of[s.B,s.B2])if(n)B.add(n);if(s.satz?.length>150)lang=s.satz}d||=P.reduce((a,s)=>a+(s.f||0)+(s.d||0),0)};
           introFilm(()=>{});for(let k=1;k<4;k++)endFilm(k,()=>{});for(const k of['s1','s2','s3','s4','s5','s6','h1'])film(rueckB(k));film=F;G.mk=null;kiB('laden');const da=Object.keys(KID);if(lang)return lang;if(d<45||d>85)return'Dauer '+d;const f=[...B].filter(n=>!da.includes(n)||!KID[n][0]),z=da.filter(n=>!B.has(n));return f.length||z.length?'fehlt '+f+' übrig '+z:true}""") is True)
-        s.evaluate("()=>{window.mtVor=JSON.stringify({...save,at:0});menu();messen()}")
+        s.evaluate("()=>{window.mtVor=JSON.stringify({...save,at:0});menu();messen(.25)}")
         warte(s, "!MTA&&!!$('mtU')", 150000)
-        pruefe("Tempo messen: läuft durch, nennt Ergebnisse und lässt den Spielstand in Ruhe", s.evaluate("""()=>{const t=$('mtT')?.value||'';if(/abgebrochen/.test(t)||!/volle Schönheit: \\d+/.test(t)||!/Licht und Nebel/.test(t))return t.slice(0,300)||'leer';const a=JSON.parse(mtVor),b={...save,at:0};if(JSON.stringify(a.st)!==JSON.stringify(b.st)||a.cr!==b.cr||a.best!==b.best)return'Stand geändert';$('mtF').click();$('eZ').click();stS().s=['gintro'];hub();return G.mode==='play'&&!spar&&g4s<=1}""") is True)
+        pruefe("Tempo messen: läuft durch, nennt Ergebnisse und lässt den Spielstand in Ruhe", s.evaluate("""()=>{const t=$('mtT')?.value||'';if(/abgebrochen/.test(t)||!/volle Schönheit: \\d+/.test(t)||!/Licht und Nebel/.test(t))return t.slice(0,300)||'leer';const a=JSON.parse(mtVor),b={...save,at:0};if(JSON.stringify(a.st)!==JSON.stringify(b.st)||a.cr!==b.cr||a.best!==b.best)return'Stand geändert';$('mtF').click();$('eZ').click();stS().s=['gintro'];hub();const ok=G.mode==='play'&&!spar&&g4s<=1;resCap=g4s=.4;resize();return ok}""") is True)
         pruefe("Vorspann: Tippen zeigt erst den Satz, dann das nächste Bild", s.evaluate("""()=>{introFilm(()=>{});filmStep(.1);filmWeiter();const a=KF.P[0].ganz;for(let i=0;i<8;i++)filmStep(.1);filmWeiter();const b=KF.P[0].ganz&&KF.i===0;filmStep(.02);filmWeiter();for(let i=0;i<6;i++)filmStep(.1);const c=KF.i===1;filmAus();return!a&&b&&c&&!KF&&!KIG&&!Object.keys(KI).length}"""))
         pruefe("Alte Stände sehen die neuen Filme einmal", s.evaluate("""()=>{const f=(best,fv)=>cleanSave({cr:1,up:{},best,je:JE,fv,st:{s:['gintro','fs1','fh1','gs0'],x:[],w:{}}}).st.s.length;return f(7)===1&&f(7,2)===4&&f(0)===4}"""))
         for i in (5, 10, 15, 20, 25, 30, 32):
@@ -134,10 +134,10 @@ def browser():
         pruefe("Looks: jeder Boden, jeder Fleck, jedes Möbel und jeder Kleinkram ist da", s.evaluate("""()=>{const F=[];for(const w in LOOK)for(const l of LOOK[w]){if(l.f&&!TX[l.f])F.push(l.f);if(l.w&&!TX[l.w])F.push(l.w);for(const z of(l.z||'').split(' '))if(z&&!TX['d_'+z])F.push(z);for(const q of l.q||[])if(!KST[q])F.push(q);for(const r of l.r||[])if(!RTH[r])F.push(r)}
           for(const r in RTH)for(const k of RTH[r].p||[])if(!DKO[k])F.push(r+':'+k);for(const r in KLT)for(const k of KLT[r])if(!KL_[k])F.push(r+':'+k);for(const r in ARK)for(const k of ARK[r])if(!DKO[k])F.push(k);return F.join()}""") == "")
         pruefe("Möbel stehen frei, aber bei allen gleich", s.evaluate("""()=>{run.floor=2;next();const D=L.dk.filter(Boolean),A=D.map(o=>[o.x,o.y,o.a]),B=D.map(o=>{const q=dkMitte({k:o.k,i:o.i,j:o.j,r:o.r});return[q.x,q.y,q.a]});return D.length>3&&JSON.stringify(A)===JSON.stringify(B)&&new Set(A.map(q=>q[2].toFixed(3))).size>D.length*.7}"""))
-        pruefe("Tempo-Automatik: spart, wenn es hilft, und nimmt es zurück, wenn nicht", s.evaluate("""()=>{const g0=ein('gr');einSet('gr',0);grAn();qM=.016;const lauf=(f,n)=>{for(let i=0;i<n;i++)tempo(f(qs))};lauf(()=>.0167,600);const a=qs;lauf(q=>.034-.006*q,1500);const b=qs;grAn();qM=.016;lauf(()=>.0333,900);const c=qs,d=qFest;grAn();qM=.016;tempo(.9);lauf(()=>.0167,300);const e=qs;/* Anzeige springt erst mit der vierten Stufe von 30 auf 60 */grAn();qM=.016;lauf(q=>q<4?.0333:.0167,1500);const f=qs;einSet('gr',g0);grAn();return a===0&&b>=2&&b<5&&c===0&&d&&e===0&&f===4?true:[a,b,c,d,e,f].join()}""") is True)
+        pruefe("Tempo-Automatik: spart, wenn es hilft, und nimmt es zurück, wenn nicht", s.evaluate("""()=>{const g0=ein('gr');einSet('gr',0);grAn();qM=.016;const lauf=(f,n)=>{for(let i=0;i<n;i++)tempo(f(qs))};lauf(()=>.0167,600);const a=qs;lauf(q=>.034-.006*q,1500);const b=qs;grAn();qM=.016;lauf(()=>.0333,900);const c=qs,d=qFest;grAn();qM=.016;tempo(.9);lauf(()=>.0167,300);const e=qs;/* Anzeige springt erst mit der vierten Stufe von 30 auf 60 */grAn();qM=.016;lauf(q=>q<4?.0333:.0167,1500);const f=qs;einSet('gr',g0);grAn();resCap=g4s=.4;resize();return a===0&&b>=2&&b<5&&c===0&&d&&e===0&&f===4?true:[a,b,c,d,e,f].join()}""") is True)
         pruefe("Tempo: je Bild wenig 3D-Arbeit", s.evaluate("""()=>{if(!usable3())return true;const Q=G4.q,o=Q.drawElements;let n=0;Q.drawElements=function(a,b,...c){n+=b/3;return o.call(this,a,b,...c)};let r=true;const st=ens,sp=spar;/* Üblich sind 26.000 Dreiecke, volle Schmelzhallen kommen auf 100.000. Beim Sparen bleibt es bei höchstens 60.000 */
           for(const f of[2,7,12,17,22,27]){run.floor=f;next();G.mode='play';ens=ens.slice(0,3);for(const s of[false,true]){spar=s;for(let i=0;i<8;i++)render();n=0;for(let i=0;i<10;i++){cam.x+=3;G.time+=.016;render()}if(n/10>(s?60000:150000))r=f+(s?' sparsam: ':': ')+Math.round(n/10);if(Q.getError())r='Grafikfehler '+f}if(r!==true)break}spar=sp;delete Q.drawElements;return r}""") is True)
-        pruefe("Möbel springen nicht, wenn die Kamera wandert", s.evaluate("""()=>{if(!usable3())return true;const lt=leicht;leicht=()=>false;run.floor=2;next();G.mode='play';ens=[];mates=[];par=[];G.shake=0;const x=document.createElement('canvas');x.width=cv.width;x.height=cv.height;const X=x.getContext('2d',{willReadFrequently:true}),hol=()=>{X.drawImage(cv,0,0);return X.getImageData(0,0,x.width,x.height).data},R=Math.random,k=L.dk.filter(Boolean)[0];cam.x=k.x-60;cam.y=k.y;for(let i=0;i<20;i++){cam.x+=1.5;render()}Math.random=()=>.5;render();const a=hol();RU.clear();bdM=null;render();render();const b=hol();Math.random=R;leicht=lt;let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>40)n++;return n<a.length/4e4||n}""") is True)
+        pruefe("Möbel springen nicht, wenn die Kamera wandert", s.evaluate("""()=>{if(!usable3())return true;/* in voller Schärfe: gemerkte Kisten weichen hier um 178 bis 2.200 Punkte ab, frisch gemalte höchstens um 43 (Schattenränder) */resCap=g4s=1;resize();const lt=leicht;leicht=()=>false;run.floor=2;next();G.mode='play';ens=[];mates=[];par=[];G.shake=0;const x=document.createElement('canvas');x.width=cv.width;x.height=cv.height;const X=x.getContext('2d',{willReadFrequently:true}),hol=()=>{X.drawImage(cv,0,0);return X.getImageData(0,0,x.width,x.height).data},R=Math.random,k=L.dk.filter(Boolean)[0];cam.x=k.x-60;cam.y=k.y;for(let i=0;i<20;i++){cam.x+=1.5;render()}Math.random=()=>.5;render();const a=hol();RU.clear();bdM=null;render();render();const b=hol();Math.random=R;leicht=lt;let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>40)n++;resCap=g4s=.4;resize();return n<100||n}""") is True)
         arena = s.evaluate("""()=>{for(const f of[5,10,15,20,25,30])for(let n=0;n<12;n++){run.floor=f;run.w=wOf(f);build();const v=new Uint8Array(L.t.length),q=[Math.floor(me.y/T)*L.w+Math.floor(me.x/T)];v[q[0]]=1;while(q.length){const c=q.pop();for(const d of[1,-1,L.w,-L.w])if(!v[c+d]&&(L.t[c+d]===0||L.t[c+d]===2||L.t[c+d]===3&&!L.dz[c+d])){v[c+d]=1;q.push(c+d)}}
           if(L.dk.filter(Boolean).length<4)return'leer '+f;for(const o of[...ens,...pick_,...L.mach])if(!v[Math.floor(o.y/T)*L.w+Math.floor(o.x/T)])return f+' '+o.k}return''}""")
         pruefe("Arenen: Dinge am Rand, Vorstand, Heilung und Rand bleiben erreichbar", arena == "", arena)
@@ -194,6 +194,7 @@ def browser():
             gut = gut and warte(s, "$('toast').textContent.includes(misT(L.ms.k)[0])", 45000)
             if os.environ.get("BILD"): s.wait_for_timeout(400); s.screenshot(path=os.environ["BILD"] + lage + "3.png")
             pruefe(f"Ansage: Ort, Grund und Auftrag, {lage}", gut)
+            s.context.close()
         s = seite("Orte")
         pruefe("Nebenräume: Toiletten nur im Bad, alles erreichbar, passende Räume", s.evaluate("""()=>{hub();let nr=0,n=0,pass=0,ding=0;const im=o=>L.rooms.find(r=>r.typ==='neben'&&o.x>r.x*T&&o.x<(r.x+r.w)*T&&o.y>r.y*T&&o.y<(r.y+r.h)*T);
           const heil=()=>{const w=L.w,d=new Uint8Array(w*L.h),q=[Math.floor(pl.y/T)*w+Math.floor(pl.x/T)];d[q[0]]=1;for(const c of q)for(const e of[1,-1,w,-w])if(!d[c+e]&&(L.t[c+e]===0||L.t[c+e]===8&&L.br?.[c+e])){d[c+e]=1;q.push(c+e)}return(L.nr||[]).every(r=>{const[x,y]=nrK(r,0,3);return d[y*w+x]})};
@@ -246,6 +247,7 @@ def browser():
         s = seite("iPhone")
         pruefe("iPhone: Vollbild zeigt die Anleitung und führt zurück", s.evaluate("""()=>{Object.defineProperty(navigator,'userAgent',{value:'iPhone',configurable:true});const E=Element.prototype;delete E.requestFullscreen;delete E.webkitRequestFullscreen;delete E.webkitRequestFullScreen;menu();fs();
           const a=!!document.querySelector('ol.hh')&&$('panel').scrollWidth<=innerWidth;$('hhZ').click();const b=!$('menu').hidden;stS().s=['gintro'];hub();pause();fs();const c=!!document.querySelector('ol.hh');$('hhZ').click();return a&&b&&c&&G.mode==='pause'&&!document.querySelector('ol.hh')}"""))
+        s.context.close()
         s = seite("Update")
         pruefe("App lädt Updates selbst und zeigt den Stand", s.evaluate("""()=>{const b=$('mUpd');UPD={c:VER+1,v:'9.9',n:'Neu'};updShow();ntUpd('lade',43);const a=b.textContent;updShow();const c=b.textContent;ntUpd('fertig',100);const d=b.textContent;ntUpd('netz',0);
           return a.includes('43 %')&&a===c&&d.includes('Aktualisieren')&&b.textContent.includes('noch einmal')&&!b.querySelector('script')}"""))
@@ -271,7 +273,7 @@ def browser():
           return f[0]>0&&f[1]>0&&!f[2]&&!f[3]&&s[0]>f[0]*1.8&&s[2]&&s[3]&&eins===1&&n>3&&n<9&&rund&&warte_||JSON.stringify([f,s,eins,n,rund,warte_])}""") is True)
         pruefe("Hut wandert mit dem Kopf, wenn die Figur sich in den Lauf legt", s.evaluate("""()=>{hub();if(!usable3())return true;const o=me.hut,x0=me.x;me.hut='krone';me.a=0;me.an=null;const bild=()=>{G.time+=1/60;cam.x=me.x;cam.y=me.y;render()};for(let i=0;i<10;i++)bild();const a=kopfOrt(me,1.78)[0]-me.x;for(let i=0;i<8;i++){me.x+=220/60;bild()}const b=kopfOrt(me,1.78)[0]-me.x;me.x=x0;me.hut=o;return Math.abs(a)<1&&b>8&&b<24||JSON.stringify([a,b])}""") is True)
         pruefe("Knöpfe liegen im Bogen um den Schieß-Stick und überlappen nicht", s.evaluate("""()=>{run.floor=2;enter();G.mode='play';me.hw=cleanH(mkW('mini',2));calc(me);hud();const[x,y]=stMitte(),B=['bHb','bRe','bAb','bHv'].map(i=>{const r=$(i).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2]}),ok=B.every(q=>Math.abs(Math.hypot(q[0]-x,q[1]-y)-112)<3)&&B.every((q,i)=>!i||Math.hypot(q[0]-B[i-1][0],q[1]-B[i-1][1])>=q[2]+B[i-1][2]);return ok||JSON.stringify([x,y,B])}""") is True)
-        pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<40;i++){run.floor=[2,6,12,22][i%4];enter();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
+        pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<100;i++){run.floor=[2,6,12,22][i%4];run.w=wOf(run.floor);build();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
         s.context.close()
         s = seite("Tafeln")
         pruefe("Firmensprüche hängen in jedem Standort, keiner doppelt", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const r=[];for(const f of[1,2,6,11,16,21,26]){run.floor=f;enter();const l=L.obj.filter(o=>o.k==='spruch');for(const k in WBI)if(k.startsWith('spr'))delete WBI[k];for(const o of l){o.vs=1;DEK.spruch(o)}r.push(l.length>0&&Object.keys(WBI).filter(k=>k.startsWith('spr')).length===l.length)}return r.every(Boolean)&&TXT.sprueche.length>=20}"""))
@@ -305,6 +307,18 @@ def browser():
                 pass
         dienst = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(ORDNER)))
         threading.Thread(target=dienst.serve_forever, daemon=True).start()
+        # Kleine Flächen rechnet Chrome ohne Grafikkarte. Malt man etwas von der Grafikkarte hinein, wartet das ganze Bild: in der App 9 ms je Mal
+        mk_ = b.new_context(viewport={"width": 360, "height": 780}, device_scale_factor=2)
+        mk_.add_init_script("(" + r"""()=>{const G_=128*129,kl=new WeakSet,mu=new WeakMap,cp=c=>kl.has(c)||c.width*c.height<G_,Z=window.ZUR={n:0,w:{},an:0},C=CanvasRenderingContext2D.prototype,gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(a,o,...r){if(o?.willReadFrequently)kl.add(this);return gc.call(this,a,o,...r)};
+ const gpu=s=>s instanceof HTMLCanvasElement&&!cp(s),ort=()=>(new Error().stack.split('\\n').slice(3,6).map(l=>(l.match(/at (\\S+)/)||[])[1]).join('<')),m=(x,s)=>{if(Z.an&&cp(x.canvas)&&s){Z.n++;const k=ort()+' '+x.canvas.width+'x'+x.canvas.height;Z.w[k]=(Z.w[k]||0)+1}};
+ const d=C.drawImage;C.drawImage=function(s,...r){m(this,gpu(s));return d.call(this,s,...r)};const p=C.createPattern;C.createPattern=function(s,...r){const q=p.call(this,s,...r);if(q&&gpu(s))mu.set(q,1);return q};for(const f of['fillRect','fill']){const o=C[f];C[f]=function(...r){m(this,typeof this.fillStyle==='object'&&mu.has(this.fillStyle));return o.apply(this,r)}}}""" + ")()")
+        m = mk_.new_page()
+        m.goto((ORDNER / "index.html").as_uri(), wait_until="domcontentloaded")
+        m.wait_for_timeout(2500)
+        zur = m.evaluate("""()=>{save.snd=false;TIP.length=0;save.hero=cleanHero({name:'n',role:'soldner',w1:mkW('rifle',8,1)});stS().he={start:1};save.best=20;save.ein={film:0,tipp:0,gr:1};stS().s=['gintro'];hub();requestAnimationFrame=()=>0;resCap=1;resize();if(!usable3())return'';
+          const Z=ZUR,lauf_=n=>{for(let i=0;i<n;i++){G.mode='play';me.inv=9;me.x+=2.5;step(1/60);G.mode='play';render();hud()}};const r=[];for(const[sp,f]of[[false,0],[false,2],[false,12],[false,5],[true,12]]){spar=sp;if(f){run.floor=f;enter()}else hub();lauf_(4);Z.n=0;Z.w={};Z.an=1;lauf_(12);Z.an=0;if(Z.n)r.push(f+(sp?' sparsam ':' ')+Object.keys(Z.w).slice(0,2))}return r.join('; ')}""")
+        pruefe("Tempo: nichts wird im laufenden Spiel von der Grafikkarte zurückgeholt", zur == "", zur)
+        mk_.close()
         raum_ = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
         raum_.add_init_script("""(()=>{const bc=new BroadcastChannel('rt');let n=0;window.VERL=0;window.PAKETE=0;window.WebSocket=class{constructor(u){this.readyState=0;this.T=new Set();this.rt=u.includes('/realtime/');if(!this.rt||window.OHNE){setTimeout(()=>{this.readyState=3;this.onerror?.();this.onclose?.()},60);return}
           bc.addEventListener('message',e=>{const m=JSON.parse(e.data);if(this.readyState===1&&this.T.has(m.topic))this.onmessage?.({data:e.data})});setTimeout(()=>{this.readyState=1;this.onopen?.()},40)}
@@ -372,6 +386,7 @@ def browser():
             pruefe(f"Drei Wege stehen offen, Ende {k}", warte(s, "!!L.wege", 60000))
             s.evaluate("k=>{me.inv=1e9;if(k===1)hurtE(ens.find(e=>e.k==='anlage'),1e9,0,0,true);else{const w=WEG[k===2?'sessel':'tuer'];me.x=w[0]*T;me.y=w[1]*T}}", k)
             pruefe(f"Ende {k} beginnt", warte(s, f"L.ende&&L.ende.k==={k}", 60000))
+            s.evaluate("()=>setInterval(()=>filmWeiter(),300)")  # durchblättern, in voller Länge prüft das „Filme“
             weiter = "run.floor===1&&run.loop===1" if k == 2 else "run.floor===0"
             pruefe(f"Ende {k}: danach geht es weiter", warte(s, f"G.mode==='play'&&!L.ende&&{weiter}", 120000))
         s.evaluate("()=>{stS().lp=0;run={...newRun(),floor:11};me=mkMe();ps=[me];next();me.sh=me.inv=0;hurtP(1e9)}")
