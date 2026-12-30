@@ -2,6 +2,10 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.3 · 30. Dezember 2026
+
+- Alle Karten sind einen Tick heller. Boden, Möbel und Gegner erkennt man überall besser, die düstere Stimmung bleibt.
+
 ## 6.2 · 30. Dezember 2026
 
 - Die Android-App sollte jetzt deutlich flüssiger laufen. Die Berechnung von Licht und Nebel hat das ganze Spiel ausgebremst.
