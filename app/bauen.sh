@@ -14,5 +14,6 @@ javac -nowarn -source 8 -target 8 -bootclasspath "$J" -d "$B/stub" stub/android/
 javac -Xlint:-options -source 8 -target 8 -bootclasspath "$B/stub:$J" -d "$B/cls" $(find src "$B/gen" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output="$B/classes.dex" "$B/cls"
 (cd "$B" && aapt add -f u.apk classes.dex >/dev/null)
+python3 spielmodus.py "$B/u.apk"
 mv "$B/u.apk" huelle.apk
 echo "Fertig: app/huelle.apk"
