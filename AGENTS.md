@@ -104,6 +104,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Die Basis ist gemeinsam: Alle bauen denselben Raum aus dem Startwert `N.bs` (`saat()`) und sehen einander (`N.kol`, Nachricht `bp`). Gerechnet wird sie trotzdem bei jedem selbst, Waffen, Läden und Schränke gehören jedem allein. Zufall in `hubBau()` und `fillObj()` darf deshalb nicht vom Spielstand abhängen.
 - **Zwei Wege ins Internet:** Erst direkt von Handy zu Handy (`link()`, Vermittlung über PeerJS). Klappt das in neun Sekunden nicht, nimmt der Gast von allein den Umweg über Supabase Realtime (`umNetz()`, `umLink()`, `umRaum()`, `umGast()`), denselben Server wie die Raumliste. Das Kontingent dort ist knapp (100 Nachrichten je Sekunde, 2 Millionen im Monat), deshalb gehen nur gebündelte Pakete hinaus (`umT()`). Wichtige Nachrichten tragen eine Nummer und werden wiederholt, bis sie bestätigt sind.
 - Bereit ist ein Gast erst, wenn er in der Basis im Aufzug steht (`c.r`, Nachricht `rdy`). Wer es nicht ist, bleibt beim Start zurück und kommt in einem späteren Abschnitt nach.
+- **Erste Hilfe:** Aufhelfen und Verbinden kann nur, wer in der Basis an der Übungspuppe den Kurs gemacht hat (`kurs()`, gespeichert als `hero.eh`, geprüft beim Gastgeber in `ersthelfer()` und `verbinden()`). Crytek420 will das so, auch alte Charaktere müssen ihn machen. Ersthelfer haben ein grünes Kreuz neben dem Namen. Weiß auf Grün, das rote Kreuz ist geschützt.
 - Bis zu zehn Spieler (`MAXS`). Neue Daten in `snapOut()` kosten den Gastgeber Upload mal neun.
 
 ## Geschichte: „Mitarbeiter des Monats“
