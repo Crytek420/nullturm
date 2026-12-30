@@ -748,9 +748,11 @@ const txMuster=(k,gr=288)=>{const i=TX[k];if(!i?.da)return null;const q=i.mu||=g
 const CPU_={willReadFrequently:true},GPUK=128*130;
 let LQ=[],LQan=false;const LKs=document.createElement('canvas'),LKx=LKs.getContext('2d',CPU_),NBs=document.createElement('canvas'),NBx=NBs.getContext('2d',CPU_);
 const rauschen=(()=>{let c=null;return()=>c||=mk(256,256,x=>{x.fillStyle='#000';x.fillRect(0,0,256,256);x.globalCompositeOperation='lighter';for(const[n,r,a]of[[26,90,.2],[60,44,.13],[150,20,.08]])for(let i=0;i<n;i++){const X=Math.random()*256,Y=Math.random()*256;for(const p of[-256,0,256])for(const q of[-256,0,256]){if(X+p<-r||X+p>256+r||Y+q<-r||Y+q>256+r)continue;const k=x.createRadialGradient(X+p,Y+q,0,X+p,Y+q,r);k.addColorStop(0,`rgba(255,255,255,${a})`);k.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=k;x.fillRect(X+p-r,Y+q-r,r*2,r*2)}}},CPU_)})();
+// Grundhelligkeit: so hell ist es dort, wo keine Lampe hinscheint. Unverändert war es Crytek420 zu dunkel. Dunkle Orte werden stärker angehoben als helle
+const heller=c=>{const z=[1,3,5].map(i=>parseInt(c.substr(i,2),16)),k=1.68-(z[0]*.3+z[1]*.6+z[2]*.1)/255*1.2;return'#'+z.map(v=>Math.min(235,Math.round(v*k+9)).toString(16).padStart(2,'0')).join('')};
 function lichtKarte(vw,vh){const lo=look(),t_=Math.max(6,Math.sqrt(W*H/16000)),w=Math.max(40,Math.round(W/t_)),h=Math.max(40,Math.round(H/t_)),x=LKx;if(LKs.width!==w||LKs.height!==h){LKs.width=NBs.width=w;LKs.height=NBs.height=h}
  const s=w/(vw*2),X=a=>(a-cam.x)*s+w/2,Y=a=>(a-cam.y)*s+h/2,gl=(a,b,r,c,q)=>{if(a<-r||b<-r||a>w+r||b>h+r)return;x.globalAlpha=Math.min(1,q);x.drawImage(glow(c),a-r,b-r,r*2,r*2)},dunkel=L.md==='dark';
- x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=dunkel?'#4a5268':lo.a_||=mix2(lo.a,'#000000',.12);x.fillRect(0,0,w,h);
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=dunkel?'#565f78':lo.a_||=heller(lo.a);x.fillRect(0,0,w,h);
  // Grobe Flecken, damit sich der Boden nie sichtbar wiederholt
  const n=rauschen(),np=n.mu||=x.createPattern(n,'repeat');x.globalCompositeOperation='multiply';x.globalAlpha=.55;np.setTransform(new DOMMatrix().translate(X(0),Y(0)).scale(s*4.3));x.fillStyle=np;x.fillRect(0,0,w,h);
  x.globalCompositeOperation='lighter';
@@ -765,7 +767,7 @@ function lichtKarte(vw,vh){const lo=look(),t_=Math.max(6,Math.sqrt(W*H/16000)),w
  // Taschenlampe: ein Kegel, der an Wänden endet
  for(const p of ps){if(p.down)continue;const a=X(p.x),b=Y(p.y);gl(a,b,(p===me?170:120)*s,'#dfe9ff',p===me?.3:.24);if(p.tn>0&&p!==me)continue;for(const[wi,le,q]of[[.5,300,.16],[.27,460,.4]]){x.beginPath();x.moveTo(a,b);const n_=p===me?11:4;for(let i=0;i<=n_;i++){const u=p.a-wi+2*wi*i/n_,d=(p===me?ray(p.x,p.y,u,le)+16:le*.8)*s;x.lineTo(a+Math.cos(u)*d,b+Math.sin(u)*d)}x.closePath();const v=x.createRadialGradient(a,b,4*s,a,b,le*s);v.addColorStop(0,lo.t);v.addColorStop(.35,lo.t+'b0');v.addColorStop(1,lo.t+'00');x.globalAlpha=q;x.fillStyle=v;x.fill()}}
  // Dunkler Bildrand
- x.globalCompositeOperation='multiply';x.globalAlpha=1;const v=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.42,w/2,h/2,Math.hypot(w,h)*.56);v.addColorStop(0,'#ffffff');v.addColorStop(1,'#56566a');x.fillStyle=v;x.fillRect(0,0,w,h);
+ x.globalCompositeOperation='multiply';x.globalAlpha=1;const v=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.42,w/2,h/2,Math.hypot(w,h)*.56);v.addColorStop(0,'#ffffff');v.addColorStop(1,'#7c7c8e');x.fillStyle=v;x.fillRect(0,0,w,h);
  // Beleuchteter Nebel: die Lichtkarte mal ziehende Schwaden
  if(!leicht()&&lo.n){const y=NBx,t=G.time*lo.n[1];y.globalCompositeOperation='source-over';y.globalAlpha=1;y.drawImage(LKs,0,0);y.globalCompositeOperation='multiply';const nq=n.mv||=y.createPattern(n,'repeat');for(const[k,dx,dy]of[[2.6,17,6],[1.5,-11,9]]){nq.setTransform(new DOMMatrix().translate(X(0)*1.12+t*dx*s*3,Y(0)*1.12+t*dy*s*3).scale(s*k));y.fillStyle=nq;y.fillRect(0,0,w,h)}}}
 function lichtAn(vw,vh){LQan=false;lichtKarte(vw,vh);LQ=[];const lo=look();g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.globalAlpha=1;g.globalCompositeOperation='multiply';g.drawImage(LKs,0,0,cv.width,cv.height);
