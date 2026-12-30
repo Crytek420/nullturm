@@ -2,6 +2,13 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.1 · 30. Dezember 2026
+
+- Die Android-App bittet jetzt um bis zu 120 Bilder pro Sekunde und widerspricht der Spiele-Drossel von Android. Bisher lief sie auf manchen Handys nur mit 30.
+- Kisten, Möbel, Gegner und Förderbänder werden wieder in jedem Bild neu gemalt. Nichts springt mehr, wenn du dich bewegst.
+- Neu im Hauptmenü unter Einstellungen: „Tempo messen“. Das Spiel prüft eine halbe Minute lang selbst, wie schnell es auf deinem Handy läuft. Das Ergebnis kannst du kopieren.
+- Die Automatik für langsame Handys gibt nicht mehr zu früh auf.
+
 ## 6.0 · 30. Dezember 2026
 
 - Ein neuer, langer Vorspann erzählt, wie alles kam: Aus einem Laden für Büroklammern wurde die einzige Firma der Welt. Dann war das Geld nichts mehr wert.
