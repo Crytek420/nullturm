@@ -116,7 +116,28 @@ public class MainActivity extends Activity implements GameServer.Host {
 
   private Updater updater; // entsteht erst beim Tippen auf Update, damit ein Fehler darin den Start nicht stoeren kann
 
+  /** Hoechste Bildrate anfordern. Ohne Bitte laufen Spiele ab Android 15 nur mit 60. Laeuft erst, wenn das Spiel danach fragt, damit ein Fehler hier den Start nicht stoeren kann */
+  private String takt = "nicht gefragt";
+  private void takt(int hz) {
+    if (Build.VERSION.SDK_INT < 23) return; Display d = getWindowManager().getDefaultDisplay(); Display.Mode jetzt = d.getMode(), gut = null;
+    for (Display.Mode m : d.getSupportedModes()) if (m.getPhysicalWidth() == jetzt.getPhysicalWidth() && m.getPhysicalHeight() == jetzt.getPhysicalHeight() && m.getRefreshRate() < hz + 1 && (gut == null || m.getRefreshRate() > gut.getRefreshRate())) gut = m;
+    if (gut != null) { WindowManager.LayoutParams p = getWindow().getAttributes(); p.preferredDisplayModeId = gut.getModeId(); getWindow().setAttributes(p); takt = Math.round(gut.getRefreshRate()) + ""; }
+    if (Build.VERSION.SDK_INT >= 35) try { View.class.getMethod("setRequestedFrameRate", float.class).invoke(web, (float) hz); Window.class.getMethod("setFrameRatePowerSavingsBalanced", boolean.class).invoke(getWindow(), false); } catch (Throwable e) { takt += ", Wunsch fehlt"; }
+  }
+  /** Was das Handy ueber Bildrate und Bremsen verraet, fuer die Seite "Tempo messen" */
+  private String geraet() {
+    JSONObject o = new JSONObject(); StringBuilder s = new StringBuilder();
+    try { Display d = getWindowManager().getDefaultDisplay(); o.put("hz", Math.round(d.getRefreshRate())); TreeSet<Integer> r = new TreeSet<Integer>(); for (Display.Mode m : d.getSupportedModes()) r.add(Math.round(m.getRefreshRate())); for (int i : r) s.append(s.length() > 0 ? "/" : "").append(i); o.put("kann", s.toString()); o.put("bestellt", takt); } catch (Throwable e) { }
+    try { o.put("sparen", ((PowerManager) getSystemService(POWER_SERVICE)).isPowerSaveMode()); } catch (Throwable e) { }
+    if (Build.VERSION.SDK_INT >= 29) try { o.put("hitze", PowerManager.class.getMethod("getCurrentThermalStatus").invoke(getSystemService(POWER_SERVICE))); } catch (Throwable e) { }
+    if (Build.VERSION.SDK_INT >= 31) try { Object g = getSystemService("game"); o.put("modus", g.getClass().getMethod("getGameMode").invoke(g)); } catch (Throwable e) { }
+    if (Build.VERSION.SDK_INT >= 26) try { o.put("web", ((android.content.pm.PackageInfo) WebView.class.getMethod("getCurrentWebViewPackage").invoke(null)).versionName); } catch (Throwable e) { }
+    return o.toString();
+  }
+
   class Bridge {
+    @JavascriptInterface public void takt(final int hz) { ui.post(new Runnable() { public void run() { try { MainActivity.this.takt(hz); } catch (Throwable e) { } } }); }
+    @JavascriptInterface public String geraet() { try { return MainActivity.this.geraet(); } catch (Throwable e) { return "{}"; } }
     /** Neue Version laden und das Installationsfenster oeffnen. Den Stand meldet ntUpd(was, prozent) */
     @JavascriptInterface public void update(String version, int nummer) { try { if (updater == null) updater = new Updater(MainActivity.this, new Updater.Sag() { public void stand(String was, int prozent) { js("window.ntUpd&&ntUpd('" + was + "'," + prozent + ")"); } }); updater.los(version, nummer); } catch (Throwable e) { js("window.ntUpd&&ntUpd('zu',0)"); } }
     /** "aus" (NFC abgeschaltet), "fehlt" oder "ok" */
