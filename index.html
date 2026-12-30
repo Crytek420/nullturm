@@ -339,6 +339,7 @@ h1{font-size:clamp(46px,14.5vw,80px);text-transform:uppercase;letter-spacing:.01
     "offshore": ["STEUERFREI STERBEN", "DAS WASSER STEIGT", "WEM GEHÖRT DAS?", "HIER LIEGT DEIN LAND"],
     "orbital": ["KEIN WEG ZURÜCK", "SIE BRAUCHT UNS NICHT", "LUFT KOSTET EXTRA", "UNTEN IST ES DUNKEL"]
   },
+  "onkel": "Hier könnte die Werbung deines Onkels stehen",
   "sprueche": [
     ["familie", "Wir sind eine Familie.", "Familie kündigt man nicht. Sie schon."],
     ["berg", "Der Weg ist das Ziel.", "Der Parkplatz ist nur für die Leitung."],
@@ -2072,7 +2073,7 @@ Object.assign(OA,{kasten:oArt((x,B,C,L_)=>{B(-15,-18,30,24,'#46506e','#c58bff',2
 });
 // ---------- Wandbilder und Aufbauten: hier steckt die Geschichte ----------
 // deko: nur ansehen. hoch: steht im Weg. Gezeichnet wird mit DEK, HERTAs Bildschirme leuchten auch im Dunkeln
-OB.tro={n:'',v:'',c:'#ffffff',deko:1,flat:1};OB.kasten={n:'Sicherungskasten',v:'Kurzschließen',c:'#c58bff'};for(const k of['bmonat','spruch','bplakat','herta','live','klonnr','bilanz','ahne','kellertuer','pappe','stecker','leiche'])OB[k]={n:'',v:'',c:'#ffffff',deko:1,flat:k!=='pappe'};
+OB.tro={n:'',v:'',c:'#ffffff',deko:1,flat:1};OB.kasten={n:'Sicherungskasten',v:'Kurzschließen',c:'#c58bff'};for(const k of['bmonat','spruch','bplakat','herta','live','klonnr','bilanz','ahne','kellertuer','pappe','stecker','leiche','onkel'])OB[k]={n:'',v:'',c:'#ffffff',deko:1,flat:k!=='pappe'};
 const FT2=(x,t,z,c,X,Y)=>{x.font=`700 ${z}px sans-serif`;x.textAlign='center';x.fillStyle=c;x.fillText(t,X,Y)};
 const hZ=(o,n)=>Math.floor(hsh(Math.floor(o.x/T)*3+7,Math.floor(o.y/T)*5+11)*n),WBI={},wbi=(k,w,h,f)=>WBI[k]||=mk(w*3,h*3,x=>{x.scale(3,3);x.lineJoin=x.lineCap='round';f(x)});
 // Gesicht des Spielers, einmal gerechnet und gemerkt
@@ -2099,6 +2100,11 @@ const DEK={
   const satz=(s,z,w,h,f)=>{let Z;for(;;z-=.5){x.font=f(z);Z=[''];for(const q of s.split(' ')){const t=(Z.at(-1)+' '+q).trim();if(x.measureText(t).width>w&&Z.at(-1))Z.push(q);else Z[Z.length-1]=t}if(z<=6.5||Z.length*z*1.12<=h&&Z.every(q=>x.measureText(q).width<=w))return[Z,z]}},fa=z=>`800 ${z}px "Chakra Petch",system-ui,sans-serif`,fb=z=>`600 ${z}px "Chakra Petch",system-ui,sans-serif`,[Z1,a]=satz(t1,14.5,91,31,fa),[Z2,c]=satz(t2,10.5,91,21,fb),H_=Z1.length*a*1.12+Z2.length*c*1.12+3;x.textAlign='left';x.textBaseline='top';let y=32.5-H_/2;x.font=fa(a);x.fillStyle=F[1];for(const q of Z1){x.fillText(q,54,y);y+=a*1.12}y+=3;x.font=fb(c);x.fillStyle=F[2];for(const q of Z2){x.fillText(q,54,y);y+=c*1.12}x.textBaseline='alphabetic'});wand_(o,im,150,64,3)},
  // Ein Plakat pro Standort
  bplakat(o){const n=soN(),c=WORLD[SOK[n]].th[0],im=wbi('p'+n,128,56,x=>{x.fillStyle='#0a0d16';rr(x,0,0,128,56,4);x.fill();const q=x.createLinearGradient(0,0,128,56);q.addColorStop(0,shade(c.w,.1));q.addColorStop(1,shade(c.e,-.62));x.fillStyle=q;rr(x,3,3,122,50,3);x.fill();x.strokeStyle=c.e;x.lineWidth=1.6;rr(x,3,3,122,50,3);x.stroke();const W_=SO[n].plakat.split(' ');let z=13,Z=[];const fit=()=>{x.font=`700 ${z}px "Chakra Petch",system-ui,sans-serif`;Z=[''];for(const w of W_){const t=(Z.at(-1)+' '+w).trim();if(x.measureText(t).width>112&&Z.at(-1))Z.push(w);else Z[Z.length-1]=t}return Z.length*z*1.18<44&&Z.every(l=>x.measureText(l).width<=114)};while(!fit()&&z>7)z-=.5;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';Z.forEach((l,i)=>x.fillText(l,64,28.5+(i-(Z.length-1)/2)*z*1.18));x.textBaseline='alphabetic'});wand_(o,im,128,56,3,c.e)},
+ // Das einzige Plakat je Abschnitt: eine freie Werbefläche
+ onkel(o){if(L.heAlle)return heBild(o,1.5);const n=soN(),im=wbi('onk'+n,150,72,x=>{x.fillStyle='#1c1a18';rr(x,0,0,150,72,3);x.fill();const q=x.createLinearGradient(0,0,0,72);q.addColorStop(0,'#f6d23c');q.addColorStop(1,'#d9a51e');x.fillStyle=q;x.fillRect(3,3,144,66);x.strokeStyle='#1c1a18';x.lineWidth=1.6;x.setLineDash([7,4]);x.strokeRect(7.5,7.5,135,57);x.setLineDash([]);const W_=TXT.onkel.split(' ');let z=19,Z=[];const fit=()=>{x.font=`800 ${z}px "Chakra Petch",system-ui,sans-serif`;Z=[''];for(const w of W_){const t=(Z.at(-1)+' '+w).trim();if(x.measureText(t).width>126&&Z.at(-1))Z.push(w);else Z[Z.length-1]=t}return Z.length*z*1.08<54&&Z.every(l=>x.measureText(l).width<=126)};while(!fit()&&z>7)z-=.5;x.fillStyle='#1c1a18';x.textAlign='center';x.textBaseline='middle';Z.forEach((l,i)=>x.fillText(l,75,36.8+(i-(Z.length-1)/2)*z*1.08));x.textBaseline='alphabetic';schaden(x,150,72,Math.min(n,2),n*5+3)});
+  // Hängt gerade auf der Wand statt in der Flucht, sonst ist die Schrift gestaucht. Ohne passende Wand liegt es schief (o.a) auf dem Boden
+  const w=138,h=66;if(o.a){g.save();g.translate(o.x,o.y);g.rotate(o.a);g.fillStyle='#0007';g.fillRect(-w/2+3,-h/2+4,w,h);g.globalAlpha=.86;g.drawImage(im,-w/2,-h/2,w,h);g.restore();return}
+  const s=G.mode==='film'?1:L.md==='dark'&&dist(o,me)>215?.04:o.y>cam.y+190||see(me,{x:o.x,y:o.y})?1:.2;o.vs=(o.vs??s)+(s-(o.vs??s))*.2;HP.push(()=>{const X=cam.x+(o.x-cam.x)*1.05-w/2,Y=cam.y+(o.y-27-cam.y)*1.05-h-3;g.globalAlpha=.5*o.vs;g.fillStyle='#000';g.fillRect(X+4,Y+6,w,h);g.globalAlpha=o.vs;g.drawImage(im,X,Y,w,h);g.strokeStyle='#15161a';g.lineWidth=3;for(const q of[.25,.75]){g.beginPath();g.moveTo(X+w*q,Y);g.lineTo(X+w*q,Y-7);g.lineTo(X+w*q,Y+1);g.stroke();g.fillStyle='#fff3c4';g.fillRect(X+w*q-9,Y-1,18,3)}add_(()=>{for(const q of[.25,.75])drawGlow(X+w*q,Y+8,44,'#ffe9a0',.34*o.vs)});g.globalAlpha=1})},
  // HERTA lächelt. Anfangs klein, später groß, ab dem vierten Standort schaut sie hin
  herta(o){heBild(o)},
  // Neonstadt: der Amoklauf als Livekampagne
@@ -2136,16 +2142,19 @@ function spruchBild(x,b,F){const C=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc
  if(b==='rakete'){x.rotate(.6);P('#ff8a2e',[-4.6,14],[0,28],[4.6,14]);P(g_,[-2.4,14],[0,21],[2.4,14]);P('#c8382e',[-6,4],[-13,17],[-5,14]);P('#c8382e',[6,4],[13,17],[5,14]);x.fillStyle='#eef2f8';x.beginPath();x.ellipse(0,-3,7,19,0,0,TAU);x.fill();C(0,-7,3.4,'#3a7ab8')}
  if(b==='smiley')smiley(x,0,0,17,{a:1.2})}
 const haeng=(k,n,b,ab)=>{for(let i=0;i<n;i++){const o=wandPlatz(b,ab)||wandPlatz(b,ab,120,1)||wandPlatz(b,ab*.72);if(!o)return;bar=bar.filter(q=>Math.hypot(q.x-o.x,q.y-o.y)>78);L.obj.push({k,...o})}};
-// Jeder Standort zeigt seinen Teil der Geschichte
-function schmuck(){const f=run.floor,s=soI(f),i=absch(f),B=istBoss(f);if(B){if(s===5){for(let k=0;k<12;k++){const a=k/12*TAU+.13;L.obj.push({k:k%2?'ahne':'herta',x:16.5*T+Math.cos(a)*15.4*T,y:13.5*T+Math.sin(a)*14.6*T,a:0,u:0})}return}
+// Je Abschnitt hängt genau ein Plakat (onkel). Crytek420 wollte die vielen anderen weg: Sie sind nur auskommentiert,
+// gezeichnet werden sie weiter in DEK. Bildschirme mit HERTA hängen nur noch dort, wo eine Szene sie braucht
+function onkelHin(){const C=[],w=(x,y)=>at(x,y)===1;for(const tief of[2,1]){for(let y=tief;y<L.h-1;y++)for(let x=2;x<L.w-2;x++){let ok=true;for(let a=-1;a<2&&ok;a++){for(let b=1;b<=tief;b++)if(!w(x+a,y-b))ok=false;if(at(x+a,y)!==0||L.br?.[y*L.w+x+a])ok=false}if(ok)C.push({x:(x+.5)*T,y:y*T+27})}if(C.length)break}
+ const frei=(o,d)=>dist(L.exit,o)>120&&dist(pl,o)>90&&!L.mach.some(m=>dist(m,o)<130)&&!L.obj.some(q=>dist(q,o)<d);C.sort(()=>Math.random()-.5);const o=C.find(q=>frei(q,110))||C.find(q=>frei(q,60));if(o)return void L.obj.push({k:'onkel',...o,a:0,u:0});let b=null;for(let i=0;i<200;i++){b=spot(pick(L.rooms));if(frei(b,100)&&dist(b,pl)>150&&!(L.dk||[]).some(o=>Math.hypot((o.i+.5)*T-b.x,(o.j+.5)*T-b.y)<(i<140?125:85)))break}L.obj.push({k:'onkel',x:b.x,y:b.y,a:rnd(.08,.24)*(Math.random()<.5?-1:1),u:0})}
+function schmuck(){onkelHin();const f=run.floor,s=soI(f),i=absch(f),B=istBoss(f);if(B){if(s===5){for(let k=0;k<12;k++){const a=k/12*TAU+.13;/* k%2?'ahne':'herta' */if(k%2)continue;L.obj.push({k:'herta',x:16.5*T+Math.cos(a)*15.4*T,y:13.5*T+Math.sin(a)*14.6*T,a:0,u:0})}return}
   if(s===3){for(const y of[2,3,4,5]){if(at(16,y)===0&&at(15,y)===0&&at(17,y)===0){L.obj.push({k:'herta',x:16.5*T,y:y*T+10,a:0,u:0},{k:'stecker',x:16.5*T,y:y*T+62,a:0,u:0});break}}}
-  if(s===4)haeng('bilanz',2,1,220);if(s!==3)haeng('herta',1+(s>1?1:0),1,170);haeng('bmonat',1,1,130);haeng('spruch',2,1,130);return}
+  /* if(s===4)haeng('bilanz',2,1,220);if(s!==3)haeng('herta',1+(s>1?1:0),1,170);haeng('bmonat',1,1,130);haeng('spruch',2,1,130); */return}
  if(s===0&&i===0){const o=wandPlatz(1,150,260)||wandPlatz(1,60,60);if(o)L.obj.push({k:'kellertuer',...o})}
- // Sprüche zuerst, sonst nehmen die anderen Bilder alle Wände weg
+ /* Sprüche zuerst, sonst nehmen die anderen Bilder alle Wände weg
  haeng('spruch',2,1,130);
  if(s===1){haeng('live',5,1,170);for(const o of L.obj.filter(o=>o.k==='live'))for(const[a,b]of[[-34,74],[2,92],[36,72]].slice(0,ri(1,3))){const q={x:o.x+a,y:o.y+b};if(at(Math.floor(q.x/T),Math.floor(q.y/T))===0&&!L.mach.some(m=>dist(m,q)<90)&&dist(q,pl)>90&&dist(q,L.exit)>80&&!L.obj.some(z=>dist(z,q)<30))L.obj.push({k:'pappe',...q,a:-Math.PI/2+rnd(-.2,.2),u:0})}}
  if(s===3)haeng('klonnr',5,1,150);if(s===4)haeng('bilanz',4,1,170);if(s===5)haeng('ahne',5,1,140);
- haeng('bplakat',1,1,130);haeng('herta',[1,1,2,2,3,4][s],1,190);haeng('bmonat',s===0?2:1,1,130);haeng('spruch',s===0?3:2,1,130);
+ haeng('bplakat',1,1,130);haeng('herta',[1,1,2,2,3,4][s],1,190);haeng('bmonat',s===0?2:1,1,130);haeng('spruch',s===0?3:2,1,130); */
  if(stS().nr>1)for(let k=0;k<Math.min(3,stS().nr-1);k++)if(Math.random()<.5){const q=spot(pick(L.rooms));if(dist(q,pl)>150&&dist(q,L.exit)>100&&!L.mach.some(m=>dist(m,q)<110)&&!L.obj.some(o=>dist(o,q)<70))L.obj.push({k:'leiche',...q,a:0,u:0})}
  if(BDA[run.w])bdLegen(s===2?3:1,s===2?[9,34]:[8,26])}
 // ---------- Förderstraßen: laufen von Wand zu Wand um die Ecken und tragen alles mit, was darauf steht ----------
@@ -2559,7 +2568,7 @@ const setNet=v=>{if(N.net===v)return;N.net=v;if(N.view==='inv'&&N.tab==='netz')i
 async function teilen(){const u=olink(),t=u?'Komm in meinen Nullturm-Raum: ':'Komm in meinen Nullturm-Raum. Raumcode: ',x=u?u+'#'+N.code:N.code;if(APP&&NT.share)return NT.share(t+x);try{if(navigator.share)return await navigator.share(u?{text:t,url:x}:{text:t+x})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+x);toast('Kopiert','Füg die Einladung in eine Nachricht ein',2000,1)}catch(e){toast('Raumcode '+N.code,'',2500,1)}}
 // ---------- Konto: Anmeldung über GitHub oder Google, Spielstand in der Cloud, offene Lobbys ----------
 // Der Schlüssel ist öffentlich gedacht; was erlaubt ist, regelt die Datenbank selbst
-let SB='https://kndneyjmdrcikztvfpqr.supabase.co';const SBK='sb_publishable_CbKn_i9ZJW04vXKKyJ4VBg_eqVxJMse',PRV={github:'GitHub',google:'Google'},PROT=32;
+let SB='https://kndneyjmdrcikztvfpqr.supabase.co';const SBK='sb_publishable_CbKn_i9ZJW04vXKKyJ4VBg_eqVxJMse',PRV={github:'GitHub',google:'Google'},PROT=33;
 let KO={};try{KO=JSON.parse(localStorage.getItem('nullturm-konto'))||{}}catch(e){}
 const koS=()=>{try{localStorage.setItem('nullturm-konto',JSON.stringify(KO))}catch(e){}},koIn=()=>!!KO.r,b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function auth_(p,body){const r=await fetch(SB+'/auth/v1/'+p,{method:'POST',headers:{apikey:SBK,'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const e=Error('auth '+r.status);e.st=r.status;throw e}return r.json()}
