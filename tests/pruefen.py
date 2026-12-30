@@ -276,7 +276,7 @@ def browser():
         pruefe("Waffenshop kommt auch in den Abschnitten vor", s.evaluate("()=>{start();let w=0,a=0;for(let i=0;i<100;i++){run.floor=[2,6,12,22][i%4];run.w=wOf(run.floor);build();w+=L.mach.some(m=>m.k==='waf');a+=L.mach.some(m=>m.k==='auto')}return w>=4&&a>=4}"))
         s.context.close()
         s = seite("Tafeln")
-        pruefe("Firmensprüche hängen in jedem Standort, keiner doppelt", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const r=[];for(const f of[1,2,6,11,16,21,26]){run.floor=f;enter();const l=L.obj.filter(o=>o.k==='spruch');for(const k in WBI)if(k.startsWith('spr'))delete WBI[k];for(const o of l){o.vs=1;DEK.spruch(o)}r.push(l.length>0&&Object.keys(WBI).filter(k=>k.startsWith('spr')).length===l.length)}return r.every(Boolean)&&TXT.sprueche.length>=20}"""))
+        pruefe("Je Abschnitt genau ein Plakat, die alten sind weg", s.evaluate("""()=>{stS().s=['gintro'];hub();start();const alt=['spruch','bmonat','bplakat','live','klonnr','bilanz','ahne','pappe'],r=[];for(const f of[1,2,3,5,6,10,11,16,20,21,25,26,30]){run.floor=f;enter();r.push(L.obj.filter(o=>o.k==='onkel').length===1&&!L.obj.some(o=>alt.includes(o.k)));for(const o of L.obj)if(o.k==='onkel'){o.vs=1;DEK.onkel(o)}}return r.every(Boolean)&&/Onkels/.test(TXT.onkel)}"""))
         s.context.close()
         s = seite("Spielzeit")
         pruefe("Spielzeit zählt nur beim Spielen und geht nicht verloren", s.evaluate("""()=>{const alt=frame;frame=()=>{};save.zeit=0;menu();for(let i=0;i<50;i++)zeitZu(.1);const a=zeitS(save)===0;stS().s=['gintro'];hub();for(let i=0;i<105;i++)zeitZu(.1);zeitZu(500);const b=zeitS(save)===10;
