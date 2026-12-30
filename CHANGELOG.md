@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.2 · 30. Dezember 2026
+
+- Die Android-App sollte jetzt deutlich flüssiger laufen. Die Berechnung von Licht und Nebel hat das ganze Spiel ausgebremst.
+- „Tempo messen“ zeigt zusätzlich, ob dein Handy genau an dieser Stelle hängt.
+
 ## 6.1 · 30. Dezember 2026
 
 - Die Android-App bittet jetzt um bis zu 120 Bilder pro Sekunde und widerspricht der Spiele-Drossel von Android. Bisher lief sie auf manchen Handys nur mit 30.
