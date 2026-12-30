@@ -2,6 +2,13 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.5 · 30. Dezember 2026
+
+- Die vielen Plakate an den Wänden sind weg. Dafür hängt in jedem Level genau ein kleines Neonschild: „Hier könnte die Werbung deines Onkels stehen“.
+- Neu in der Basis: der Erste-Hilfe-Kurs an der Übungspuppe. Er dauert etwa eine halbe Minute.
+- Zu mehreren kann nur noch aufhelfen, wer den Kurs gemacht hat. Ohne Kurs bleibt der andere liegen.
+- Ersthelfer können auch verbinden: still neben einem Verletzten stehen, das bringt ein Viertel seiner Leben zurück. Sie haben ein grünes Kreuz neben dem Namen.
+
 ## 6.4 · 30. Dezember 2026
 
 - Alle Menüs sind neu: Neonröhren statt Blech. Überschriften leuchten wie echte Schilder, was an ist, leuchtet, was aus ist, ist dunkles Glas.
