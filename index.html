@@ -236,8 +236,9 @@ input{border-radius:12px;background:#0b0d14;border:1.5px solid #75849a80}input:f
 #panel.tp .in{border-radius:18px;border:2px solid #fff0d6;background:#0d0e15f5;box-shadow:0 0 0 1.5px var(--bs),0 0 22px #ffa52666,inset 0 0 0 1.5px #ffb34099,inset 0 0 20px #ffa52622}
 #panel .mz.drin{border-radius:14px;border:1px solid color-mix(in srgb,var(--n,var(--tk)) 45%,#1a1e28)}
 #panel details{border-radius:14px;border:1px solid #2c303b;background:#0b0d14}#panel textarea{border-radius:12px}
+#panel .wahlf{border:1px solid color-mix(in srgb,var(--n,var(--tk)) 40%,#1a1e28);border-radius:16px}
 #skip{border-radius:14px}#skip::before{display:none}
-@media(orientation:landscape) and (max-height:520px){h1{font-size:46px}h1 .nt{margin-bottom:.1em}#menu{background:linear-gradient(90deg,#0000 34%,#07080dcc 66%,#07080df0)}}
+@media(orientation:landscape) and (max-height:520px){h1{font-size:46px}h1 .nt{margin-bottom:.1em}#panel .wahlf{padding:6px 9px;margin-top:3px}#panel .wahlf .go{min-height:41px;padding-block:6px;font-size:17px;margin-top:3px}#panel .wahlf .mz{margin-bottom:4px}#menu{background:linear-gradient(90deg,#0000 34%,#07080dcc 66%,#07080df0)}}
 </style>
 
 <div class="scr" id="menu"><div class="in">
@@ -4336,7 +4337,7 @@ const neonW=(w,wk=-1)=>{let x=0,a='',b='';for(const[i,z]of[...w.toUpperCase().re
 function neonT(e,wk){const t=e.textContent.trim();if(!t||e.querySelector('svg,canvas,input,button'))return;const W_=t.split(/\s+/).map(w=>neonW(w,wk));if(W_.some(w=>!w))return;e.innerHTML=`<span class="nv">${esc_(t)}</span>${W_.join(' ')}`}
 // Schildfarbe: Jede Station hat ihre eigene, sonst Türkis. Sie färbt auch die Wand dahinter
 let neonA='';
-function neonAn(neu){const h=pin.querySelector('h2,.kz>strong'),t=h?.textContent||'';if(h){const f=[h.firstElementChild,h].find(x=>x?.style.color)?.style.color||pin.querySelector('.mh>svg')?.style.color||'';panel.style.setProperty('--n',f||'var(--tk)');panel.style.setProperty('--k',f?`color-mix(in srgb,${f} 14%,#fff)`:'#e2fffb');for(const q of pin.querySelectorAll('h2,.kz>strong')){if(q.style.color)q.style.color='';if(q.tagName!=='H2')q.classList.add('nh');neonT(q)}}panel.classList.toggle('zu',neu||t!==neonA);neonA=t}
+function neonAn(neu){const h=pin.querySelector('h2,.kz>strong'),t=h?.textContent||'';if(h){const f=[h.firstElementChild,h].find(x=>x?.style.color)?.style.color||pin.querySelector('.mh>svg')?.style.color||'';panel.style.setProperty('--n',f||'var(--tk)');panel.style.setProperty('--k',f?`color-mix(in srgb,${f} 14%,#fff)`:'#e2fffb');for(const q of pin.querySelectorAll('h2,.kz>strong')){if(q.style.color)q.style.color='';if(q.tagName!=='H2')q.classList.add('nh');neonT(q)}}else for(const q of['--n','--k'])panel.style.removeProperty(q);panel.classList.toggle('zu',neu||t!==neonA);neonA=t}
 const show=h=>{const neu=panel.hidden;panel.classList.remove('tp');pin.innerHTML=h;neonAn(neu);const v=$('vp'),c=pin.querySelector('.crs');pin.className='in'+(v?' mitbild':c?' mitbild mitcr':'');const b=[...pin.querySelectorAll(FUSS)];if(b.length){const f=document.createElement('div');f.className='fuss';f.append(...b);pin.append(f);fuss()}panel.hidden=false;panel.scrollTop=0},zeig=()=>pin.querySelector('.opt')?.scrollIntoView({block:'nearest'});QUER.addEventListener?.('change',fuss);
 const svg=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,fmt=n=>Math.floor(n).toLocaleString('de-DE');
 function menu(){if(run&&me){if(!alsGast())bergen();syncHero();store()}if(alsHost()&&run&&run.earn)bank();if(imRaum())leave();G.mode='menu';KF=null;$('skip').hidden=true;$('hud').hidden=true;panel.hidden=true;$('menu').hidden=false;$('toast').style.opacity=0;const r=save.run;$('mCont').hidden=!r;$('mNew').className=r?'':'go';$('mNew').textContent=save.hero?'In die Basis':'Charakter erstellen';if(r)$('mCont').textContent=`Weiter: ${wName_(r.floor)}`;const H=save.hero;$('best').textContent=H?`${H.name}, Stufe ${lvOf(H.xp)} · ${persT()}${zeitT(zeitS(save))?'\n'+zeitT(zeitS(save))+' gespielt':''}`:''}
