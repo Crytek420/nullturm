@@ -2,6 +2,11 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.4 · 30. Dezember 2026
+
+- Alle Menüs sind neu: Neonröhren statt Blech. Überschriften leuchten wie echte Schilder, was an ist, leuchtet, was aus ist, ist dunkles Glas.
+- Jede Station in der Basis hat ihre eigene Schildfarbe.
+
 ## 6.3 · 30. Dezember 2026
 
 - Alle Karten sind einen Tick heller. Boden, Möbel und Gegner erkennt man überall besser, die düstere Stimmung bleibt.
