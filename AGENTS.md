@@ -147,6 +147,7 @@ So will Crytek420 das Spiel haben:
 - Fühlbar: Treffer, Heilung und Beute sieht man an der Figur, nicht nur in einer Ecke.
 - Ausrüsten geht nur an Stationen, nicht im Pausemenü.
 - Möbel und Schränke bekommen keine Gesichter.
+- Nichts läuft oder kriecht herum, was keine Wirkung hat. Die Putzroboter am Boden mussten deshalb weg.
 - Karten sind zufällig, sollen aber wie echte Orte wirken: Jedes Ding steht dort, wo es hingehört. Eine Toilette gibt es nur im Bad.
 - Kurze, einfache Sätze im Spiel, keine Fachwörter.
 - Die Währung heißt **Schmeckes**.
