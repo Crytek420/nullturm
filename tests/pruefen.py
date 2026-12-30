@@ -228,6 +228,13 @@ def browser():
           const s=b.st.find(s=>s.k==='presse');bz=[];s.w=0;const e=addE('guard',s.x,s.y);me.inv=0;me.sh=0;me.hp=100;for(let i=0;i<70;i++){me.x=e.x=s.x;me.y=e.y=s.y;me.inv=0;use(me);stepZ(1/60,1);stepBd(1/60,1)}G.mode='pause';return weg>15&&weg<30&&me.hp<100&&e.hp<e.max}"""))
         pruefe("Straßen vom Gastgeber werden geprüft", s.evaluate("""()=>{run.floor=10;next();G.mode='pause';const a=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin(JSON.parse(JSON.stringify(L.bd.map(b=>b.e))));const b=L.bd.map(b=>b.e.join()+b.st.map(s=>s.k+s.i));bdEin([[1,2,3],'x',[1,1,5,5],[NaN,1e9,2,2]]);return a.join()===b.join()&&a.length>0&&!L.bd.length}"""))
         s.context.close()
+        s = seite("Erste Hilfe")
+        pruefe("Ohne Erste-Hilfe-Kurs kein Aufhelfen und kein Verbinden, mit Kurs beides", s.evaluate("""()=>{stS().s=['gintro'];hub();start();run.floor=2;enter();G.mode='pause';ens=[];const q=mkP(1,'soldner',save.up,{},cleanHero({name:'Kai',w1:mkW('rifle',3,1)}));calc(q);fresh(q);ps.push(q);
+ const lauf=n=>{for(let i=0;i<n;i++){G.time+=1/60;q.x=me.x+30;q.y=me.y;me.mv=0;use(q);stepP(q,1/60)}use(me)},um=e=>{me.eh=e;q.eh=0;q.down=true;q.hp=0;q.rv=0;txt=[];lauf(240);return[q.down,txt.some(t=>/Kurs fehlt/.test(t.s))]};
+ const ohne=um(0),mit=um(1);const ver=e=>{me.eh=e;me.vz=0;q.down=false;q.calm=0;q.hp=q.st.hp*.4;const a=q.hp;lauf(120);const h=(q.hp-a)/q.st.hp;lauf(120);return[h,(q.hp-a)/q.st.hp]},v0=ver(0),v1=ver(1);
+ const alt=cleanHero({name:'Alt'}).eh,neu=cleanHero(JSON.parse(JSON.stringify({...save.hero,eh:1}))).eh,netz=heldNeu({},heldOut(me)).eh;ps.pop();return ohne[0]&&ohne[1]&&!mit[0]&&v0[1]===0&&Math.abs(v1[0]-.25)<.02&&v1[1]===v1[0]&&alt===0&&neu===1&&netz===1}"""))
+        pruefe("Erste-Hilfe-Kurs: Reihenfolge, Takt, bestanden und gespeichert", s.evaluate("""()=>{me.eh=0;hub();me.eh=0;const m=L.mach.find(m=>m.k==='puppe');use(me);openMach(me,m);const t=i=>pin.querySelector(`[data-ku="${i}"]`).click();t(2);const f=KU.i===0;t(0);t(1);t(2);const n=()=>{KU.l=performance.now()-545;kursD()};KU.l=performance.now()-100;kursD();const z=KU.n===0;for(let i=0;i<KUZ;i++)n();const r=f&&z&&me.eh===1&&save.hero.eh===1&&cleanSave(JSON.parse(JSON.stringify(save))).hero.eh===1;machDo(me,'close');return r&&panel.hidden}"""))
+        s.context.close()
         s = seite("Schrank")
         s.evaluate("()=>{save.stash=[mkW('tesla',9,2),mkW('rifle',3,0)];hub();const m=L.mach.find(m=>m.k==='arm');use(me);openMach(me,m)}")
         pruefe("Waffenschrank: Zerlegen fragt einmal nach und zerlegt dann", s.evaluate("""()=>{const k=q=>{const b=pin.querySelector(q);b?.click();return b},n=save.cr;k('.fach [data-l=pv]');k('[data-l=del]');
