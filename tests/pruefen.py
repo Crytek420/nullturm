@@ -183,6 +183,9 @@ def browser():
           return b>a*1.15&&c>b*1.05&&h&&me.ac===0&&v>n+.12&&v<n+.45&&me.a===0}"""))
         s.context.close()
         s = seite("Nummer")
+        pruefe("Konto löschen: fragt nach, löscht einmal, meldet nur bei Erfolg ab", s.evaluate("""async()=>{const alt=api,K=KO,F=[],ok=(n,b)=>b||F.push(n),w=()=>new Promise(r=>setTimeout(r,30));let z=[],kaputt=1;api=async(p,o)=>{if(p==='rpc/konto_loeschen'){z.push(o.m);if(kaputt)throw Error('x')}return p==='rpc/meine_nummer'?3:null};KO={r:'x',u:'u1',a:'a',p:3,n:'Kai',x:Date.now()+9e9};
+          await konto();$('koD').click();await w();ok('Erst nachfragen',!z.length&&koIn());$('koD').click();await w();ok('Fehler lässt angemeldet',z.length===1&&koIn()&&/nichts gelöscht/.test($('koM').textContent));kaputt=0;$('koD').click();$('koD').click();$('koD').click();await w();ok('Genau einmal '+z.length,z.length===2);ok('Abgemeldet',!koIn()&&!KO.p);api=alt;KO=K;koS();menu();return F}""") == [])
+        pruefe("Datenschutz: von Einstellungen und Konto erreichbar und wieder zurück", s.evaluate("""async()=>{const F=[],ok=(n,b)=>b||F.push(n),T_=()=>pin.textContent;menu();einstell();$('eDs').click();ok('Seite',DSG.every(([h,t])=>T_().includes(t))&&panel.scrollWidth<=panel.clientWidth);$('dsZ').click();ok('Einstellungen',!!$('eZ'));await konto();$('koDs').click();ok('Aus dem Konto',!!$('dsZ'));$('dsZ').click();await new Promise(r=>setTimeout(r,30));ok('Zurück im Konto',!!$('koDs'));menu();return F}""") == [])
         pruefe("Personalnummer kommt vom Konto, Tode zählen als Klon", s.evaluate("""async()=>{const alt=api,z=[];stS().nr=1;KO={};z.push(persT());api=async p=>p==='rpc/meine_nummer'?12:null;KO={r:'x',u:'u1',a:'a',x:Date.now()+9e9};await koNr();z.push(persT());stS().nr=3;z.push(persT());KO={};z.push(persT());api=alt;
           return z.join('|')==='Aushilfe|Nr. 0012|Nr. 0012 · Klon 3|Aushilfe · Klon 3'}"""))
         s.context.close()

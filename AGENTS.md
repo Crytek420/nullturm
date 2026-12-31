@@ -123,6 +123,7 @@ grep -n "function floorDone" index.html | cut -c1-600
 - Bilder für Geräte ohne WebGL mitdenken: `usable3()`.
 - Menüs müssen hoch und quer passen, ab 390 × 844 und 844 × 390 Pixel. Tippflächen mindestens 40 Pixel.
 - Keine Fremdbibliotheken nachladen. Das Spiel muss ohne Internet laufen.
+- **Datenschutzseite** (`datenschutz()`, Texte `DSG`): Wer etwas Neues speichert oder überträgt, ändert auch dort den Text und das Datum. „Konto löschen“ ruft `konto_loeschen()` in der Datenbank auf, damit verschwinden Konto, Spielstand, Lobby und Personalnummer.
 - Die Datenbank (Supabase) nur ändern, wenn Crytek420 es ausdrücklich will. Tabellen: `saves`, `lobbies`, `personal`. Der Schlüssel im Code ist der öffentliche.
 
 ## Geschmack
