@@ -2,6 +2,14 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.6 · 31. Dezember 2026
+
+- Alles geht anders kaputt: Glas klirrt, Papier flattert, Holz splittert, Strom funkt. Möbel zucken bei Treffern, und die Trümmer bleiben liegen.
+- Kettenreaktionen: Autos und Tanks brennen und explodieren, Server schießen Blitze in Gegner, Aquarien spülen sie weg. Wer nass ist, bekommt doppelt Strom.
+- Neu: Lasten am Haken. Schieß die Winde kaputt, und die Last kracht auf die Gegner.
+- Acht neue große Dinge, zum Beispiel ein Haibecken, ein Karussell aus Bürostühlen, ein DJ-Pult und eine Plasmakugel. Jedes macht etwas anderes, wenn es kaputtgeht.
+- Irgendwo wächst Moos. Zupf mal dran.
+
 ## 6.5 · 30. Dezember 2026
 
 - Die vielen Plakate an den Wänden sind weg. Dafür hängt in jedem Level genau ein kleines Neonschild: „Hier könnte die Werbung deines Onkels stehen“.
