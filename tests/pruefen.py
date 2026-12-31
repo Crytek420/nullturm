@@ -254,10 +254,25 @@ def browser():
  const alt=cleanHero({name:'Alt'}).eh,neu=cleanHero(JSON.parse(JSON.stringify({...save.hero,eh:1}))).eh,netz=heldNeu({},heldOut(me)).eh;ps.pop();return ohne[0]&&ohne[1]&&!mit[0]&&v0[1]===0&&Math.abs(v1[0]-.25)<.02&&v1[1]===v1[0]&&alt===0&&neu===1&&netz===1}"""))
         pruefe("Erste-Hilfe-Kurs: Reihenfolge, Takt, bestanden und gespeichert", s.evaluate("""()=>{me.eh=0;hub();me.eh=0;const m=L.mach.find(m=>m.k==='puppe');use(me);openMach(me,m);const t=i=>pin.querySelector(`[data-ku="${i}"]`).click();t(2);const f=KU.i===0;t(0);t(1);t(2);const n=()=>{KU.l=performance.now()-545;kursD()};KU.l=performance.now()-100;kursD();const z=KU.n===0;for(let i=0;i<KUZ;i++)n();const r=f&&z&&me.eh===1&&save.hero.eh===1&&cleanSave(JSON.parse(JSON.stringify(save))).hero.eh===1;machDo(me,'close');return r&&panel.hidden}"""))
         s.context.close()
+        s = seite("Teile")
+        s.evaluate("()=>{save.hero||=cleanHero({name:'n',look:{a:0,b:1},role:'soldner',w1:mkW('rifle',8,1)});save.best=20;hub()}")
+        pruefe("Teile: Zerlegen gibt ein Drittel, kein Weg macht aus Nichts etwas", s.evaluate("""()=>{const F=[];for(const a in KOST)for(let q=0;q<4;q++){const K=KOST[a][q],z=teRaus(a,q);if(z.some((n,i)=>n!==Math.floor(n)||n*3!==K[i]))F.push('Drittel '+a+q);if(q<3){const m=teMehr(a,q);if(m.some(n=>n<0))F.push('Schritt '+a+q);
+          /* Aufwerten und zerlegen darf nie mehr bringen als es kostet */if(teRaus(a,q+1).some((n,i)=>n-z[i]>m[i]))F.push('Gewinn '+a+q)}}if(bauW('pistol',3).m.length)F.push('Waffe mit Modulen');return F}""") == [])
+        pruefe("Teile: Waffe, Modul und Ausrüstung zerlegen, Bauplan lernen, nachbauen, besser machen", s.evaluate("""()=>{const F=[],ok=(n,b)=>b||F.push(n);save.dg=save.dgm=2;save.te=[0,0,0,0];save.plan={};save.mods={};save.gear=[];save.stash=[];
+          ok('Nichts ohne Bauplan',(LOK.bau('smg'),!save.stash.length));zerl('w',{...mkW('smg',5,1),m:[['punkt',0]]});ok('Waffe',save.te.join()==='6,0,2,0'&&kenn('w_smg')&&save.mods.punkt0===1);
+          Tq.q=1;LOK.bau('smg');ok('Zu teuer',!save.stash.length);save.te=[99,99,99,9];LOK.bau('smg');const w=save.stash[0];ok('Gebaut',w?.k==='smg'&&w.r===1&&!w.m.length&&w.l>=eigL()&&save.te[0]===81);
+          const m=L.mach.find(m=>m.k==='schmiede');use(me);me.wep=mkW('rifle',8,0);me.wep.m=[];calc(me);openMach(me,m);sAsk='';BEN.zer('punkt0');ok('Fragt nach',save.mods.punkt0===1);BEN.zer('punkt0');ok('Modul',!save.mods.punkt0&&kenn('m_punkt'));Tq.q=0;BEN.bau('punkt');ok('Modul gebaut',me.wep.m.some(q=>q[0]==='punkt'&&q[1]===0));BEN.mbes('3');ok('Modul besser',me.wep.m.some(q=>q[0]==='punkt'&&q[1]===1));
+          BEN.bes();ok('Waffe besser',me.wep.r===1);BEN.bes();ok('Episch',me.wep.r===2);BEN.bes();ok('Legendär erst ab 4',me.wep.r===2);machDo(me,'close');
+          me.gear.kopf=mkG('kopf',0,4,0);save.gear=[mkG('kopf',0,1,4),mkG('brust',0,1,0)];const u=L.mach.find(m=>m.k==='umk');openMach(me,u);CHO.alle();ok('Alle fragt',save.gear.length===2);CHO.alle();ok('Alle',!save.gear.length&&kenn('g_kopf4')&&kenn('g_brust0'));CHO.bau('kopf4');ok('Ausrüstung gebaut',me.gear.kopf.t===4&&me.gear.kopf.l>=4&&save.gear.length===1);CHO.bes('kopf');ok('Ausrüstung besser',me.gear.kopf.q===1&&me.gear.kopf.a.length===2);
+          ok('Nie negativ',save.te.every(n=>n>=0));machDo(me,'close');return F}""") == [])
+        pruefe("Teile: alte und kaputte Spielstände laden, Netz wird geprüft", s.evaluate("""()=>{const o=JSON.parse(JSON.stringify(save));delete o.te;delete o.plan;const a=cleanSave(o);o.te=[5,-3,'x',1e9];o.plan={w_smg:1,w_quatsch:1,g_kopf9:1,g_kopf99:1,m_punkt:1,toString:1};const b=cleanSave(o);
+          return a.te.join()==='0,0,0,0'&&!Object.keys(a.plan).length&&b.te.join()==='5,0,0,1000000'&&Object.keys(b.plan).sort().join()==='g_kopf9,m_punkt,w_smg'&&cleanTv('x')===null&&cleanTv([1,999])[1]===20}""") is True)
+        pruefe("Teile: liegen herum und kommen beim Aufsammeln an", s.evaluate("""()=>{run.floor=2;run.w=wOf(2);enter();G.mode='play';ens=[];pick_=[];save.te=[0,0,0,0];use(me);teLeg(me.x+8,me.y,2,3);const p=pick_[0];step(.016);return save.te[2]===3&&!pick_.includes(p)}""") is True)
+        s.context.close()
         s = seite("Schrank")
         s.evaluate("()=>{save.stash=[mkW('tesla',9,2),mkW('rifle',3,0)];hub();const m=L.mach.find(m=>m.k==='arm');use(me);openMach(me,m)}")
-        pruefe("Waffenschrank: Zerlegen fragt einmal nach und zerlegt dann", s.evaluate("""()=>{const k=q=>{const b=pin.querySelector(q);b?.click();return b},n=save.cr;k('.fach [data-l=pv]');k('[data-l=del]');
-          const a=save.stash.length===2&&pin.querySelector('[data-l=del]')?.textContent==='Wirklich zerlegen?';k('[data-l=del]');return a&&save.stash.length===1&&save.stash[0].k==='rifle'&&save.cr>n}"""))
+        pruefe("Waffenschrank: Zerlegen fragt einmal nach und zerlegt dann", s.evaluate("""()=>{const k=q=>{const b=pin.querySelector(q);b?.click();return b},n=save.te[0];k('.fach [data-l=pv]');k('[data-l=del]');
+          const a=save.stash.length===2&&pin.querySelector('[data-l=del]')?.textContent==='Wirklich zerlegen?';k('[data-l=del]');return a&&save.stash.length===1&&save.stash[0].k==='rifle'&&save.te[0]===n+12&&kenn('w_tesla')&&!kenn('w_rifle')}"""))
         s.context.close()
         for lage, breit, hoch in (("hoch", 390, 844), ("quer", 844, 390)):
             s = seite("Ruhe", breit, hoch)
