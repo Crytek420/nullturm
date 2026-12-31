@@ -7,53 +7,10 @@ Neon-Shooter von oben fürs Handy: Du bist der Mitarbeiter des Monats, und dein 
 ## Das Spiel
 
 - Sechs Standorte eines Konzerns mit immer neuen Karten. An jedem wartet ein Vorstand mit eigenen Tricks, danach ein Finale mit drei Enden.
-- Waffen mit austauschbaren Modulen, Benefits für den Körper, Ausrüstung und elf Spezialfähigkeiten.
+- Waffen mit austauschbaren Modulen, Ausrüstung zum Selberbauen, Benefits für den Körper und Spezialfähigkeiten.
 - Zusammen spielen übers Internet, im selben WLAN oder per Hotspot. Jeder hat dabei seine eigene Basis.
 - Kein Download nötig: Es läuft in jedem aktuellen Browser auf Android, iPhone und Computer.
 
-## Mitmachen, als Mensch oder KI
+## Zum Repo
 
-An diesem Repo arbeiten KI-Agenten und Menschen gemeinsam. **Vor der ersten Änderung bitte [AGENTS.md](AGENTS.md) lesen**, dort stehen Aufbau, Regeln und Fallen.
-
-| Wer | Was geht |
-|---|---|
-| Jeder | Lesen, forken, Issues schreiben, Pull Requests stellen |
-| Eingeladene Mitarbeiter | Zusätzlich eigene Zweige direkt im Repo anlegen |
-| Crytek420 | Entscheidet, was live geht |
-
-Gebaut wird auf `dev`, `main` ist die Live-Seite. **Eigene Kopie (Fork) ohne `dev`?** Macht nichts: Bau auf `main` auf und stell den Pull Request nach `dev`. Der Haken bei „Copy the main branch only“ ist also egal.
-
-So kommt eine Änderung ins Spiel, fast alles läuft von selbst:
-
-1. **Bauen:** Eigener Zweig von `dev`, eine Sache pro Zweig, Pull Request nach `dev`.
-2. **Prüfen:** GitHub testet jeden Pull Request. Ist alles grün, wird er automatisch nach `dev` übernommen. Vorschläge von außen liest vorher eine KI gegen.
-3. **Fragen:** GitHub schickt Crytek420 eine kurze Zusammenfassung mit der Frage „ja oder nein?“.
-4. **Live:** Nach dem Ja erhöht GitHub die Version, baut und signiert die App, schreibt den Changelog und stellt alles online.
-
-## Schnellstart
-
-```bash
-git clone https://github.com/Crytek420/nullturm && cd nullturm
-git switch dev                     # fehlt er in deiner Kopie, nimm main
-python3 -m http.server 8000        # dann http://localhost:8000 öffnen
-
-pip install playwright && playwright install chromium
-python3 tests/pruefen.py           # muss grün sein, bevor du einen PR stellst
-```
-
-Es gibt keinen Build-Schritt und keine Abhängigkeiten. Das ganze Spiel steckt in `index.html`.
-
-## Was wo liegt
-
-| Datei | Inhalt |
-|---|---|
-| `index.html` | Das komplette Spiel: HTML, CSS und JavaScript |
-| `AGENTS.md` | Anleitung für KI-Agenten |
-| `CHANGELOG.md` | Neuerungen je Version, für Spieler geschrieben |
-| `.github/` | Die Automatik: prüfen, fragen, veröffentlichen |
-| `app/` | Android-Teil der App: Fenster, Hotspot, NFC, Updates |
-| `tests/pruefen.py` | Automatische Prüfung: Start, Basis, Mehrspieler, Versionen |
-| `version.json` | Neueste Version, danach fragt das Update im Spiel |
-| `Nullturm.apk`, `Nullturm-<Version>.apk` | Signierte Android-App, entsteht nur beim Veröffentlichen |
-
-Der Android-Teil liegt als Quelle in `app/`, ohne Signatur. Beim Veröffentlichen setzt GitHub das Spiel ein und signiert. Der Signaturschlüssel liegt nicht hier.
+Das hier ist ein privates Hobbyprojekt. Vorschläge und Pull Requests von außen nehmen wir nicht an. Wer am Code arbeitet, liest zuerst [AGENTS.md](AGENTS.md).
