@@ -2,6 +2,13 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.8 · 31. Dezember 2026
+
+- **Baustufen:** Wie gut du selbst bauen kannst, hängt jetzt von besiegten Vorständen ab, nicht mehr von der Gefahrenstufe. Jeder schaltet eine Stufe frei: Selten, Selten +, Episch, Episch +, Legendär, Legendär +. Was du schon besiegt hast, zählt.
+- **Sonderstücke:** Jeder Vorstand hat vier eigene Stücke: eine Waffe, eine schwere Waffe und zweimal Ausrüstung, alle mit besonderer Wirkung. 24 insgesamt.
+- Je Sieg fällt genau eins. Willst du alle, musst du öfter hin. Was dir noch fehlt, kommt häufiger.
+- Die Rohrpost zeigt für jeden Standort, welche Sonderstücke du schon gefunden hast.
+
 ## 6.7 · 31. Dezember 2026
 
 - Nach jedem Vorstand füllst du jetzt eine Reisekostenabrechnung aus. Einreichen, Stempel drauf, und das Geld ist zu Hause. Dort kannst du es ausgeben.
