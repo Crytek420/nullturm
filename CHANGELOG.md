@@ -2,6 +2,23 @@
 
 Neueste Version zuerst, für Spieler geschrieben. Die Einträge entstehen beim Veröffentlichen aus den Pull Requests.
 
+## 6.7 · 31. Dezember 2026
+
+- Nach jedem Vorstand füllst du jetzt eine Reisekostenabrechnung aus. Einreichen, Stempel drauf, und das Geld ist zu Hause. Dort kannst du es ausgeben.
+- Dazu gibt es Tagegeld, Kilometergeld und Geld für die Reinigung der Dienstkleidung. Einen Posten lehnt die Firma immer ab.
+- Das Moos wächst jetzt wirklich an jedem Standort. Auf manchen Karten hatte es keinen Platz gefunden.
+- Die kleinen Putzroboter am Boden sind weg.
+- Ganz neue Musik: ein eigener Soundtrack mit 19 Stücken. Jeder Standort hat seinen eigenen Stil, die Vorstände haben drei verschiedene Kampfstücke, und bei den Reisekosten läuft Fahrstuhlmusik.
+- Die bekannten Klassiker sind aus. Wer sie mag, schaltet sie in den Einstellungen ein.
+- Außerhalb der Karte und über den Mauern liegt jetzt eine echte **Decke** mit Rohren, Trägern und Lüftern, für jeden Standort eine eigene. Dort war vorher einfach der Boden zu sehen.
+- Wände haben eigene Farben, einen dunklen Sockel und eine sichtbare Dicke. Die Räume wirken dadurch viel tiefer.
+- Zerlegen lohnt sich: Waffen, Module und Ausrüstung werden zu **Metall, Stoff, Platinen und Zellen**. Schmeckes gibt es dafür nicht mehr. Drei alte Dinge ergeben ein neues.
+- **Baupläne:** Was du einmal zerlegt hast, kannst du selbst bauen. Waffen im Waffenschrank, Module an der Werkbank, Ausrüstung am Kleiderschrank.
+- Waffen, eingebaute Module und angelegte Ausrüstung lassen sich mit Teilen eine Seltenheit besser machen.
+- Module kann man jetzt auch zerlegen. Einfache Waffen und Ausrüstung gehen alle auf einmal.
+- Teile liegen auch in Kisten, bei Handlangern und in kaputten Möbeln. Zellen gibt es nur von Vorständen und aus Epischem.
+- Vorstände ab dem dritten Standort halten etwas mehr aus, weil man sich jetzt gezielt ausrüsten kann.
+
 ## 6.6 · 31. Dezember 2026
 
 - Alles geht anders kaputt: Glas klirrt, Papier flattert, Holz splittert, Strom funkt. Möbel zucken bei Treffern, und die Trümmer bleiben liegen.
